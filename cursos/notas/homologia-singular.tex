@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{7GjElytIMlA}
+\input{preambulo}
+\unidad{4}{19} % unidad 4; primer enunciado: 4.19
+
+\title{Homología singular: el complejo de cadenas singulares}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=7GjElytIMlA}{\guillemotleft{}Homología - el complejo de cadenas singulares\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se definen los simplejos singulares, las cadenas singulares, el operador frontera, el complejo de cadenas singulares y los grupos de homología singular.
+\normalsize
+
+\section*{Simplejos singulares y cadenas singulares}
+
+En este video se define el complejo de cadenas singulares; mucha gente le llama también el \emph{complejo singular}, y ambos nombres se usan de manera indistinta. Para todo el video se fija $X$ un espacio topológico cualquiera: ya no se impone absolutamente ninguna condición sobre él.
+
+\begin{defn}[Simplejo singular]\label{defn:simplejo-singular}
+Un \emph{$n$-simplejo singular} en $X$ es una función (continua) $\sigma\colon\Delta^n\to X$.
+\end{defn}
+
+Siempre que se dice \guillemotleft{}función\guillemotright{} se entiende función continua, y no se pide absolutamente ninguna otra condición sobre $\sigma$. De ahí viene justamente la palabra \emph{singular}: no se supone que $\sigma$ sea un encaje ni nada parecido; puede tener autointersecciones, puede ser una función constante o una función bastante rara.
+
+Se fija además $R$ un anillo asociativo con uno, como los que se usaron en los básicos de álgebra homológica; con él se va a construir un complejo de cadenas. Se puede pensar que $R$ es $\mathbb Z$, $\mathbb Q$, $\mathbb R$ o $\mathbb C$, pero, si se quiere fijar alguna idea en la cabeza, conviene pensar que se trabaja simplemente con los enteros, $R=\mathbb Z$.
+
+\begin{defn}[Cadenas singulares]\label{defn:cadenas-singulares}
+Sea
+\[
+  C_n(X)=\Bigl\{\,\sum_{i=1}^{m} r_i\sigma_i \;\Bigm|\; m\in\mathbb N,\ r_i\in R,\ \sigma_i \text{ es un $n$-simplejo singular}\,\Bigr\},
+\]
+es decir, el $R$-módulo libre generado por el conjunto de $n$-simplejos singulares en $X$. A los elementos de $C_n(X)$ se les llama \emph{$n$-cadenas singulares}, o simplemente \emph{$n$-cadenas}.
+\end{defn}
+
+Los elementos de $C_n(X)$ son combinaciones lineales finitas de $n$-simplejos singulares con coeficientes en el anillo; la $m$ de la sumatoria solo indica que la suma es finita y puede ser de cualquier longitud. En el caso concreto $R=\mathbb Z$, en vez de módulo libre se puede decir el \emph{grupo libre abeliano} generado por el conjunto de $n$-simplejos singulares. Estas sumas son \emph{sumas formales}: a priori no tiene ningún significado geométrico sumar, por ejemplo, dos $n$-simplejos singulares, pero se pueden sumar de manera formal, en abstracto. De aquí proviene el nombre de \emph{cadenas singulares}.
+
+\section*{El operador frontera}
+
+Ahora se quiere formar un complejo con estos módulos: se tiene la sucesión
+\[
+  \cdots\longrightarrow C_{n+1}(X)\xrightarrow{\ \partial_{n+1}\ }C_n(X)\xrightarrow{\ \partial_n\ }C_{n-1}(X)\xrightarrow{\ \partial_{n-1}\ }\cdots\xrightarrow{\ \partial_1\ }C_0(X),
+\]
+y hay que definir los homomorfismos $\partial_n$, las \emph{fronteras}, de manera que el objeto resultante sea un complejo de cadenas, como se hacía en álgebra homológica.
+
+Para darles un nombre fijo a los vértices del $n$-simplejo estándar, se escribe $\Delta^n=[v_0,\dots,v_n]$; es decir, $v_0,\dots,v_n$ es la base canónica de $\mathbb R^{n+1}$. Así, un $n$-simplejo singular es $\sigma\colon[v_0,\dots,v_n]\to X$.
+
+\begin{defn}[Operador frontera]\label{defn:frontera-singular}
+Se define $\partial_n\colon C_n(X)\to C_{n-1}(X)$ en cada $n$-simplejo singular $\sigma\colon[v_0,\dots,v_n]\to X$ como
+\[
+  \partial_n(\sigma)=\sum_{i=0}^{n}(-1)^i\,\sigma|[v_0,\dots,\hat v_i,\dots,v_n],
+\]
+y se extiende a todo $C_n(X)$ por linealidad. Aquí $\sigma|[v_0,\dots,\hat v_i,\dots,v_n]$ es el $(n-1)$-simplejo singular que se describe a continuación.
+\end{defn}
+
+El simplejo con el gorrito es, por definición,
+\[
+  [v_0,\dots,\hat v_i,\dots,v_n]:=[v_0,\dots,v_{i-1},v_{i+1},\dots,v_n],
+\]
+la $(n-1)$-cara de $\Delta^n$ obtenida de eliminar el vértice $v_i$: el gorrito sobre $v_i$ significa que ese vértice se borra. Como esta $(n-1)$-cara es un subconjunto de $\Delta^n$, se puede restringir $\sigma$ a ella. Eso casi es el $(n-1)$-simplejo singular que se busca (hasta la notación se parece), pero formalmente no es un elemento de $C_{n-1}(X)$: los elementos de $C_{n-1}(X)$ son combinaciones de funciones cuyo dominio es el $(n-1)$-simplejo estándar $\Delta^{n-1}$. Para arreglarlo se identifica la cara con $\Delta^{n-1}$ mediante la función de coordenadas baricéntricas
+\[
+  (v_0,\dots,v_{i-1},v_{i+1},\dots,v_n)\colon\Delta^{n-1}\longrightarrow[v_0,\dots,\hat v_i,\dots,v_n],
+\]
+que manda los vértices de $\Delta^{n-1}$, en orden, a $v_0,\dots,v_{i-1},v_{i+1},\dots,v_n$. Entonces el $(n-1)$-simplejo singular $\sigma|[v_0,\dots,\hat v_i,\dots,v_n]$ es la función $\Delta^{n-1}\to X$ que hace conmutar el diagrama
+\[
+  \setlength{\arraycolsep}{3pt}
+  \begin{array}{ccc}
+    [v_0,\dots,v_n] & \xrightarrow{\ \ \sigma\ \ } & X\\[2pt]
+    \big\uparrow & & \big\uparrow\\[2pt]
+    [v_0,\dots,\hat v_i,\dots,v_n] & \xleftarrow{\ (v_0,\dots,v_{i-1},v_{i+1},\dots,v_n)\ } & \Delta^{n-1}
+  \end{array}
+\]
+donde la flecha vertical de la izquierda es la inclusión y la de la derecha es $\sigma|[v_0,\dots,\hat v_i,\dots,v_n]$; es decir, es la restricción de $\sigma$ a la cara compuesta con la función de coordenadas baricéntricas.
+
+Parece muy enredado, pero lo que se hace es esto: para calcular $\partial_n$ en un $n$-simplejo singular $\sigma$, se mira cada una de las caras de codimensión $1$ de $\Delta^n$, se restringe $\sigma$ a ella, identificando cada cara con el $(n-1)$-simplejo estándar, y luego estas restricciones se suman de manera formal con signos intercalados.
+
+Es un tecnicismo, pero es importante: la fórmula anterior solo define $\partial_n$ en los elementos de la base de $C_n(X)$, que son los $n$-simplejos singulares, y $\partial_n$ queda definido en todo $C_n(X)$ extendiendo por linealidad.
+
+\begin{prop}\label{prop:dd-cero}
+$\partial_{n-1}\circ\partial_n=0$.
+\end{prop}
+
+Es decir, el objeto que se tiene arriba en efecto es un complejo de cadenas. La demostración es tal cual la cuenta.
+
+\begin{proof}
+Basta mostrar que $\partial_{n-1}\partial_n(\sigma)=0$ para todo $n$-simplejo singular $\sigma$: eso dice que el homomorfismo $\partial_{n-1}\circ\partial_n$ es cero en los elementos de la base de $C_n(X)$, y entonces es cero en todo $C_n(X)$. Por la definición,
+\[
+  \partial_n(\sigma)=\sum_{i=0}^{n}(-1)^i\,\sigma|[v_0,\dots,\hat v_i,\dots,v_n],
+\]
+y como $\partial_{n-1}$ es un homomorfismo de $R$-módulos, se distribuye de manera lineal:
+\[
+  \partial_{n-1}(\partial_n(\sigma))=\sum_{i=0}^{n}(-1)^i\,\partial_{n-1}\bigl(\sigma|[v_0,\dots,\hat v_i,\dots,v_n]\bigr).
+\]
+Para entender cada sumando se hace un pequeño paréntesis. La frontera de cada $\sigma|[v_0,\dots,\hat v_i,\dots,v_n]$ es de nuevo una suma alternada, en la que ahora hay que quitar otro vértice más, además de $v_i$, que ya se había quitado desde el principio:
+\begin{multline*}
+  \partial_{n-1}\bigl(\sigma|[v_0,\dots,\hat v_i,\dots,v_n]\bigr)\\
+  =\sigma|[\hat v_0,\dots,\hat v_i,\dots,v_n]-\sigma|[v_0,\hat v_1,\dots,\hat v_i,\dots,v_n]+\cdots\\
+  +(-1)^{i-1}\sigma|[v_0,\dots,\hat v_{i-1},\hat v_i,\dots,v_n]
+  +(-1)^{i}\sigma|[v_0,\dots,\hat v_i,\hat v_{i+1},\dots,v_n]\\
+  +(-1)^{i+1}\sigma|[v_0,\dots,\hat v_i,v_{i+1},\hat v_{i+2},\dots,v_n]+\cdots
+\end{multline*}
+Después de quitar $v_{i-1}$, el siguiente vértice que se quita es $v_{i+1}$; pero $v_{i+1}$ ocupa en realidad el lugar $i$, porque $v_i$, aunque se escriba, ya no está: se borró desde el principio. Por eso el signo de ese sumando es $(-1)^i$ y no $(-1)^{i+1}$, y el del siguiente, en el que se quita $v_{i+2}$, es $(-1)^{i+1}$ y no $(-1)^{i+2}$. Es decir, hay un desfase en el exponente del $-1$ según si el vértice que se quita está antes o después de $v_i$. Con esta observación, se tiene que convencer uno de que
+\begin{align*}
+  \partial_{n-1}(\partial_n(\sigma))
+  &=\sum_{j<i}(-1)^i(-1)^j\,\sigma|[v_0,\dots,\hat v_j,\dots,\hat v_i,\dots,v_n]\\
+  &\quad+\sum_{j>i}(-1)^i(-1)^{j-1}\,\sigma|[v_0,\dots,\hat v_i,\dots,\hat v_j,\dots,v_n].
+\end{align*}
+En la segunda sumatoria el vértice $v_j$ que se elimina está después de $v_i$, y por eso aparece el desfase $j-1$. Por ejemplo, el término en el que se eliminan los vértices $v_4$ y $v_7$ aparece en la primera sumatoria (con $j=4$, $i=7$) con signo $(-1)^{7+4}$, y en la segunda (con $i=4$, $j=7$) con signo $(-1)^{4+6}$, opuesto, justamente por el desfase $j-1$. En general, cualquier sumando de la primera sumatoria aparece en la segunda con signo opuesto, y viceversa; todo se cancela con todo y
+\[
+  \partial_{n-1}(\partial_n(\sigma))=0.\qedhere
+\]
+\end{proof}
+
+\section*{Homología singular}
+
+Por la Proposición~\ref{prop:dd-cero}, la sucesión de los $C_n(X)$ con las fronteras $\partial_n$ es un complejo de cadenas.
+
+\begin{defn}[Complejo de cadenas singulares y homología singular]\label{defn:homologia-singular}
+El complejo de cadenas
+\[
+  \cdots\longrightarrow C_{n+1}(X)\xrightarrow{\ \partial_{n+1}\ }C_n(X)\xrightarrow{\ \partial_n\ }C_{n-1}(X)\xrightarrow{\ \partial_{n-1}\ }\cdots\xrightarrow{\ \partial_1\ }C_0(X)
+\]
+es el \emph{complejo de cadenas singulares de $X$}, y se denota $C_\bullet(X)$. El \emph{$n$-ésimo grupo de homología singular de $X$ con coeficientes en $R$} es
+\[
+  H_n(X;R):=H_n(C_\bullet(X)).
+\]
+\end{defn}
+
+En resumen, a un espacio topológico $X$ se le asocia un complejo de cadenas, $X\rightsquigarrow C_\bullet(X)$, y una vez que se tiene un complejo de cadenas se pueden considerar, con todo derecho, sus grupos de homología, como se hacía al estudiar complejos de cadenas. Paso por paso, la construcción es: se toma $X$, se definen los $n$-simplejos singulares, luego el módulo de $n$-cadenas singulares, luego los homomorfismos frontera; se obtiene un complejo de cadenas, y sus grupos de homología son los grupos de homología singular de $X$ con coeficientes en $R$. En el próximo video se comienza a hablar con más detalle de esta definición.
+
+\end{document}
