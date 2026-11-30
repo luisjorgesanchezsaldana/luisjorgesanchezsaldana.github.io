@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{Sjr5NYdvrm4}
+\input{preambulo}
+\unidad{4}{28} % unidad 4; primer enunciado: 4.28
+
+\title{Homología vs. grupo fundamental: lemas preliminares}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=Sjr5NYdvrm4}{\guillemotleft{}Homología singular - grupo fundamental vs primer grupo de homología: parte 1\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se define la correspondencia entre lazos y 1-ciclos y se prueban cuatro lemas sobre lazos homólogos, preparación para mostrar que el primer grupo de homología es el abelianizado del grupo fundamental.
+\normalsize
+
+\section*{Lazos como $1$-ciclos}
+
+En este video se empieza a estudiar la relación entre el grupo fundamental y el primer grupo de homología. Se establece notación y unos resultados preliminares para demostrar el teorema principal de esta serie de videos: el primer grupo de homología es el abelianizado del grupo fundamental, para cualquier espacio $X$ arco-conexo. En todos estos videos se usan siempre coeficientes en $\mathbb Z$.
+
+Recuérdese que el grupo fundamental de $X$ basado en $x_0$ es
+\[
+  \pi_1(X,x_0)=\bigl\{f\colon I\to X \bigm| f(0)=f(1)=x_0\bigr\}\big/\simeq ,
+\]
+es decir, los lazos que comienzan y terminan en $x_0$, módulo la relación de homotopía relativa a $\{0,1\}$ (homotopías que dejan fijos los extremos). Por otro lado,
+\[
+  H_1(X;\mathbb Z)=Z_1/B_1,
+\]
+donde, en la porción $C_2(X)\xrightarrow{\ \partial_2\ }C_1(X)\xrightarrow{\ \partial_1\ }C_0(X)\to 0$ del complejo de cadenas singulares, $Z_1=\ker\partial_1$ y $B_1=\operatorname{Im}\partial_2$. Recuérdese cómo están definidas estas fronteras: si $\sigma\colon[v_0,v_1,v_2]\to X$ es un $2$-simplejo singular y $\sigma'\colon[v_0,v_1]\to X$ un $1$-simplejo singular,
+\[
+  \partial_2\sigma=\sigma|[v_1,v_2]-\sigma|[v_0,v_2]+\sigma|[v_0,v_1],\qquad \partial_1\sigma'=\sigma'(v_1)-\sigma'(v_0).
+\]
+
+Como $H_1$ es el cociente de $Z_1$ entre $B_1$, y los elementos de $Z_1$ son elementos de $C_1(X)$, todos los elementos de $H_1(X)$ están representados por combinaciones de funciones del $1$-simplejo estándar $[v_0,v_1]$ en $X$. Pero el $1$-simplejo estándar es simplemente un intervalo: se tiene un homeomorfismo lineal canónico $I\to[v_0,v_1]$, que manda $0$ en $v_0$ y $1$ en $v_1$ y se extiende de manera lineal. Así que, al menos en principio, los elementos de $H_1$ y de $\pi_1$ sí se parecen.
+
+Hay todavía más: si $[f]\in\pi_1(X,x_0)$, el lazo $f\colon I\to X$ se puede pensar como un $1$-simplejo singular, componiéndolo con el homeomorfismo $[v_0,v_1]\to I$, y entonces
+\[
+  \partial_1 f=f(v_1)-f(v_0)=x_0-x_0=0 ,
+\]
+es decir, $f\in Z_1$. Esto sugiere una función
+\[
+  h\colon\pi_1(X,x_0)\longrightarrow H_1(X),
+\]
+que manda la clase de un lazo a la clase del $1$-ciclo que define. En realidad todavía no se sabe que sea una función: habría que demostrar que está bien definida. En este video se comienzan a establecer algunas propiedades de esta correspondencia, en la que un lazo se piensa como un $1$-simplejo, y más aún, como un $1$-ciclo.
+
+\section*{Notación}
+
+Si $f$ y $g$ son lazos (o caminos), se escribe
+\begin{itemize}
+  \item $f\simeq g$ si $f$ y $g$ son homotópicos relativos a $\{0,1\}$, como lazos;
+  \item $f\sim g$ si $f$ y $g$, pensados como $1$-simplejos, son \emph{homólogos}, es decir, si $f-g$ es una frontera: $f-g\in B_1$.
+\end{itemize}
+Esta notación se usa en este video y en los siguientes.
+
+\section*{Cuatro lemas}
+
+\begin{lema}\label{lema:constante}
+$c_{x_0}\sim 0\in Z_1$.
+\end{lema}
+
+Aquí $c_{x_0}$ es el camino constante en $x_0$, y el $0$ es el de $Z_1$, así que el enunciado tiene perfecto sentido.
+
+\begin{proof}
+Sea $\sigma$ el $2$-simplejo singular constante $x_0$, es decir, la función constante $\Delta^2\to X$ con valor $x_0$. Cada una de las restricciones de $\sigma$ a sus caras también es constante, por ser restricciones de una función constante, así que
+\[
+  \partial_2\sigma=\sigma|[v_1,v_2]-\sigma|[v_0,v_2]+\sigma|[v_0,v_1]=c_{x_0}-c_{x_0}+c_{x_0}=c_{x_0}-0 .
+\]
+Esto dice que la diferencia $c_{x_0}-0$ es una frontera, y por lo tanto $c_{x_0}$ y $0$ son homólogos.
+\end{proof}
+
+\begin{lema}\label{lema:homotopicos}
+Si $f\simeq g$, entonces $f\sim g$.
+\end{lema}
+
+\begin{proof}
+Considérese una homotopía $F\colon I\times I\to X$ de $f$ a $g$ relativa a $\{0,1\}$: la tapa de arriba va a dar a $f$, la de abajo a $g$, y los lados son constantes $x_0$. Se llaman $v_0$, $v_1$, $v_2$ y $v_3$ a los vértices del cuadrado (abajo a la izquierda, abajo a la derecha, arriba a la izquierda y arriba a la derecha), y el cuadrado se divide en dos trazando la diagonal de $v_0$ a $v_3$. A la restricción de $F$ al triángulo de abajo, $[v_0,v_1,v_3]$, se le llama $\sigma_1$, y a la restricción al de arriba, $[v_0,v_2,v_3]$, se le llama $\sigma_2$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\fill[azul,opacity=.08] (60,170) -- (200,170) -- (200,40) -- (60,40) -- cycle;
+\draw[thick] (60,40) -- (200,40);
+\draw[azul,thick] (60,170) -- (200,170);
+\draw[extremo,thick] (60,170) -- (60,40); \draw[extremo,thick] (200,170) -- (200,40);
+\draw[gray] (60,170) -- (200,40);
+\node[font=\small] at (46,184) {$v_{0}$};
+\node[font=\small] at (214,184) {$v_{1}$};
+\node[font=\small] at (46,32) {$v_{2}$};
+\node[font=\small] at (214,32) {$v_{3}$};
+\node[font=\small] at (130,26) {$f$};
+\node[font=\small] at (130,188) {$g$};
+\node[font=\small] at (36,105) {$c_{x_0}$};
+\node[font=\small] at (226,105) {$c_{x_0}$};
+\node[font=\small] at (100,85) {$\sigma_{2}$};
+\node[font=\small] at (165,130) {$\sigma_{1}$};
+\draw[gray,-{Stealth}] (255,105) -- (310,105);
+\node[font=\small] at (282,92) {$F$};
+\node[font=\small] at (330,105) {$X$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: La homotopía $F\colon I\times I\to X$ de $f$ (arriba) a $g$ (abajo), con los lados constantes $x_0$, dividida por la diagonal de $v_0$ a $v_3$ en los $2$-simplejos singulares $\sigma_2$ (sobre $[v_0,v_2,v_3]$) y $\sigma_1$ (sobre $[v_0,v_1,v_3]$).
+
+
+Calculando la frontera de cada uno,
+\begin{align*}
+  \partial(\sigma_2-\sigma_1)&=\bigl(f-\sigma_2|[v_0,v_3]+c_{x_0}\bigr)-\bigl(c_{x_0}-\sigma_1|[v_0,v_3]+g\bigr)\\
+  &=f-g ,
+\end{align*}
+pues las restricciones a la diagonal $[v_0,v_3]$ coinciden y se cancelan, y lo mismo las constantes. Así, $f-g$ es una frontera, es decir, $f$ y $g$ son homólogos.
+\end{proof}
+
+\begin{lema}\label{lema:concatenacion}
+$f\cdot g\sim f+g$.
+\end{lema}
+
+Del lado izquierdo está la concatenación, porque ahí $f$ y $g$ se piensan como lazos, mientras que del lado derecho está la suma, porque ahí se piensan como $1$-ciclos.
+
+\begin{proof}
+Se define un $2$-simplejo singular $\sigma\colon\Delta^2\to X$ como sigue. La arista $[v_0,v_2]$ se manda con $f\cdot g$: primero $f$, en la primera mitad, y luego $g$, en la segunda. Para extender a todo el simplejo, cada punto del simplejo se proyecta de manera ortogonal a la arista $[v_0,v_2]$ y luego se manda con $f\cdot g$. Esto da una función continua, y por lo tanto un $2$-simplejo singular.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\fill[azul,opacity=.08] (60,170) -- (180,170) -- (120,66) -- cycle;
+\draw[thick] (60,170) -- (180,170) -- (120,66);
+\draw[azul,thick] (60,170) -- (120,66);
+\draw[extremo] (73.2,147.1) -- (112.9,170.0);
+\draw[extremo] (90.0,118.0) -- (179.9,169.9);
+\draw[extremo] (106.8,88.9) -- (146.4,111.7);
+\fill[extremo] (60,170) circle (3.5);
+\node[font=\small] at (48,186) {$v_{0}$};
+\fill[extremo] (180,170) circle (3.5);
+\node[font=\small] at (192,186) {$v_{1}$};
+\fill[extremo] (120,66) circle (3.5);
+\node[font=\small] at (120,48) {$v_{2}$};
+\node[font=\small] at (62,138) {$f$};
+\node[font=\small] at (93,90) {$g$};
+\node[font=\small] at (120,188) {$f$};
+\node[font=\small] at (166,112) {$g$};
+\draw[gray,-{Stealth}] (230,118) -- (290,118);
+\node[font=\small] at (260,105) {$\sigma$};
+\node[font=\small] at (310,118) {$X$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: El $2$-simplejo singular del Lema~4.30: cada punto se proyecta ortogonalmente a la arista $[v_0,v_2]$ (en azul) y luego se manda con $f\cdot g$; la arista $[v_0,v_1]$ va a dar a $f$ y la arista $[v_1,v_2]$, a $g$.
+
+
+Al proyectar la arista $[v_1,v_2]$ se cae en la segunda mitad de $[v_0,v_2]$, así que $\sigma|[v_1,v_2]$ es $g$; de manera análoga, $\sigma|[v_0,v_1]$ es $f$. Entonces, por la definición,
+\[
+  \partial\sigma=g-f\cdot g+f ,
+\]
+y esta expresión es una frontera. Esto establece que $f\cdot g\sim f+g$.
+\end{proof}
+
+\begin{lema}\label{lema:inverso}
+$\bar f\sim -f$.
+\end{lema}
+
+\begin{proof}
+Es consecuencia de los lemas anteriores:
+\[
+  f+\bar f\sim f\cdot\bar f\sim c_{x_0}\sim 0 ,
+\]
+por los Lemas~\ref{lema:concatenacion}, \ref{lema:homotopicos} y~\ref{lema:constante}, pues $f\cdot\bar f\simeq c_{x_0}$.
+\end{proof}
+
+En el siguiente video se continúa con la misma notación, y se usan estos cuatro lemas para demostrar el teorema que interesa.
+
+\begin{erratas}
+  \errata{612}{10:12}{En la pizarra se escribe $f+\bar f\sim f\cdot\tilde f\sim c_{x_0}\sim 0$, con tilde, pero debe decir $f\cdot\bar f$: el lazo inverso de $f$.}
+\end{erratas}
+
+\end{document}
