@@ -1,0 +1,74 @@
+<!-- Fragmento de las notas de funtorialidad. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.34 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.34.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=8OYbq6SucSA&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>El homomorfismo inducido en cadenas</h4>
+<p>En este video se habla de funtorialidad. En el lenguaje de la teoría de categorías, se demuestra que la asignación que a cada espacio topológico le asigna su complejo de cadenas singulares es funtorial, y que la asignación que a cada espacio le asigna su \(n\)-ésimo grupo de homología también lo es. Dicho de otra forma: las funciones entre espacios topológicos inducen funciones entre los complejos de cadenas singulares, y por lo tanto también entre los grupos de homología singular; además, las composiciones van a composiciones y la identidad va a la identidad.</p>
+<p>Sea \(f\colon X\to Y\) una función continua entre espacios topológicos, y sea \(R\) un anillo, que se usa como coeficientes. Se va a omitir todo el tiempo, pero todo lo que se dice se cumple para cualesquiera coeficientes. Entonces, para cada \(n\ge 0\), se tiene
+\[
+  f_\#\colon C_n(X)\longrightarrow C_n(Y),\qquad \sigma\longmapsto f_\#\sigma=f\sigma ,
+\]
+definida así: si \(\sigma\colon\Delta^n\to X\) es un \(n\)-simplejo singular, la composición
+\[
+  \begin{array}{ccc}
+    \Delta^n & \xrightarrow{\ \sigma\ } & X\\[2pt]
+    & {\scriptstyle f_\#\sigma}\searrow & \big\downarrow{\scriptstyle f}\\[2pt]
+    & & Y
+  \end{array}
+\]
+es un \(n\)-simplejo singular en \(Y\), que se denota \(f_\#\sigma=f\sigma\). Luego \(f_\#\) se extiende linealmente:
+\[
+  \sum n_i\sigma_i\longmapsto\sum n_if\sigma_i .
+\]
+Claramente \(f_\#\) es un homomorfismo de \(R\)-módulos. Como esto se hace para cada \(n\), se tiene el diagrama
+\[
+  \begin{array}{ccccccccccc}
+    \cdots\to & C_n(X) & \xrightarrow{\ \partial_n\ } & C_{n-1}(X) & \to & \cdots & \to & C_1(X) & \xrightarrow{\ \partial_1\ } & C_0(X) & \to 0\\[2pt]
+    & \big\downarrow{\scriptstyle f_{\#,n}} & & \big\downarrow{\scriptstyle f_{\#,n-1}} & & & & \big\downarrow{\scriptstyle f_{\#,1}} & & \big\downarrow{\scriptstyle f_{\#,0}} & \\[2pt]
+    \cdots\to & C_n(Y) & \xrightarrow{\ \partial_n\ } & C_{n-1}(Y) & \to & \cdots & \to & C_1(Y) & \xrightarrow{\ \partial_1\ } & C_0(Y) & \to 0
+  \end{array}
+\]
+con los complejos de cadenas de \(X\) y de \(Y\) y los homomorfismos \(f_\#\) que bajan de las cadenas en \(X\) a las cadenas en \(Y\). Se usa la misma notación \(f_\#\) en todas las dimensiones; si se quiere ser súper formal, se escribe \(f_{\#,n}\), \(f_{\#,n-1}\), etcétera. Lo que se quiere ver es que esto es un homomorfismo de complejos de cadenas, es decir, que el diagrama conmuta.</p>
+<p>Basta concentrarse en el cuadrado de \(C_n(X)\) a \(C_{n-1}(Y)\); la demostración es suficientemente general para ver que todos los demás cuadrados conmutan. A un elemento \(\sigma\) de la base de \(C_n(X)\) se le aplica \(\partial_n\) y luego \(f_\#\), y como \(f_\#\) consiste en aplicar \(f\) a cada uno de los simplejos singulares,
+\[
+\begin{aligned}
+  f_\#(\partial_n\sigma)&=f_\#\Bigl(\sum_{i=0}^{n}(-1)^i\sigma|[v_0,\dots,\hat v_i,\dots,v_n]\Bigr)\\
+  &=\sum_{i=0}^{n}(-1)^i f\sigma|[v_0,\dots,\hat v_i,\dots,v_n]\\
+  &=\partial_n(f_\#\sigma).
+\end{aligned}
+\]
+Es decir, da lo mismo tomar el simplejo y bajarlo y luego aplicar la frontera. Como el cuadrado conmuta en los elementos de la base de \(C_n(X)\), conmuta en todo \(C_n(X)\). Con esto queda demostrada la siguiente proposición.</p>
+<h4>Funtorialidad</h4>
+<div class="thm"><b>Proposición 4.34.</b> <i>Una función continua \(f\colon X\to Y\) induce un homomorfismo de complejos de cadenas
+\[
+  f_\#\colon C_\bullet(X)\longrightarrow C_\bullet(Y).
+\]
+En consecuencia, se tienen homomorfismos inducidos entre grupos de homología,
+\[
+  f_*=f_{*,n}\colon H_n(X)\longrightarrow H_n(Y).
+\]
+Más aún, se cumple:
+<ol>
+  <li>\((fg)_\#=f_\#g_\#\);</li>
+  <li>\(\mathrm{Id}_\#=\mathrm{Id}_{C_\bullet(X)}\);</li>
+  <li>\((fg)_*=f_*g_*\);</li>
+  <li>\(\mathrm{Id}_*=\mathrm{Id}_{H_n(X)}\).</li>
+</ol></i></div>
+<p>Ya se sabe que todo homomorfismo de complejos de cadenas induce homomorfismos entre los grupos de homología; a los de \(f_\#\) se les llama \(f_*\), y si se quiere ser muy explícito, \(f_{*,n}\). La propiedad 1, que el inducido por la composición es la composición de los inducidos, es súper fácil de corroborar a partir de la definición: solo hay que ver la definición y terminar de checarlo, y se queda de tarea. Lo mismo la propiedad 2: el inducido por la identidad de \(X\) es la identidad del complejo de cadenas de \(X\). De ellas se siguen las propiedades 3 y 4 para los inducidos en grupos de homología.</p>
+<p>Estas propiedades son justamente lo que se conoce como que la asignación que a cada \(X\) le asigna su complejo de cadenas es funtorial, y lo mismo la que a cada \(X\) le asigna sus grupos de homología. En el lenguaje de la teoría de categorías, se tienen funtores de la categoría de espacios topológicos en la categoría de complejos de cadenas de \(R\)-módulos,
+\[
+  C_\bullet\colon\mathrm{Top}\longrightarrow R\text{-}\mathrm{Comp},\qquad X\rightsquigarrow C_\bullet(X),
+\]
+que manda cada espacio topológico a su complejo de cadenas singulares y cada función continua al homomorfismo de complejos que induce, y, para cada \(n\ge 0\), un funtor
+\[
+  H_n\colon\mathrm{Top}\longrightarrow R\text{-}\mathrm{mod}.
+\]
+Estos funtores se van a seguir estudiando en los siguientes videos.</p>
+
+<div class="erratas"><h4>Observaciones y erratas del video</h4><ul>
+  <li><a href="https://www.youtube.com/watch?v=8OYbq6SucSA&amp;t=125" target="_blank" rel="noopener">2:05</a> En la pizarra se escribe \(\sum n_i\sigma_i\mapsto\sum n_if\sigma\), pero falta el subíndice: debe decir \(\sum n_if\sigma_i\).</li>
+</ul></div>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/funtorialidad.tex">funtorialidad.tex</a>.</p>
