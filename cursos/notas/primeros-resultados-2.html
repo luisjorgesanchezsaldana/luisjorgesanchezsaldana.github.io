@@ -1,0 +1,71 @@
+<!-- Fragmento de las notas de primeros-resultados-2. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.25 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.25.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=hJmbN49amAM&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>El \(0\)-ésimo grupo de homología</h4>
+<p>El objetivo de este video es dar una descripción bastante explícita de \(H_0(X)\).</p>
+<div class="thm"><b>Proposición 4.25.</b> <i>Para cualquier espacio \(X\), \(H_0(X;R)\) es una suma directa de copias de \(R\), una por cada componente arco-conexa de \(X\).</i></div>
+<p>Aquí se es muy explícito con los coeficientes, porque son importantes en el enunciado. Si se quiere tener algo concreto en la cabeza, piénsese que \(R\) es \(\mathbb Z\) o \(\mathbb Q\): entonces \(H_0(X;\mathbb Z)\) es el grupo abeliano libre generado por las componentes arco-conexas de \(X\), y \(H_0(X;\mathbb Q)\) es el espacio vectorial cuya base son las componentes arco-conexas de \(X\).</p>
+<p><i>Demostración.</i> En vista de la proposición del video anterior (Proposición 4.24), basta mostrar la proposición para \(X\) arco-conexo: el caso general se sigue de descomponer \(X\) en sus componentes arco-conexas y usar esa proposición para descomponer la homología como suma directa.</p>
+<p>Supóngase entonces que \(X\) es arco-conexo. Para calcular \(H_0\) solo hay que considerar la colita del complejo de cadenas singulares,
+\[
+  C_1(X)\xrightarrow{\ \partial_1\ }C_0(X)\longrightarrow 0,
+\]
+de donde se concluye (omitiendo la \(R\)) que
+\[
+  H_0(X)\cong C_0(X)/\operatorname{Im}\partial_1,
+\]
+porque el núcleo de la frontera \(C_0(X)\to 0\) es todo \(C_0(X)\).</p>
+<p>Se define el homomorfismo
+\[
+  \varepsilon\colon C_0(X)\longrightarrow R,\qquad \sum n_i\sigma_i\longmapsto\sum n_i ,
+\]
+que manda una \(0\)-cadena singular a la suma de sus coeficientes. Si \(X\neq\varnothing\), hay al menos un \(0\)-simplejo singular, y entonces \(\varepsilon\) es suprayectivo. Basta mostrar que \(\ker\varepsilon=\operatorname{Im}\partial_1\), porque entonces, por el primer teorema de isomorfismo,
+\[
+  R\cong C_0(X)/\ker\varepsilon=C_0(X)/\operatorname{Im}\partial_1\cong H_0(X).
+\]</p>
+<p><i>\(\operatorname{Im}\partial_1\subseteq\ker\varepsilon\).</i> Sea \(\sigma\colon\Delta^1\to X\) un \(1\)-simplejo singular, es decir, un elemento de la base de \(C_1(X)\). Por la definición de frontera,
+\[
+  \varepsilon(\partial_1\sigma)=\varepsilon\bigl(\sigma|[v_1]-\sigma|[v_0]\bigr)=1-1=0,
+\]
+pues cada uno de los dos sumandos es un \(0\)-simplejo singular con coeficiente \(1\), y \(\varepsilon\) es la suma de los coeficientes.</p>
+<p><i>\(\ker\varepsilon\subseteq\operatorname{Im}\partial_1\).</i> Supóngase que la \(0\)-cadena \(\sum n_i\sigma_i\) está en el núcleo de \(\varepsilon\), es decir,
+\[
+  \varepsilon\Bigl(\sum n_i\sigma_i\Bigr)=\sum n_i=0.
+\]
+Como cada \(\sigma_i\) es un \(0\)-simplejo singular, es decir, una función del espacio de un punto en \(X\), se puede identificar con un punto de \(X\). Se fija un punto \(x_0\in X\) cualquiera y se escogen caminos \(\tau_i\colon I\to X\) con \(\tau_i(0)=x_0\) y \(\tau_i(1)=\sigma_i\); estos caminos existen porque \(X\) es arco-conexo: ahí es donde se usa la hipótesis. Se define además el \(0\)-simplejo singular \(\sigma_0\colon\Delta^0\to X\) con imagen \(x_0\).</p>
+<figure>
+<svg viewBox="0 0 630 200" role="img" aria-label="caminos">
+<defs><marker id="nbm-caminos" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+<path class="f1" d="M330,110 C300,60 240,80 210,40" style="fill:none"/>
+<path class="f1" d="M270.0 71.2L261.9 69.0" marker-end="url(#nbm-caminos)"/>
+<circle class="endpt" cx="210" cy="40" r="3.8"/><text x="196" y="37" text-anchor="middle">σ₂</text>
+<text x="255" y="90" text-anchor="middle">τ₂</text>
+<path class="f1" d="M330,110 C360,60 420,80 450,35" style="fill:none"/>
+<path class="f1" d="M390.0 70.6L398.1 68.1" marker-end="url(#nbm-caminos)"/>
+<circle class="endpt" cx="450" cy="35" r="3.8"/><text x="466" y="34" text-anchor="middle">σ₁</text>
+<text x="400" y="95" text-anchor="middle">τ₁</text>
+<path class="f1" d="M330,110 C380,150 420,170 470,170" style="fill:none"/>
+<path class="f1" d="M400.0 155.0L408.1 158.4" marker-end="url(#nbm-caminos)"/>
+<circle class="endpt" cx="470" cy="170" r="3.8"/><text x="488" y="187" text-anchor="middle">σᵢ</text>
+<text x="410" y="175" text-anchor="middle">τᵢ</text>
+<circle class="endpt" cx="330" cy="110" r="3.8"/><text x="282" y="133" text-anchor="middle">x₀ = σ₀</text>
+</svg>
+<figcaption>Los caminos \(\tau_i\), que empiezan en \(x_0\) y terminan en los puntos \(\sigma_i\); como \(1\)-simplejos singulares, \(\partial_1\tau_i=\sigma_i-\sigma_0\).</figcaption>
+</figure>
+<p>Como \(I\) se identifica naturalmente con \(\Delta^1\), cada \(\tau_i\) es un \(1\)-simplejo singular, orientado de modo que comienza en \(x_0\) y termina en \(\sigma_i\). Entonces \(\partial_1\tau_i=\sigma_i-\sigma_0\), y
+\[
+  \partial_1\Bigl(\sum n_i\tau_i\Bigr)=\sum n_i\sigma_i-\Bigl(\sum n_i\Bigr)\sigma_0=\sum n_i\sigma_i ,
+\]
+pues en la segunda suma se puede factorizar \(\sigma_0\) y \(\sum n_i=0\). Así, el elemento \(\sum n_i\sigma_i\) del núcleo de \(\varepsilon\) está en la imagen de \(\partial_1\), que es lo que se quería demostrar.</p>
+<p>En resumen, \(H_0\) es altamente calculable: es una suma directa de copias de los coeficientes, una copia por cada componente arco-conexa. Si uno sabe cuántas componentes arco-conexas tiene el espacio que le interesa, \(H_0\) es facilísimo de calcular. Esto da el primer ejemplo de un cálculo de un grupo de homología.</p>
+<p><b>Ejemplo.</b> \(H_0(S^1;R)\cong R\). Si el espacio tuviera más componentes arco-conexas, se pondría un sumando \(R\) por cada una.</p>
+<p>En el siguiente video se continúa con el estudio de las propiedades muy básicas de la homología que se obtienen directamente de la definición.</p>
+
+<div class="erratas"><h4>Observaciones y erratas del video</h4><ul>
+  <li><a href="https://www.youtube.com/watch?v=hJmbN49amAM&amp;t=383" target="_blank" rel="noopener">6:23</a> En la pizarra se escribe \(\partial_1\bigl(\sum\tau_i\bigr)=\sum n_i\sigma_i-\sum n_i\sigma_0\), pero falta el coeficiente: debe decir \(\partial_1\bigl(\sum n_i\tau_i\bigr)=\sum n_i\sigma_i-\bigl(\sum n_i\bigr)\sigma_0\).</li>
+</ul></div>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/primeros-resultados-2.tex">primeros-resultados-2.tex</a>.</p>
