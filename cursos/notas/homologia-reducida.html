@@ -1,0 +1,61 @@
+<!-- Fragmento de las notas de homologia-reducida. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.27 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.27.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=-ZsDD45WHF0&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>Definición</h4>
+<p>En este video se habla de una pequeña variante de la homología singular, la <i>homología reducida</i>. Es sobre todo conveniente a la hora de hacer cuentas; quizá ahorita no se note, pero se verá cuando aparezcan ejemplos. Al calcular la homología de un espacio, a veces hay que distinguir entre las dimensiones \(0\) y \(1\) y las dimensiones grandes; con la homología reducida muchas de las cuentas se pueden hacer sin recurrir a casos de dimensión baja y casos de dimensión alta.</p>
+<p>Como siempre, \(X\) es un espacio topológico y \(R\) un anillo asociativo y con elemento unitario, que se puede seguir pensando como \(\mathbb Z\), \(\mathbb Q\), \(\mathbb R\) o \(\mathbb C\).</p>
+<div class="def"><b>Definición 4.27 (homología reducida).</b> Los <i>grupos de homología reducida de \(X\) con coeficientes en \(R\)</i>, que se denotan \(\tilde H_n(X;R)\), son los grupos de homología del siguiente complejo:
+\[
+  \cdots\to C_n(X)\xrightarrow{\partial_n}C_{n-1}(X)\to\cdots\to C_2(X)\xrightarrow{\partial_2}C_1(X)\xrightarrow{\partial_1}C_0(X)\xrightarrow{\varepsilon}R\to 0,
+\]
+donde
+\[
+  \varepsilon\Bigl(\sum n_i\sigma_i\Bigr)=\sum n_i .
+\]
+A \(\varepsilon\) se le llama el <i>homomorfismo de aumentación</i>.</div>
+<p>Es decir, se usa la misma notación que para los grupos de homología singular, pero con una tilde arriba de la \(H\). El complejo es casi igualito al complejo de cadenas singulares: las fronteras son las mismas, y lo único que cambia es que, antes del \(0\) final, se pone \(R\), los coeficientes. El último homomorfismo es el \(\varepsilon\) que se definió al calcular \(H_0\) (demostración de la Proposición 4.25): manda una \(0\)-cadena singular a la suma de sus coeficientes. El nombre «homomorfismo de aumentación» es muy usado, sobre todo en álgebra homológica, y también en homología singular.</p>
+<h4>Comparación con la homología singular</h4>
+<p>El complejo de cadenas original, el que se usa para definir la homología singular, solo se modificó en su último pedazo. Por eso la homología de este complejo en \(C_1(X)\) sigue siendo la misma que la del complejo de cadenas singulares, el núcleo de \(\partial_1\) entre la imagen de \(\partial_2\), y lo mismo en todas las dimensiones mayores. Así,
+\[
+  \tilde H_n(X;R)=H_n(X;R)\qquad\text{para todo } n\ge 1 .
+\]
+Es decir, el único grupo de homología que podría ser diferente entre los reducidos y los no reducidos es \(H_0\): es el único que se está modificando.</p>
+<h4>La homología reducida de un punto</h4>
+<p>Recuérdese (Proposición 4.26) que si \(X=\{x\}\) es el espacio que consiste de un solo punto, entonces
+\[
+  H_n(X;R)=\begin{cases} R & \text{si } n=0,\\ 0 & \text{si } n>0.\end{cases}
+\]
+Lo primero que uno piensa es: ¿cómo es posible que el espacio de un punto tenga homología no trivial en dimensión \(0\), y además bastante grande, pues el anillo \(R\) es grande? Uno creería que todos sus grupos de homología deberían ser \(0\). Pues para la homología reducida sí son todos \(0\).</p>
+<p>Para verificarlo, solo hay que calcular la homología en dimensión \(0\), porque para \(n\ge 1\) los grupos de homología reducida y no reducida son los mismos. Recuérdese que
+\[
+  H_0(X;R)=C_0(X)/\operatorname{Im}\partial_1\cong R,
+\]
+y que el isomorfismo viene dado por \(\varepsilon\) (Proposición 4.25). Es decir, la sucesión
+\[
+  0\to\operatorname{Im}\partial_1\longrightarrow C_0(X)\xrightarrow{\ \varepsilon\ }R\to 0
+\]
+es exacta. Esto quiere decir que el complejo de la definición es exacto en \(C_0(X)\), y entonces su homología en el nivel \(0\) es cero: \(\tilde H_0(X;R)=0\). Por lo tanto, para el espacio de un punto,
+\[
+  \tilde H_n(X;R)=0\qquad\forall n .
+\]
+Quizá ahorita no se note que esto sea tan conveniente, pero lo va a ser, sobre todo a la hora de hacer cuentas.</p>
+<h4>El caso general</h4>
+<p>Para un espacio topológico \(X\) en general, \(\varepsilon|_{\operatorname{Im}\partial_1}=0\) (ver la demostración de la Proposición 4.25). Por lo tanto \(\varepsilon\) induce un homomorfismo \(H_0(X;R)\to R\), que claramente es suprayectivo, y cuyo núcleo es justamente el grupo de homología reducida \(\tilde H_0(X;R)\). Es decir, se tiene la sucesión exacta corta
+\[
+  0\to\tilde H_0(X;R)\longrightarrow H_0(X;R)\xrightarrow{\ \varepsilon\ }R\to 0 .
+\]</p>
+<p><b>Ejercicio.</b> Verificar que, entonces,
+\[
+  H_0(X;R)\cong\tilde H_0(X;R)\oplus R .
+\]</p>
+<p>Así, el \(0\)-ésimo grupo de homología reducida es en general diferente del \(0\)-ésimo grupo de homología singular, pero siempre es un sumando directo suyo, lo que da más información acerca de cómo se ve ese grupo.</p>
+
+<div class="erratas"><h4>Observaciones y erratas del video</h4><ul>
+  <li><a href="https://www.youtube.com/watch?v=-ZsDD45WHF0&amp;t=115" target="_blank" rel="noopener">1:55</a> Se dice que \(\varepsilon\) se definió en el video anterior, al calcular la homología de un punto (y, alrededor de 4:54, que ahí se demostró que \(C_0(X)/\operatorname{Im}\partial_1\cong R\) vía \(\varepsilon\)), pero \(\varepsilon\) y ese isomorfismo vienen del video del \(0\)-ésimo grupo de homología (demostración de la Proposición 4.25).</li>
+  <li><a href="https://www.youtube.com/watch?v=-ZsDD45WHF0&amp;t=391" target="_blank" rel="noopener">6:31</a> Se dice que, para \(X\) en general, el homomorfismo \(H_0(X;R)\to R\) inducido por \(\varepsilon\) es claramente suprayectivo; eso requiere \(X\neq\varnothing\). Si \(X=\varnothing\), el complejo reducido es \(0\to R\to 0\) con \(R\) en dimensión \(-1\), \(H_0(X;R)=0\) y \(H_0(X;R)\cong\tilde H_0(X;R)\oplus R\) no se cumple.</li>
+</ul></div>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/homologia-reducida.tex">homologia-reducida.tex</a>.</p>
