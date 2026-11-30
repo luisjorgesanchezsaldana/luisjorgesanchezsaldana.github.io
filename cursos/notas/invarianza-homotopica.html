@@ -1,0 +1,142 @@
+<!-- Fragmento de las notas de invarianza-homotopica. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.35 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.35.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=M_lQjH9wSlo&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>El teorema de invarianza homotópica</h4>
+<p>En este video se habla de invarianza homotópica. El resultado principal es que funciones homotópicas inducen la misma función en homología; como consecuencia inmediata, dos espacios homotópicamente equivalentes tienen grupos de homología isomorfos.</p>
+<p>Recuérdese que dos funciones \(f,g\colon X\to Y\) son <i>homotópicas</i>, \(f\simeq g\), si existe \(H\colon X\times I\to Y\) tal que
+\[
+  H(x,0)=f(x)\quad\text{y}\quad H(x,1)=g(x)\qquad\forall x\in X ;
+\]
+es decir, \(f\) se puede deformar en \(g\) a través de un intervalo de tiempo. También se recuerda que \(X\) es <i>homotópicamente equivalente</i> a \(Y\), \(X\simeq Y\), si y solo si existen funciones \(f\colon X\to Y\) y \(g\colon Y\to X\) tales que
+\[
+  g\circ f\simeq\mathrm{Id}_X\qquad\text{y}\qquad f\circ g\simeq\mathrm{Id}_Y .
+\]
+Es casi como un homeomorfismo, salvo que solo se pide que las composiciones sean homotópicas a la identidad, no iguales. A cualquiera de estas funciones, \(f\) o \(g\), se le llama una <i>equivalencia homotópica</i>: es una función que tiene una inversa homotópica.</p>
+<div class="thm"><b>Teorema 4.35 (invarianza homotópica).</b> <i>Si \(f\simeq g\colon X\to Y\), entonces \(f_*=g_*\colon H_n(X)\to H_n(Y)\) para todo \(n\).</i></div>
+<p>Este resultado no es enteramente obvio. Los elementos de \(H_n(X)\) son clases de cadenas singulares; una clase representada por una cadena se manda con \(f\) y con \(g\), y lo que se sabe es que \(f\) se puede deformar en \(g\) en el tiempo, pero ¿por qué eso diría que las dos cadenas son homólogas? Con la demostración se verá por qué es cierto. A esta propiedad se le llama la <i>invarianza homotópica</i> de la homología.</p>
+<div class="thm"><b>Corolario 4.36.</b> <i>Si \(f\colon X\to Y\) es una equivalencia homotópica, entonces \(f_*\colon H_n(X)\to H_n(Y)\) es un isomorfismo para todo \(n\).</i></div>
+<p>Es en serio un corolario inmediato: solo hay que usar el Teorema 4.35 y las propiedades de funtorialidad (Proposición 4.34). La demostración se queda de tarea.</p>
+<p><b>Ejemplo.</b> Si \(X\simeq\mathrm{pt}\), es decir, si \(X\) es <i>contraíble</i> (por definición, homotópicamente equivalente al espacio de un punto), entonces la homología de \(X\) es la de un punto (Proposición 4.26):
+\[
+  H_n(X)=\begin{cases} R & \text{si } n=0,\\ 0 & \text{si } n\neq 0.\end{cases}
+\]
+Así se tienen muchos más cálculos explícitos de homología: por ejemplo, cualquier \(\mathbb R^n\) y cualquier árbol son contraíbles, y en automático ya se tiene calculada su homología.</p>
+<h4>La subdivisión de \(\Delta^n\times I\)</h4>
+<p>En el video donde se definieron las homotopías entre homomorfismos de complejos de cadenas, se dijo que la definición no era tan intuitiva ni tan clara. Ahora se verá que siempre que se tienen funciones homotópicas, entre los homomorfismos inducidos en los complejos de cadenas singulares se puede definir una homotopía de complejos de cadenas; ahí va a tener más sentido esa definición. La homotopía se define de manera muy geométrica.</p>
+<p><i>Demostración del Teorema 4.35.</i> Primero se divide \(\Delta^n\times I\) en \((n+1)\)-simplejos, como si fuera un rompecabezas o un lego; esto ayuda porque una homotopía siempre se puede restringir a cada una de las piezas. En \(\Delta^n\times I\), sea
+\[
+  \Delta^n\times\{0\}=[v_0,\dots,v_n]\qquad\text{y}\qquad\Delta^n\times\{1\}=[w_0,\dots,w_n],
+\]
+de manera que \(v_i\) está exactamente abajo de \(w_i\). Conviene tener en mente las dos subdivisiones de la figura (como la del libro de Hatcher): \(\Delta^1\times I\) se divide en dos \(2\)-simplejos, y el cilindro \(\Delta^2\times I\) en tres \(3\)-simplejos. Para formar el primero se toman los vértices de abajo con uno de arriba; para el siguiente, menos vértices de abajo y más de arriba; y el último tiene un solo vértice de abajo y todos los de arriba.</p>
+<figure>
+<svg viewBox="0 0 510 205" role="img" aria-label="prismas" style="max-width:637px">
+<polygon points="60,175 60,45 190,45" style="fill:var(--accent);opacity:0.1;stroke:none"/>
+<polygon points="60,175 190,175 190,45" style="fill:var(--accent);opacity:0.22;stroke:none"/>
+<line class="f0" x1="60" y1="175" x2="190" y2="175"/>
+<line class="f0" x1="60" y1="45" x2="190" y2="45"/>
+<line class="f0" x1="60" y1="175" x2="60" y2="45"/>
+<line class="f0" x1="190" y1="175" x2="190" y2="45"/>
+<line class="arr" x1="60" y1="175" x2="190" y2="45"/>
+<circle class="endpt" cx="60" cy="175" r="3.5"/>
+<circle class="endpt" cx="190" cy="175" r="3.5"/>
+<circle class="endpt" cx="60" cy="45" r="3.5"/>
+<circle class="endpt" cx="190" cy="45" r="3.5"/>
+<text x="46" y="195" text-anchor="middle">v₀</text>
+<text x="204" y="195" text-anchor="middle">v₁</text>
+<text x="46" y="37" text-anchor="middle">w₀</text>
+<text x="204" y="37" text-anchor="middle">w₁</text>
+<text class="dim" x="125" y="23" text-anchor="middle">Δ¹ × I</text>
+<polygon points="300,180 450,180 400,145" style="fill:var(--accent);opacity:0.12;stroke:none"/>
+<line class="f0" x1="300" y1="180" x2="450" y2="180"/>
+<line class="f0" x1="300" y1="60" x2="450" y2="60"/>
+<line class="f0" x1="450" y1="60" x2="400" y2="25"/>
+<line class="f0" x1="300" y1="60" x2="400" y2="25"/>
+<line class="f0" x1="300" y1="180" x2="300" y2="60"/>
+<line class="f0" x1="450" y1="180" x2="450" y2="60"/>
+<line class="f0" x1="300" y1="180" x2="400" y2="145" style="stroke-dasharray:4 3"/>
+<line class="f0" x1="450" y1="180" x2="400" y2="145" style="stroke-dasharray:4 3"/>
+<line class="f0" x1="400" y1="145" x2="400" y2="25" style="stroke-dasharray:4 3"/>
+<line class="arr" x1="300" y1="180" x2="450" y2="60"/>
+<line class="arr" x1="300" y1="180" x2="400" y2="25"/>
+<line class="arr" x1="450" y1="180" x2="400" y2="25"/>
+<circle class="endpt" cx="300" cy="180" r="3.5"/>
+<circle class="endpt" cx="450" cy="180" r="3.5"/>
+<circle class="endpt" cx="400" cy="145" r="3.5"/>
+<circle class="endpt" cx="300" cy="60" r="3.5"/>
+<circle class="endpt" cx="450" cy="60" r="3.5"/>
+<circle class="endpt" cx="400" cy="25" r="3.5"/>
+<text x="286" y="200" text-anchor="middle">v₀</text>
+<text x="464" y="200" text-anchor="middle">v₁</text>
+<text x="416" y="135" text-anchor="middle">v₂</text>
+<text x="286" y="52" text-anchor="middle">w₀</text>
+<text x="464" y="52" text-anchor="middle">w₁</text>
+<text x="400" y="15" text-anchor="middle">w₂</text>
+<text class="dim" x="492" y="123" text-anchor="middle">Δ² × I</text>
+</svg>
+<figcaption>Las subdivisiones de \(\Delta^1\times I\) en los \(2\)-simplejos \([v_0,w_0,w_1]\) y \([v_0,v_1,w_1]\), y de \(\Delta^2\times I\) en los \(3\)-simplejos \([v_0,w_0,w_1,w_2]\), \([v_0,v_1,w_1,w_2]\) y \([v_0,v_1,v_2,w_2]\); cada \(v_i\) está exactamente abajo de \(w_i\).</figcaption>
+</figure>
+<p>El \(n\)-simplejo \([v_0,\dots,v_i,w_{i+1},\dots,w_n]\) es la gráfica de la función
+\[
+  \varphi_i\colon\Delta^n\to I,\qquad (t_0,\dots,t_n)\longmapsto t_{i+1}+\dots+t_n .
+\]
+Esta función está bien definida porque las coordenadas de un punto de \(\Delta^n\) son mayores o iguales que \(0\) y suman \(1\), así que \(t_{i+1}+\dots+t_n\) es un número entre \(0\) y \(1\). Que el simplejo es la gráfica de \(\varphi_i\) se ve porque sus vértices están en la gráfica y \(\varphi_i\) es (la restricción de) una función lineal, así que toda la envolvente convexa de los vértices está en la gráfica, y de hecho es toda la gráfica.</p>
+<p>La gráfica de \(\varphi_i\) está por debajo de la gráfica de \(\varphi_{i-1}\), es decir, \(\varphi_i\le\varphi_{i-1}\), pues \(\varphi_{i-1}\) suma más coordenadas. La región entre estas dos gráficas es
+\[
+  [v_0,\dots,v_i,w_i,\dots,w_n],
+\]
+el cual es un \((n+1)\)-simplejo, porque \(w_i\notin[v_0,\dots,v_i,w_{i+1},\dots,w_n]\) (es decir, \(w_i\) no está en la gráfica de \(\varphi_i\)).</p>
+<p>De la cadena de desigualdades
+\[
+  0=\varphi_n\le\varphi_{n-1}\le\cdots\le\varphi_0\le\varphi_{-1}=1
+\]
+se tiene que \(\Delta^n\times I\) es la unión de los \((n+1)\)-simplejos \([v_0,\dots,v_i,w_i,\dots,w_n]\); aquí \(\varphi_n\) es la función \(0\) (no se suma nada), la tapa de abajo, y \(\varphi_{-1}\) es la función constante \(1\), la tapa de arriba. Además, como estos simplejos son las regiones entre dos gráficas consecutivas, dos de ellos solo se intersectan en caras de dimensión \(n\).</p>
+<p><i>El operador prisma.</i> Sea \(F\colon X\times I\to Y\) una homotopía entre \(f\) y \(g\). Se define el <i>operador prisma</i>
+\[
+  P\colon C_n(X)\longrightarrow C_{n+1}(Y),\qquad
+  P(\sigma)=\sum_i(-1)^iF\circ(\sigma\times\mathrm{Id})|[v_0,\dots,v_i,w_i,\dots,w_n],
+\]
+en cada \(n\)-simplejo singular \(\sigma\colon\Delta^n\to X\), y se extiende por linealidad. Aquí \(\sigma\times\mathrm{Id}\colon\Delta^n\times I\to X\times I\), que se compone con \(F\colon X\times I\to Y\), y la suma recorre los valores \(i=0,\dots,n\). Es decir, \(F\circ(\sigma\times\mathrm{Id})\) se restringe a cada uno de los \((n+1)\)-simplejos de la subdivisión; cada sumando es un \((n+1)\)-simplejo singular en \(Y\), así que en efecto \(P(\sigma)\in C_{n+1}(Y)\). El operador prisma no solo se usa en esta demostración.</p>
+<p>Ahora se ve que \(P\) es una homotopía entre \(f_\#\) y \(g_\#\), es decir,
+\[
+  \partial P=g_\#-f_\#-P\partial ,
+\]
+que es la definición de homotopía de complejos de cadenas, con los términos un poco reacomodados. La expresión de \(\partial P(\sigma)\) es muy parecida a la que aparecía al demostrar que \(\partial\circ\partial=0\) (Proposición 4.22): \(P\) ya es una suma alternada, y al aplicar \(\partial\) a cada término aparece otra suma alternada, en la que se elimina uno de los \(v_j\) o uno de los \(w_j\):
+\[
+\begin{aligned}
+  \partial P(\sigma)&=\sum_{j\le i}(-1)^i(-1)^jF\circ(\sigma\times\mathrm{Id})|[v_0,\dots,\hat v_j,\dots,v_i,w_i,\dots,w_n]\\
+  &\quad+\sum_{j\ge i}(-1)^i(-1)^{j+1}F\circ(\sigma\times\mathrm{Id})|[v_0,\dots,v_i,w_i,\dots,\hat w_j,\dots,w_n].
+\end{aligned}
+\]
+Aparece el viejo conocido desfase de signos: \((-1)^j\) en una suma y \((-1)^{j+1}\) en la otra. Los términos con \(i=j\) se cancelan en ambas sumas, justamente por el desfase de signos (por ejemplo, el término con \([v_0,w_1,\dots,w_n]\) aparece en la primera suma con \(i=j=1\) y en la segunda con \(i=j=0\), con signos contrarios), excepto
+\[
+  F\circ(\sigma\times\mathrm{Id})|[\hat v_0,w_0,\dots,w_n]=g\circ\sigma=g_\#\sigma
+\]
+y
+\[
+  -F\circ(\sigma\times\mathrm{Id})|[v_0,\dots,v_n,\hat w_n]=-f\circ\sigma=-f_\#\sigma .
+\]
+En efecto, \([w_0,\dots,w_n]\) es la tapa de arriba del producto \(\Delta^n\times I\), donde la homotopía es \(g\), y \([v_0,\dots,v_n]\) es la tapa de abajo, donde es \(f\). Geométricamente, lo que se calcula son las fronteras de cada uno de los simplejos de la subdivisión: cada simplejo comparte una cara con el simplejo inmediatamente arriba, y por eso se cancelan; las únicas caras que no tienen con qué cancelarse, porque no son compartidas por dos simplejos, son la tapa de arriba y la de abajo.</p>
+<p>Por otro lado,
+\[
+\begin{aligned}
+  P\partial(\sigma)&=\sum_{i&lt;j}(-1)^i(-1)^jF\circ(\sigma\times\mathrm{Id})|[v_0,\dots,v_i,w_i,\dots,\hat w_j,\dots,w_n]\\
+  &\quad+\sum_{i>j}(-1)^{i-1}(-1)^jF\circ(\sigma\times\mathrm{Id})|[v_0,\dots,\hat v_j,\dots,v_i,w_i,\dots,w_n].
+\end{aligned}
+\]
+Esta expresión es prácticamente la misma que la de \(\partial P(\sigma)\), salvo que arriba las sumas son con \(j\le i\) y \(j\ge i\), y aquí con desigualdades estrictas. Como los términos con \(i=j\) de \(\partial P(\sigma)\) se cancelan salvo los dos excepcionales, y los términos con \(j&lt;i\) y con \(j>i\) son, salvo el signo, los de \(P\partial(\sigma)\), se obtiene
+\[
+  \partial P(\sigma)=g_\#(\sigma)-f_\#(\sigma)-P\partial(\sigma).
+\]
+Para obtener la expresión de \(P\partial(\sigma)\) hay que hacer las cuentas con cuidado: primero se saca la frontera de \(\sigma\), que es una suma alternada en la que se va quitando cada uno de los vértices, y luego se aplica el operador prisma, que a su vez es otra suma alternada. Es muy buen ejercicio terminar de convencerse de cómo sale todo esto.</p>
+<p>Así, \(f_\#\) y \(g_\#\) son homotópicos como homomorfismos de complejos de cadenas, y homomorfismos homotópicos de complejos de cadenas inducen la misma función en homología. Por lo tanto \(f_*=g_*\).</p>
+<p>Como se advirtió desde el principio, el teorema no es nada obvio, y la demostración es sobre todo la parte combinatoria: pelearse con los índices y las sumatorias es bastante denso desde el punto de vista de la notación. El teorema de invarianza homotópica es sin duda una de las propiedades súper fundamentales de la homología.</p>
+
+<div class="erratas"><h4>Observaciones y erratas del video</h4><ul>
+  <li><a href="https://www.youtube.com/watch?v=M_lQjH9wSlo&amp;t=538" target="_blank" rel="noopener">8:58</a> Se dice que las coordenadas de un punto de \(\Delta^n\) suman menor o igual que \(1\), pero suman exactamente \(1\) (y son mayores o iguales que \(0\)); de todos modos \(t_{i+1}+\dots+t_n\in[0,1]\).</li>
+  <li><a href="https://www.youtube.com/watch?v=M_lQjH9wSlo&amp;t=910" target="_blank" rel="noopener">15:10</a> En la pizarra se escribe \(\sigma\times\mathrm{Id}\colon\Delta^n\times I\to X\times I\xrightarrow{F}Y\times I\), pero como \(F\colon X\times I\to Y\), la composición \(F\circ(\sigma\times\mathrm{Id})\) va a dar a \(Y\).</li>
+</ul></div>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/invarianza-homotopica.tex">invarianza-homotopica.tex</a>.</p>
