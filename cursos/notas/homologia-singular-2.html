@@ -1,0 +1,84 @@
+<!-- Fragmento de las notas de homologia-singular-2. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.24 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.24.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=2qRTWpy1hrg&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>Recordatorio de la definición</h4>
+<p>En este video se recuerda la definición de homología singular, que ya se dio en el video anterior (donde todo se hizo muy despacio y con mucho detalle), y se hacen algunos comentarios adicionales que ayudan a aclarar la construcción.</p>
+<p>Se tiene \(X\) un espacio topológico y \(R\) un anillo asociativo y con elemento unitario. Como antes, se puede pensar que \(R\) es \(\mathbb Z\), \(\mathbb Q\), \(\mathbb R\) o \(\mathbb C\), pero se recomienda concentrarse nada más en el caso \(R=\mathbb Z\). A \(X\) se le asocia el complejo de cadenas singulares (Definición 4.23), que también se puede denotar \(C_\bullet(X;R)\) si se quiere enfatizar que los coeficientes están en el anillo \(R\), y a este complejo se le asocian sus grupos de homología \(H_n(X;R)\), para todo \(n\):
+\[
+  X\rightsquigarrow C_\bullet(X;R)\rightsquigarrow H_n(X;R)\quad\forall n.
+\]</p>
+<p>Para \(n\ge 0\), \(C_n(X)\) (se omite la \(R\)) es el \(R\)-módulo libre generado por los \(n\)-simplejos singulares (Definición 4.20), es decir, las combinaciones lineales finitas
+\[
+  C_n(X)=\Bigl\{\,\sum_{i=1}^{m} r_i\sigma_i \;\Bigm|\; r_i\in R,\ \sigma_i\colon\Delta^n\to X\,\Bigr\},
+\]
+donde cada \(\sigma_i\) es una función continua del \(n\)-simplejo estándar en \(X\). Algo en lo que no se hizo suficiente énfasis en el video anterior: esto tiene sentido cuando \(n\ge 0\), porque solo para \(n\ge 0\) está definido el \(n\)-simplejo estándar. Por eso se define
+\[
+  C_n(X)=0\quad\text{para } n&lt;0,
+\]
+y con esto quedan definidos estos módulos para todo \(n\in\mathbb Z\).</p>
+<p>Luego se tiene la frontera \(\partial_n\colon C_n(X)\to C_{n-1}(X)\) (Definición 4.21): aplicada a un elemento de la base, es decir, a un \(n\)-simplejo singular \(\sigma\), es la suma alternada de las restricciones de \(\sigma\) a sus caras de codimensión \(1\),
+\[
+  \partial_n(\sigma)=\sum_{i=0}^{n}(-1)^i\,\sigma|[v_0,\dots,\hat v_i,\dots,v_n].
+\]</p>
+<p>Por ejemplo, en dimensión \(n=2\), \(\sigma\) es una función que va del \(2\)-simplejo estándar, que es un triangulito, al espacio \(X\), y quién sabe cómo se vea su imagen: de eso se trata lo de <i>singular</i>. El \(2\)-simplejo estándar viene con sus vértices etiquetados \(v_0,v_1,v_2\), y omitiendo cada vértice se obtiene
+\[
+  \partial_2(\sigma)=\sigma|[v_1,v_2]-\sigma|[v_0,v_2]+\sigma|[v_0,v_1]
+\]
+(en el pizarrón se escribe simplemente \([v_1,v_2]-[v_0,v_2]+[v_0,v_1]\)). Esto es una \(1\)-cadena. La arista \([v_1,v_2]\) está orientada de índice menor a mayor y \(\sigma\) la manda a algún lado de \(X\); lo mismo pasa con \([v_0,v_1]\) y con \([v_0,v_2]\). La suma es algo formal, pero cada uno de los sumandos es una función que va a dar al espacio \(X\): la frontera es una cadena que recuerda cómo se manda cada una de las caras de codimensión \(1\) del simplejo singular.</p>
+<figure>
+<svg viewBox="0 0 660 205" role="img" aria-label="sigma2">
+<defs><marker id="nbm-sigma2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+<polygon points="60,165 110,70 170,165" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<line class="f0" x1="60" y1="165" x2="110" y2="70"/><path class="f0" d="M60 165L89.00 109.90" marker-end="url(#nbm-sigma2)"/>
+<line class="f0" x1="110" y1="70" x2="170" y2="165"/><path class="f0" d="M110 70L144.80 125.10" marker-end="url(#nbm-sigma2)"/>
+<line class="f0" x1="60" y1="165" x2="170" y2="165"/><path class="f0" d="M60 165L123.80 165.00" marker-end="url(#nbm-sigma2)"/>
+<circle class="endpt" cx="60" cy="165" r="3.8"/>
+<text x="48" y="190" text-anchor="middle">v₀</text>
+<circle class="endpt" cx="110" cy="70" r="3.8"/>
+<text x="110" y="60" text-anchor="middle">v₁</text>
+<circle class="endpt" cx="170" cy="165" r="3.8"/>
+<text x="182" y="190" text-anchor="middle">v₂</text>
+<line class="arr" x1="190" y1="115" x2="240" y2="115" marker-end="url(#nbm-sigma2)"/><text x="215" y="103" text-anchor="middle">σ</text>
+<path class="arr" d="M260,70 C300,25 560,20 620,45 C660,65 650,160 620,180 C560,205 300,200 265,170 C235,145 235,95 260,70 Z" style="fill:none"/>
+<text x="635" y="35" text-anchor="middle">X</text>
+<path d="M330,120 C360,70 430,60 470,85 C510,105 560,80 575,110 C590,140 540,150 500,140 C450,130 410,160 370,150 C345,145 315,140 330,120 Z" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<path class="f1" d="M330,120 C360,70 430,60 470,85 C510,105 560,80 575,110 C590,140 540,150 500,140 C450,130 410,160 370,150 C345,145 315,140 330,120 Z" style="fill:none"/>
+</svg>
+<figcaption>Un \(2\)-simplejo singular \(\sigma\colon\Delta^2\to X\): las aristas de \(\Delta^2=[v_0,v_1,v_2]\), orientadas de subíndice menor a mayor, van a dar a algún lado de \(X\), y \(\partial_2(\sigma)\) es la \(1\)-cadena formada por sus restricciones a ellas.</figcaption>
+</figure>
+<p>Luego se demostró que \(\partial_{n-1}\circ\partial_n=0\) (Proposición 4.22), de modo que en efecto se tiene un complejo de cadenas, y sus grupos de homología son los grupos de homología singular de \(X\) con coeficientes en \(R\).</p>
+<h4>Las cadenas de dimensión \(0\) y \(1\)</h4>
+<p>Ahora la atención se concentra en los módulos \(C_n(X)\).</p>
+<p>\(C_0(X)\) son todas las combinaciones lineales de \(0\)-simplejos singulares. Un \(0\)-simplejo singular es simplemente una función \(\sigma\colon\Delta^0=\{v_0\}\to X\), y como el \(0\)-simplejo estándar esencialmente solo contiene un punto, \(v_0\), una función así solo manda \(v_0\) a un punto \(x_0\) de \(X\). Así, el conjunto de todas estas funciones está en biyección con los puntos de \(X\): por cada \(0\)-simplejo singular se tiene un punto en \(X\), y al revés:
+\[
+  \bigl\{\sigma\colon\Delta^0=\{v_0\}\to X,\ v_0\mapsto x_0\bigr\}\longleftrightarrow X .
+\]
+Es decir, \(C_0(X)\) es el \(R\)-módulo libre generado por los puntos de \(X\). Esto da una idea de que estos módulos pueden ser súper grandes: si \(X\) es un espacio infinito, por ejemplo \(X=\mathbb R\), entonces \(C_0(X)\) es una cosa gigante, inmensa.</p>
+<p>\(C_1(X)\) son las combinaciones lineales de \(1\)-simplejos singulares. Un \(1\)-simplejo singular es una función continua \(\sigma\colon\Delta^1\to X\), y el \(1\)-simplejo estándar se ve como \(v_0\), \(v_1\) y el segmento que los une. Entonces un \(1\)-simplejo singular es esencialmente un camino en \(X\); pero no solo eso: es un camino <i>orientado</i>, pues todo se está pensando con orientaciones. Así, \(C_1(X)\) son las combinaciones lineales de caminos (orientados) en \(X\).</p>
+<figure>
+<svg viewBox="0 0 660 205" role="img" aria-label="sigma1">
+<defs><marker id="nbm-sigma1" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+<line class="f0" x1="60" y1="110" x2="170" y2="110"/><path class="f0" d="M60 110L123.80 110.00" marker-end="url(#nbm-sigma1)"/>
+<circle class="endpt" cx="60" cy="110" r="3.8"/><text x="60" y="137" text-anchor="middle">v₀</text>
+<circle class="endpt" cx="170" cy="110" r="3.8"/><text x="170" y="137" text-anchor="middle">v₁</text>
+<line class="arr" x1="190" y1="110" x2="240" y2="110" marker-end="url(#nbm-sigma1)"/><text x="215" y="98" text-anchor="middle">σ</text>
+<path class="arr" d="M260,60 C320,20 580,25 620,50 C655,75 645,165 610,180 C540,200 310,195 270,165 C240,140 235,85 260,60 Z" style="fill:none"/><text x="635" y="35" text-anchor="middle">X</text>
+<path class="f1" d="M320,150 C350,90 390,160 420,110 C450,60 480,140 510,100 C530,75 545,85 565,70" style="fill:none"/>
+<path class="f1" d="M416,116.5L423,105" marker-end="url(#nbm-sigma1)"/>
+<circle class="endpt" cx="320" cy="150" r="3.8"/><circle class="endpt" cx="565" cy="70" r="3.8"/>
+<text x="290" y="140" text-anchor="middle">σ(v₀)</text><text x="575" y="57" text-anchor="middle">σ(v₁)</text>
+</svg>
+<figcaption>Un \(1\)-simplejo singular \(\sigma\colon\Delta^1\to X\) es un camino orientado en \(X\), de \(\sigma(v_0)\) a \(\sigma(v_1)\).</figcaption>
+</figure>
+<p>¿Cuántos caminos hay en un espacio \(X\)? Depende del espacio: si \(X\) es un punto, solo hay uno; si es una cantidad finita de puntos con la topología discreta, solo hay una cantidad finita. Pero, por ejemplo, en la esfera hay muchísimos caminos, una cantidad innumerable, y \(C_1(X)\) es el módulo libre generado por ese conjunto, que podría ser supergigante. Igual que \(C_0(X)\), \(C_1(X)\) también es muy muy gigante.</p>
+<p>Entonces uno podría pensar que los grupos de homología de un espacio son súper gigantes: los \(C_n(X)\) son gigantes, nada dice que los núcleos sean chicos, y las imágenes también podrían ser muy grandes. En principio pareciera que los grupos de homología son bichos súper monstruosos. Para sorpresa de mucha gente (el autor incluido, en su momento), para espacios razonables estos grupos en realidad no son tan grandes: por ejemplo, si \(R=\mathbb Z\) y \(X\) es un complejo CW con un número finito de células, los grupos de homología son finitamente generados. Así, los grupos de homología del toro, de la esfera o de cualquier superficie compacta son finitamente generados, lo cual es muy sorprendente porque para nada se ve directamente de la definición.</p>
+<p>A partir de ahí, \(C_2(X)\) ya es más difícil: son combinaciones de funciones de un triángulo en \(X\), que no son cosas tan familiares como los caminos, que se estudiaron con el grupo fundamental, y no tienen una interpretación geométrica tan familiar; mucho menos \(C_3(X)\), \(C_4(X)\), etcétera. Probablemente esta definición de homología no sea la más intuitiva: después de verla, uno no puede decir de inmediato cuál es la homología de tal o cual espacio. Por eso, en los siguientes videos se van a calcular grupos de homología, al menos en casos muy particulares, y después se va a desarrollar toda una teoría para poder calcular grupos de homología de espacios más complicados.</p>
+
+<div class="erratas"><h4>Observaciones y erratas del video</h4><ul>
+  <li><a href="https://www.youtube.com/watch?v=2qRTWpy1hrg&amp;t=153" target="_blank" rel="noopener">2:33</a> En la pizarra se escribe \(\partial_n(\sigma)=\sum_{i=0}^{n}(-1)^n\,\sigma|[v_0,\dots,\hat v_i,\dots,v_n]\), pero el signo debe ser \((-1)^i\), como en la Definición 4.21: la suma es alternada en el índice \(i\).</li>
+</ul></div>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/homologia-singular-2.tex">homologia-singular-2.tex</a>.</p>

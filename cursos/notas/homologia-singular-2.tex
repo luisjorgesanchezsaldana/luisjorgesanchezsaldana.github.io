@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{2qRTWpy1hrg}
+\input{preambulo}
+\unidad{4}{24} % unidad 4; primer enunciado: 4.24
+
+\title{Homología singular: la definición de homología singular}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=2qRTWpy1hrg}{\guillemotleft{}Homología singular - definición de homología singular\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se recuerda la definición de los grupos de homología singular y se comentan las cadenas de dimensión 0 y 1.
+\normalsize
+
+\section*{Recordatorio de la definición}
+
+En este video se recuerda la definición de homología singular, que ya se dio en el video anterior (donde todo se hizo muy despacio y con mucho detalle), y se hacen algunos comentarios adicionales que ayudan a aclarar la construcción.
+
+Se tiene $X$ un espacio topológico y $R$ un anillo asociativo y con elemento unitario. Como antes, se puede pensar que $R$ es $\mathbb Z$, $\mathbb Q$, $\mathbb R$ o $\mathbb C$, pero se recomienda concentrarse nada más en el caso $R=\mathbb Z$. A $X$ se le asocia el complejo de cadenas singulares (Definición~4.23), que también se puede denotar $C_\bullet(X;R)$ si se quiere enfatizar que los coeficientes están en el anillo $R$, y a este complejo se le asocian sus grupos de homología $H_n(X;R)$, para todo $n$:
+\[
+  X\rightsquigarrow C_\bullet(X;R)\rightsquigarrow H_n(X;R)\quad\forall n.
+\]
+
+Para $n\ge 0$, $C_n(X)$ (se omite la $R$) es el $R$-módulo libre generado por los $n$-simplejos singulares (Definición~4.20), es decir, las combinaciones lineales finitas
+\[
+  C_n(X)=\Bigl\{\,\sum_{i=1}^{m} r_i\sigma_i \;\Bigm|\; r_i\in R,\ \sigma_i\colon\Delta^n\to X\,\Bigr\},
+\]
+donde cada $\sigma_i$ es una función continua del $n$-simplejo estándar en $X$. Algo en lo que no se hizo suficiente énfasis en el video anterior: esto tiene sentido cuando $n\ge 0$, porque solo para $n\ge 0$ está definido el $n$-simplejo estándar. Por eso se define
+\[
+  C_n(X)=0\quad\text{para } n<0,
+\]
+y con esto quedan definidos estos módulos para todo $n\in\mathbb Z$.
+
+Luego se tiene la frontera $\partial_n\colon C_n(X)\to C_{n-1}(X)$ (Definición~4.21): aplicada a un elemento de la base, es decir, a un $n$-simplejo singular $\sigma$, es la suma alternada de las restricciones de $\sigma$ a sus caras de codimensión $1$,
+\[
+  \partial_n(\sigma)=\sum_{i=0}^{n}(-1)^i\,\sigma|[v_0,\dots,\hat v_i,\dots,v_n].
+\]
+
+Por ejemplo, en dimensión $n=2$, $\sigma$ es una función que va del $2$-simplejo estándar, que es un triangulito, al espacio $X$, y quién sabe cómo se vea su imagen: de eso se trata lo de \emph{singular}. El $2$-simplejo estándar viene con sus vértices etiquetados $v_0,v_1,v_2$, y omitiendo cada vértice se obtiene
+\[
+  \partial_2(\sigma)=\sigma|[v_1,v_2]-\sigma|[v_0,v_2]+\sigma|[v_0,v_1]
+\]
+(en el pizarrón se escribe simplemente $[v_1,v_2]-[v_0,v_2]+[v_0,v_1]$). Esto es una $1$-cadena. La arista $[v_1,v_2]$ está orientada de índice menor a mayor y $\sigma$ la manda a algún lado de $X$; lo mismo pasa con $[v_0,v_1]$ y con $[v_0,v_2]$. La suma es algo formal, pero cada uno de los sumandos es una función que va a dar al espacio $X$: la frontera es una cadena que recuerda cómo se manda cada una de las caras de codimensión $1$ del simplejo singular.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\fill[azul,opacity=.18] (60,165) -- (110,70) -- (170,165) -- cycle;
+\draw[thick] (60, 165) -- (110, 70); \draw[thick,-{Stealth[length=7pt]}] (60, 165) -- (89.00,109.90);
+\draw[thick] (110, 70) -- (170, 165); \draw[thick,-{Stealth[length=7pt]}] (110, 70) -- (144.80,125.10);
+\draw[thick] (60, 165) -- (170, 165); \draw[thick,-{Stealth[length=7pt]}] (60, 165) -- (123.80,165.00);
+\fill[extremo] (60, 165) circle (3.5);
+\node[font=\small] at (48,185) {$v_{0}$};
+\fill[extremo] (110, 70) circle (3.5);
+\node[font=\small] at (110,55) {$v_{1}$};
+\fill[extremo] (170, 165) circle (3.5);
+\node[font=\small] at (182,185) {$v_{2}$};
+\draw[gray,-{Stealth}] (190,115) -- (240,115); \node[font=\small] at (215,100) {$\sigma$};
+\draw[gray] (260,70) .. controls (300,25) and (560,20) .. (620,45) .. controls (660,65) and (650,160) .. (620,180) .. controls (560,205) and (300,200) .. (265,170) .. controls (235,145) and (235,95) .. (260,70) -- cycle;
+\node[font=\small] at (635,30) {$X$};
+\fill[azul,opacity=.18] (330,120) .. controls (360,70) and (430,60) .. (470,85) .. controls (510,105) and (560,80) .. (575,110) .. controls (590,140) and (540,150) .. (500,140) .. controls (450,130) and (410,160) .. (370,150) .. controls (345,145) and (315,140) .. (330,120) -- cycle;
+\draw[azul,thick] (330,120) .. controls (360,70) and (430,60) .. (470,85) .. controls (510,105) and (560,80) .. (575,110) .. controls (590,140) and (540,150) .. (500,140) .. controls (450,130) and (410,160) .. (370,150) .. controls (345,145) and (315,140) .. (330,120) -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: Un $2$-simplejo singular $\sigma\colon\Delta^2\to X$: las aristas de $\Delta^2=[v_0,v_1,v_2]$, orientadas de subíndice menor a mayor, van a dar a algún lado de $X$, y $\partial_2(\sigma)$ es la $1$-cadena formada por sus restricciones a ellas.
+
+
+Luego se demostró que $\partial_{n-1}\circ\partial_n=0$ (Proposición~4.22), de modo que en efecto se tiene un complejo de cadenas, y sus grupos de homología son los grupos de homología singular de $X$ con coeficientes en $R$.
+
+\section*{Las cadenas de dimensión $0$ y $1$}
+
+Ahora la atención se concentra en los módulos $C_n(X)$.
+
+$C_0(X)$ son todas las combinaciones lineales de $0$-simplejos singulares. Un $0$-simplejo singular es simplemente una función $\sigma\colon\Delta^0=\{v_0\}\to X$, y como el $0$-simplejo estándar esencialmente solo contiene un punto, $v_0$, una función así solo manda $v_0$ a un punto $x_0$ de $X$. Así, el conjunto de todas estas funciones está en biyección con los puntos de $X$: por cada $0$-simplejo singular se tiene un punto en $X$, y al revés:
+\[
+  \bigl\{\sigma\colon\Delta^0=\{v_0\}\to X,\ v_0\mapsto x_0\bigr\}\longleftrightarrow X .
+\]
+Es decir, $C_0(X)$ es el $R$-módulo libre generado por los puntos de $X$. Esto da una idea de que estos módulos pueden ser súper grandes: si $X$ es un espacio infinito, por ejemplo $X=\mathbb R$, entonces $C_0(X)$ es una cosa gigante, inmensa.
+
+$C_1(X)$ son las combinaciones lineales de $1$-simplejos singulares. Un $1$-simplejo singular es una función continua $\sigma\colon\Delta^1\to X$, y el $1$-simplejo estándar se ve como $v_0$, $v_1$ y el segmento que los une. Entonces un $1$-simplejo singular es esencialmente un camino en $X$; pero no solo eso: es un camino \emph{orientado}, pues todo se está pensando con orientaciones. Así, $C_1(X)$ son las combinaciones lineales de caminos (orientados) en $X$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\draw[thick] (60, 110) -- (170, 110); \draw[thick,-{Stealth[length=7pt]}] (60, 110) -- (123.80,110.00);
+\fill[extremo] (60, 110) circle (3.5); \node[font=\small] at (60,132) {$v_{0}$};
+\fill[extremo] (170, 110) circle (3.5); \node[font=\small] at (170,132) {$v_{1}$};
+\draw[gray,-{Stealth}] (190,110) -- (240,110); \node[font=\small] at (215,95) {$\sigma$};
+\draw[gray] (260,60) .. controls (320,20) and (580,25) .. (620,50) .. controls (655,75) and (645,165) .. (610,180) .. controls (540,200) and (310,195) .. (270,165) .. controls (240,140) and (235,85) .. (260,60) -- cycle; \node[font=\small] at (635,30) {$X$};
+\draw[azul,thick] (320,150) .. controls (350,90) and (390,160) .. (420,110) .. controls (450,60) and (480,140) .. (510,100) .. controls (530,75) and (545,85) .. (565,70);
+\draw[azul,thick,-{Stealth[length=7pt]}] (416,116.5) -- (423,105);
+\fill[extremo] (320,150) circle (3.5); \fill[extremo] (565,70) circle (3.5);
+\node[font=\small] at (290,135) {$\sigma(v_0)$}; \node[font=\small] at (575,52) {$\sigma(v_1)$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: Un $1$-simplejo singular $\sigma\colon\Delta^1\to X$ es un camino orientado en $X$, de $\sigma(v_0)$ a $\sigma(v_1)$.
+
+
+?`Cuántos caminos hay en un espacio $X$? Depende del espacio: si $X$ es un punto, solo hay uno; si es una cantidad finita de puntos con la topología discreta, solo hay una cantidad finita. Pero, por ejemplo, en la esfera hay muchísimos caminos, una cantidad innumerable, y $C_1(X)$ es el módulo libre generado por ese conjunto, que podría ser supergigante. Igual que $C_0(X)$, $C_1(X)$ también es muy muy gigante.
+
+Entonces uno podría pensar que los grupos de homología de un espacio son súper gigantes: los $C_n(X)$ son gigantes, nada dice que los núcleos sean chicos, y las imágenes también podrían ser muy grandes. En principio pareciera que los grupos de homología son bichos súper monstruosos. Para sorpresa de mucha gente (el autor incluido, en su momento), para espacios razonables estos grupos en realidad no son tan grandes: por ejemplo, si $R=\mathbb Z$ y $X$ es un complejo CW con un número finito de células, los grupos de homología son finitamente generados. Así, los grupos de homología del toro, de la esfera o de cualquier superficie compacta son finitamente generados, lo cual es muy sorprendente porque para nada se ve directamente de la definición.
+
+A partir de ahí, $C_2(X)$ ya es más difícil: son combinaciones de funciones de un triángulo en $X$, que no son cosas tan familiares como los caminos, que se estudiaron con el grupo fundamental, y no tienen una interpretación geométrica tan familiar; mucho menos $C_3(X)$, $C_4(X)$, etcétera. Probablemente esta definición de homología no sea la más intuitiva: después de verla, uno no puede decir de inmediato cuál es la homología de tal o cual espacio. Por eso, en los siguientes videos se van a calcular grupos de homología, al menos en casos muy particulares, y después se va a desarrollar toda una teoría para poder calcular grupos de homología de espacios más complicados.
+
+\begin{erratas}
+  \errata{153}{2:33}{En la pizarra se escribe $\partial_n(\sigma)=\sum_{i=0}^{n}(-1)^n\,\sigma|[v_0,\dots,\hat v_i,\dots,v_n]$, pero el signo debe ser $(-1)^i$, como en la Definición~4.21: la suma es alternada en el índice $i$.}
+\end{erratas}
+
+\end{document}
