@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{C-dwMNKYjLY}
+\input{preambulo}
+\unidad{4}{24} % unidad 4; primer enunciado: 4.24
+
+\title{Primeros resultados: la homología y las componentes arco-conexas}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=C-dwMNKYjLY}{\guillemotleft{}Homología singular - la homología y las componentes arco-conexas\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se prueba que la homología singular de un espacio es la suma directa de las homologías de sus componentes arco-conexas.
+\normalsize
+
+\section*{Sumas directas de complejos de cadenas}
+
+En este video se obtiene el primer resultado para comenzar a calcular grupos de homología: cómo se comporta la homología respecto de la descomposición de un espacio topológico cualquiera en sus componentes arco-conexas. Para comenzar se deja un pequeño ejercicio, que no es complicado de resolver, pero sirve para practicar con complejos de cadenas.
+
+\medskip\noindent\textbf{Ejercicio.} Sea $(C^\alpha_\bullet,\partial^\alpha)_{\alpha\in I}$ una colección de complejos de cadenas de $R$-módulos. Entonces
+\[
+  \cdots\longrightarrow\bigoplus_{\alpha\in I}C^\alpha_n\xrightarrow{\ \oplus\partial^\alpha_n\ }\bigoplus_{\alpha\in I}C^\alpha_{n-1}\xrightarrow{\ \oplus\partial^\alpha_{n-1}\ }\cdots
+\]
+es un complejo de cadenas; además, la homología de este complejo es
+\[
+  \bigoplus_{\alpha\in I}H_n(C^\alpha_\bullet).
+\]
+
+\medskip
+Es decir, en cada dimensión $n$ se toma la suma directa de los $C^\alpha_n$, y las fronteras son la suma directa de las fronteras $\partial^\alpha_n$ de cada uno de los complejos. Para recapitular: la suma directa de complejos de cadenas es un complejo de cadenas, y su homología es la suma directa de las homologías de los sumandos.
+
+\section*{La homología y las componentes arco-conexas}
+
+\begin{prop}\label{prop:componentes}
+Sea $X=\bigsqcup_{\alpha\in I}X_\alpha$ la descomposición de $X$ como unión disjunta de sus componentes arco-conexas. Entonces
+\[
+  H_n(X)\cong\bigoplus_{\alpha\in I}H_n(X_\alpha)\qquad\forall n\ge 0.
+\]
+\end{prop}
+
+La demostración consiste justamente en ver que el complejo de cadenas singulares de $X$ se descompone como una suma directa; entonces la proposición es una consecuencia inmediata del ejercicio anterior.
+
+\begin{proof}
+Cada simplejo estándar (en realidad, cualquier simplejo) es arco-conexo, así que la imagen de cada $\sigma\colon\Delta^n\to X$ también lo es, y entonces está contenida en una componente arco-conexa de $X$. Recuérdese que los elementos de $C_n(X)$ son combinaciones lineales de $n$-simplejos singulares; lo anterior dice que la base de este módulo, el conjunto de $n$-simplejos singulares en $X$, se descompone como la unión disjunta de los conjuntos de $n$-simplejos singulares en cada $X_\alpha$. Esa descomposición de la base induce una descomposición en suma directa
+\[
+  C_n(X)\cong\bigoplus_{\alpha\in I}C_n(X_\alpha).
+\]
+Los homomorfismos frontera $\partial_n$ preservan esta descomposición: si se toma un $n$-simplejo singular en uno solo de los sumandos, $C_n(X_\alpha)$, su frontera también es una cadena singular en $C_{n-1}(X_\alpha)$, del mismo $X_\alpha$. Por lo tanto,
+\[
+  C_\bullet(X)\cong\bigoplus_{\alpha\in I}C_\bullet(X_\alpha),
+\]
+y por el ejercicio anterior,
+\[
+  H_n(X)\cong\bigoplus_{\alpha\in I}H_n(X_\alpha)\qquad\forall n\ge 0.\qedhere
+\]
+\end{proof}
+
+En el siguiente video se continúa con el estudio de la homología singular, con los primeros resultados que se pueden obtener directamente de la definición.
+
+\begin{erratas}
+  \errata{177}{2:57}{En la pizarra se escribe \guillemotleft{}Como cada $\sigma\colon\Delta^n\to X$ tiene componente arco-conexa en $X$\guillemotright{}, pero lo que se quiere decir es que la imagen de cada $\sigma$ está contenida en una componente arco-conexa de $X$, porque $\Delta^n$ es arco-conexo.}
+\end{erratas}
+
+\end{document}

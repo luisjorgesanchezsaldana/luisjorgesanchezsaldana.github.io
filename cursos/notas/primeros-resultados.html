@@ -1,0 +1,42 @@
+<!-- Fragmento de las notas de primeros-resultados. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.24 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.24.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=C-dwMNKYjLY&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>Sumas directas de complejos de cadenas</h4>
+<p>En este video se obtiene el primer resultado para comenzar a calcular grupos de homología: cómo se comporta la homología respecto de la descomposición de un espacio topológico cualquiera en sus componentes arco-conexas. Para comenzar se deja un pequeño ejercicio, que no es complicado de resolver, pero sirve para practicar con complejos de cadenas.</p>
+<p><b>Ejercicio.</b> Sea \((C^\alpha_\bullet,\partial^\alpha)_{\alpha\in I}\) una colección de complejos de cadenas de \(R\)-módulos. Entonces
+\[
+  \cdots\longrightarrow\bigoplus_{\alpha\in I}C^\alpha_n\xrightarrow{\ \oplus\partial^\alpha_n\ }\bigoplus_{\alpha\in I}C^\alpha_{n-1}\xrightarrow{\ \oplus\partial^\alpha_{n-1}\ }\cdots
+\]
+es un complejo de cadenas; además, la homología de este complejo es
+\[
+  \bigoplus_{\alpha\in I}H_n(C^\alpha_\bullet).
+\]</p>
+<p>Es decir, en cada dimensión \(n\) se toma la suma directa de los \(C^\alpha_n\), y las fronteras son la suma directa de las fronteras \(\partial^\alpha_n\) de cada uno de los complejos. Para recapitular: la suma directa de complejos de cadenas es un complejo de cadenas, y su homología es la suma directa de las homologías de los sumandos.</p>
+<h4>La homología y las componentes arco-conexas</h4>
+<div class="thm"><b>Proposición 4.24.</b> <i>Sea \(X=\bigsqcup_{\alpha\in I}X_\alpha\) la descomposición de \(X\) como unión disjunta de sus componentes arco-conexas. Entonces
+\[
+  H_n(X)\cong\bigoplus_{\alpha\in I}H_n(X_\alpha)\qquad\forall n\ge 0.
+\]</i></div>
+<p>La demostración consiste justamente en ver que el complejo de cadenas singulares de \(X\) se descompone como una suma directa; entonces la proposición es una consecuencia inmediata del ejercicio anterior.</p>
+<p><i>Demostración.</i> Cada simplejo estándar (en realidad, cualquier simplejo) es arco-conexo, así que la imagen de cada \(\sigma\colon\Delta^n\to X\) también lo es, y entonces está contenida en una componente arco-conexa de \(X\). Recuérdese que los elementos de \(C_n(X)\) son combinaciones lineales de \(n\)-simplejos singulares; lo anterior dice que la base de este módulo, el conjunto de \(n\)-simplejos singulares en \(X\), se descompone como la unión disjunta de los conjuntos de \(n\)-simplejos singulares en cada \(X_\alpha\). Esa descomposición de la base induce una descomposición en suma directa
+\[
+  C_n(X)\cong\bigoplus_{\alpha\in I}C_n(X_\alpha).
+\]
+Los homomorfismos frontera \(\partial_n\) preservan esta descomposición: si se toma un \(n\)-simplejo singular en uno solo de los sumandos, \(C_n(X_\alpha)\), su frontera también es una cadena singular en \(C_{n-1}(X_\alpha)\), del mismo \(X_\alpha\). Por lo tanto,
+\[
+  C_\bullet(X)\cong\bigoplus_{\alpha\in I}C_\bullet(X_\alpha),
+\]
+y por el ejercicio anterior,
+\[
+  H_n(X)\cong\bigoplus_{\alpha\in I}H_n(X_\alpha)\qquad\forall n\ge 0.
+\]</p>
+<p>En el siguiente video se continúa con el estudio de la homología singular, con los primeros resultados que se pueden obtener directamente de la definición.</p>
+
+<div class="erratas"><h4>Observaciones y erratas del video</h4><ul>
+  <li><a href="https://www.youtube.com/watch?v=C-dwMNKYjLY&amp;t=177" target="_blank" rel="noopener">2:57</a> En la pizarra se escribe «Como cada \(\sigma\colon\Delta^n\to X\) tiene componente arco-conexa en \(X\)», pero lo que se quiere decir es que la imagen de cada \(\sigma\) está contenida en una componente arco-conexa de \(X\), porque \(\Delta^n\) es arco-conexo.</li>
+</ul></div>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/primeros-resultados.tex">primeros-resultados.tex</a>.</p>
