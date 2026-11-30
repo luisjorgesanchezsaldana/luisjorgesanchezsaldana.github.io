@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{fXkLu2pqg6I}
+\input{preambulo}
+\unidad{4}{26} % unidad 4; primer enunciado: 4.26
+
+\title{Primeros resultados: la homología de un punto}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=fXkLu2pqg6I}{\guillemotleft{}Homología singular - la homología de un punto\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se calculan, directamente de la definición, todos los grupos de homología del espacio de un punto.
+\normalsize
+
+\section*{La homología de un punto}
+
+En este video se estudia la homología de un punto, es decir, los grupos de homología del espacio que consiste de un solo punto. Se van a calcular todos ellos directamente de la definición. Aparte de este espacio (y de una unión disjunta de puntos), es complicado, casi imposible, calcular la homología de un espacio directamente de la definición.
+
+\begin{prop}\label{prop:punto}
+Si $X$ consiste de un solo punto, entonces
+\[
+  H_n(X;R)=\begin{cases} R & \text{si } n=0,\\ 0 & \text{si } n\neq 0.\end{cases}
+\]
+\end{prop}
+
+Que $H_0(X;R)\cong R$ ya se sabe, pues el espacio de un punto es arco-conexo (Proposición~4.25). Así, el único grupo de homología no cero, que de hecho es isomorfo a $R$, es el de dimensión $0$: todos los demás grupos de homología del espacio de un punto son $0$.
+
+\begin{proof}
+Para cada $n\ge 0$ se tiene un solo $n$-simplejo singular $\sigma_n\colon\Delta^n\to X$: como $X$ es un punto, solo puede haber una función de este estilo para cada $n$. Además, para $n\ge 1$, todas las caras de $\sigma_n$ son $\sigma_{n-1}$, así que
+\[
+  \begin{aligned}
+  \partial_n(\sigma_n)&=\sum_{i=0}^{n}(-1)^i\sigma_{n-1}=\sigma_{n-1}-\sigma_{n-1}+\cdots+(-1)^n\sigma_{n-1}\\
+  &=\begin{cases} 0 & \text{si $n$ es impar},\\ \sigma_{n-1} & \text{si $n$ es par}.\end{cases}
+\end{aligned}
+\]
+En efecto, si $n$ es impar hay un número par de sumandos, que se cancelan, y si $n$ es par hay un número impar de sumandos, y sobrevive uno de ellos. Entonces el complejo de cadenas singulares tiene una copia de $R$ en cada dimensión $n\ge 0$:
+\[
+  \cdots\xrightarrow{\ \cong\ }R\xrightarrow{\ 0\ }R\xrightarrow{\ \cong\ }R\xrightarrow{\ 0\ }\cdots\xrightarrow{\ 0\ }R\longrightarrow 0.
+\]
+Comenzando de derecha a izquierda, la última flecha $C_0(X)\to 0$ es el homomorfismo cero; luego $\partial_1$ es el homomorfismo cero; $\partial_2$ es un isomorfismo, porque manda $\sigma_2$ en $\sigma_1$; y así se alternan: cero, isomorfismo, cero, isomorfismo.
+
+De aquí se sigue que $H_0(X;R)\cong R$: es el núcleo de $C_0(X)\to 0$, que es todo $R$, entre la imagen de $\partial_1$, que es $0$. En una dimensión $n>0$ impar, $H_n$ es el núcleo entre la imagen, pero el núcleo es todo ($\partial_n=0$) y la imagen también es todo ($\partial_{n+1}$ es un isomorfismo), así que la homología en ese nivel es $0$. En una dimensión $n>0$ par, el núcleo de $\partial_n$ es cero, porque $\partial_n$ es un isomorfismo, y entonces la homología también es $0$. Por lo tanto,
+\[
+  H_0(X;R)\cong R,\qquad H_n(X;R)=0\quad\forall n>0.\qedhere
+\]
+\end{proof}
+
+Así, el cálculo de la homología de un punto se hace tal cual directamente de la definición: se calcula el complejo de cadenas singulares, se calculan los homomorfismos frontera y, a mano, se calculan los grupos de homología.
+
+\begin{erratas}
+  \errata{105}{1:45}{En la pizarra se escribe que $\partial_n(\sigma_n)=\sigma_{n-1}$ si $n$ es par, pero eso solo vale para $n$ par y $n>0$: para $n=0$ no existe $\sigma_{-1}$, y $\partial_0=0$ porque $C_{-1}(X)=0$.}
+\end{erratas}
+
+\end{document}

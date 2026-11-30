@@ -1,0 +1,36 @@
+<!-- Fragmento de las notas de primeros-resultados-3. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.26 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.26.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=fXkLu2pqg6I&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>La homología de un punto</h4>
+<p>En este video se estudia la homología de un punto, es decir, los grupos de homología del espacio que consiste de un solo punto. Se van a calcular todos ellos directamente de la definición. Aparte de este espacio (y de una unión disjunta de puntos), es complicado, casi imposible, calcular la homología de un espacio directamente de la definición.</p>
+<div class="thm"><b>Proposición 4.26.</b> <i>Si \(X\) consiste de un solo punto, entonces
+\[
+  H_n(X;R)=\begin{cases} R & \text{si } n=0,\\ 0 & \text{si } n\neq 0.\end{cases}
+\]</i></div>
+<p>Que \(H_0(X;R)\cong R\) ya se sabe, pues el espacio de un punto es arco-conexo (Proposición 4.25). Así, el único grupo de homología no cero, que de hecho es isomorfo a \(R\), es el de dimensión \(0\): todos los demás grupos de homología del espacio de un punto son \(0\).</p>
+<p><i>Demostración.</i> Para cada \(n\ge 0\) se tiene un solo \(n\)-simplejo singular \(\sigma_n\colon\Delta^n\to X\): como \(X\) es un punto, solo puede haber una función de este estilo para cada \(n\). Además, para \(n\ge 1\), todas las caras de \(\sigma_n\) son \(\sigma_{n-1}\), así que
+\[
+  \begin{aligned}
+  \partial_n(\sigma_n)&=\sum_{i=0}^{n}(-1)^i\sigma_{n-1}=\sigma_{n-1}-\sigma_{n-1}+\cdots+(-1)^n\sigma_{n-1}\\
+  &=\begin{cases} 0 & \text{si $n$ es impar},\\ \sigma_{n-1} & \text{si $n$ es par}.\end{cases}
+\end{aligned}
+\]
+En efecto, si \(n\) es impar hay un número par de sumandos, que se cancelan, y si \(n\) es par hay un número impar de sumandos, y sobrevive uno de ellos. Entonces el complejo de cadenas singulares tiene una copia de \(R\) en cada dimensión \(n\ge 0\):
+\[
+  \cdots\xrightarrow{\ \cong\ }R\xrightarrow{\ 0\ }R\xrightarrow{\ \cong\ }R\xrightarrow{\ 0\ }\cdots\xrightarrow{\ 0\ }R\longrightarrow 0.
+\]
+Comenzando de derecha a izquierda, la última flecha \(C_0(X)\to 0\) es el homomorfismo cero; luego \(\partial_1\) es el homomorfismo cero; \(\partial_2\) es un isomorfismo, porque manda \(\sigma_2\) en \(\sigma_1\); y así se alternan: cero, isomorfismo, cero, isomorfismo.</p>
+<p>De aquí se sigue que \(H_0(X;R)\cong R\): es el núcleo de \(C_0(X)\to 0\), que es todo \(R\), entre la imagen de \(\partial_1\), que es \(0\). En una dimensión \(n>0\) impar, \(H_n\) es el núcleo entre la imagen, pero el núcleo es todo (\(\partial_n=0\)) y la imagen también es todo (\(\partial_{n+1}\) es un isomorfismo), así que la homología en ese nivel es \(0\). En una dimensión \(n>0\) par, el núcleo de \(\partial_n\) es cero, porque \(\partial_n\) es un isomorfismo, y entonces la homología también es \(0\). Por lo tanto,
+\[
+  H_0(X;R)\cong R,\qquad H_n(X;R)=0\quad\forall n>0.
+\]</p>
+<p>Así, el cálculo de la homología de un punto se hace tal cual directamente de la definición: se calcula el complejo de cadenas singulares, se calculan los homomorfismos frontera y, a mano, se calculan los grupos de homología.</p>
+
+<div class="erratas"><h4>Observaciones y erratas del video</h4><ul>
+  <li><a href="https://www.youtube.com/watch?v=fXkLu2pqg6I&amp;t=105" target="_blank" rel="noopener">1:45</a> En la pizarra se escribe que \(\partial_n(\sigma_n)=\sigma_{n-1}\) si \(n\) es par, pero eso solo vale para \(n\) par y \(n&gt;0\): para \(n=0\) no existe \(\sigma_{-1}\), y \(\partial_0=0\) porque \(C_{-1}(X)=0\).</li>
+</ul></div>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/primeros-resultados-3.tex">primeros-resultados-3.tex</a>.</p>
