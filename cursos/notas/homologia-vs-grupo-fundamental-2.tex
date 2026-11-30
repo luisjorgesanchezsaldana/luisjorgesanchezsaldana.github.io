@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{Dwf25lc1_b0}
+\input{preambulo}
+\unidad{4}{32} % unidad 4; primer enunciado: 4.32
+
+\title{Homología vs. grupo fundamental: el teorema}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=Dwf25lc1_b0}{\guillemotleft{}Homología singular - grupo fundamental vs primer grupo de homología - parte 2\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se enuncia el teorema que relaciona el primer grupo de homología con el abelianizado del grupo fundamental y se prueba que h está bien definida, es un homomorfismo y es suprayectiva.
+\normalsize
+
+\section*{El teorema}
+
+En este video se continúa lo que se hizo en el anterior: se ve que la función $h\colon\pi_1(X,x_0)\to H_1(X)$ que se definió ahí está bien definida, que es un homomorfismo y que es suprayectiva. Recuérdese que $h$ toma un elemento de $\pi_1(X,x_0)$, representado por un lazo, y piensa en ese lazo como un $1$-ciclo, lo que da un elemento de $H_1(X)$. Como en el video anterior, los coeficientes son siempre $\mathbb Z$. El teorema principal de esta serie de videos es el siguiente.
+
+\begin{teo}\label{teo:hurewicz}
+La función $h\colon\pi_1(X,x_0)\to H_1(X)$ está bien definida y es un homomorfismo. Si $X$ es arco-conexo, entonces $h$ es suprayectivo, y $\ker h$ es el subgrupo conmutador de $\pi_1(X,x_0)$, así que
+\[
+  H_1(X)\cong\pi_1(X,x_0)^{ab}.
+\]
+\end{teo}
+
+\section*{El subgrupo conmutador y el abelianizado}
+
+Antes de ver por qué el teorema es cierto, se recuerda qué son el subgrupo conmutador y el abelianizado. Sea $G$ un grupo. Si $a,b\in G$, su \emph{conmutador} es
+\[
+  [a,b]=aba^{-1}b^{-1}.
+\]
+El subgrupo generado por todos los conmutadores,
+\[
+  G'=\bigl\langle\{[a,b]\mid a,b\in G\}\bigr\rangle,
+\]
+es el \emph{subgrupo conmutador} de $G$.
+
+Es fácil verificar que si $\varphi\colon G\to G$ es un isomorfismo, entonces $\varphi[a,b]=[\varphi(a),\varphi(b)]$. Esto dice que los generadores de $G'$ van a dar a generadores de $G'$, y entonces $\varphi|_{G'}\colon G'\to G'$ también es un isomorfismo; es decir, el subgrupo conmutador es un subgrupo \emph{característico}: es invariante bajo cualquier isomorfismo de $G$ en $G$. En particular, como entre estos isomorfismos están las conjugaciones, $G'\trianglelefteq G$, y tiene sentido hablar del cociente de $G$ entre $G'$.
+
+\begin{defn}[Abelianizado]\label{defn:abelianizado}
+El \emph{abelianizado} de $G$ es $G^{ab}=G/G'$.
+\end{defn}
+
+Se pueden observar varias cosas:
+\begin{itemize}
+  \item $G^{ab}$ es abeliano: en este grupo todos los conmutadores son triviales, es decir, $aba^{-1}b^{-1}G'=G'$, y esto implica $abG'=baG'$; así, cualesquiera dos elementos del abelianizado conmutan.
+  \item El abelianizado de $G$ es el cociente abeliano más grande de $G$, en el siguiente sentido: si $A$ es un grupo abeliano y $\psi\colon G\to A$ es un homomorfismo, entonces $\psi$ se factoriza por el abelianizado, es decir, hay un homomorfismo $G^{ab}\to A$ tal que el triángulo formado con la proyección $G\to G^{ab}$ conmuta.
+\end{itemize}
+
+Regresando al enunciado del teorema: si $X$ es arco-conexo, $h$ es suprayectiva y su núcleo es exactamente el subgrupo conmutador de $\pi_1(X,x_0)$; por eso $H_1(X)$ es el abelianizado del grupo fundamental.
+
+\section*{Demostración: $h$ está bien definida y es un homomorfismo}
+
+Recuérdense los lemas del video anterior, con la notación $f\simeq g$ (homotópicos relativos a $\{0,1\}$) y $f\sim g$ (homólogos):
+\begin{itemize}
+  \item Lema~4.28: $c_{x_0}\sim 0$.
+  \item Lema~4.29: si $f\simeq g$, entonces $f\sim g$.
+  \item Lema~4.30: $f\cdot g\sim f+g$.
+  \item Lema~4.31: $\bar f\sim -f$.
+\end{itemize}
+
+El Lema~4.29 dice justamente que $h$ está bien definida: si dos lazos representan el mismo elemento de $\pi_1(X,x_0)$, son homotópicos relativos a $\{0,1\}$, y entonces, pensados como $1$-ciclos, que es lo que hace $h$, son homólogos. Que $h$ es un homomorfismo se sigue directamente del Lema~4.30: el producto $f\cdot g$ va a dar a la suma de $f$ y $g$.
+
+\section*{Demostración: si $X$ es arco-conexo, $h$ es suprayectiva}
+
+Sea $\sum_i n_i\sigma_i\in Z_1$ un $1$-ciclo, que representa un elemento de $H_1(X)$, pues $H_1$ es un cociente de $Z_1$. Se puede suponer que cada $n_i=\pm1$: si, por ejemplo, algún $n_i$ fuera $2$, se escribe $2\sigma_i=\sigma_i+\sigma_i$; es cosa de descomponer los sumandos. Por el Lema~4.31 se puede suponer de hecho que todos los $n_i$ son $1$: si hay un $-1$, se reemplaza ese $\sigma_i$ por su inverso, pensado como camino. Esto cambia el elemento de $Z_1$, pero no la clase en $H_1(X)$. Así,
+\[
+  \sum n_i\sigma_i\sim\sum\sigma_i .
+\]
+
+Si algún $\sigma_i$ no es un lazo, el hecho de que $\partial_1\bigl(\sum_i\sigma_i\bigr)=0$ implica que existe otro $\sigma_j$ tal que $\sigma_i\sigma_j$ está definido: al calcular la frontera aparece el punto final de $\sigma_i$, y esa $0$-cadena se tiene que cancelar con algún otro sumando, así que tiene que haber algún $\sigma_j$ que comience ahí. Por el Lema~4.30 se reemplaza $\sigma_i+\sigma_j$ con $\sigma_i\sigma_j$, de nuevo sin cambiar de clase de homología. Esto se puede hacer una y otra vez, y en algún momento se tiene que cerrar el lazo; si no se cerrara nunca, el ciclo no sería un ciclo, porque su frontera no sería cero. Por lo tanto, se puede suponer que cada $\sigma_i$ es un lazo, aunque no necesariamente basado en $x_0$.
+
+Como $X$ es arco-conexo, se puede unir el punto base $x_0$ con cada uno de los lazos mediante caminos $\gamma_i$, que salen de $x_0$ y llegan a $\sigma_i$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\draw[thick] (110,60) ellipse (55 and 24);
+\draw[thick,-{Stealth[length=7pt]}] (106,36) -- (114,36);
+\node[font=\small] at (80,20) {$\sigma_{1}$};
+\draw[azul,thick] (250, 185) .. controls (220,155) and (150,118) .. (150, 78);
+\fill[extremo] (150, 78) circle (3);
+\node[font=\small] at (100,138) {$\gamma_{1}$};
+\draw[thick] (260,45) ellipse (50 and 22);
+\draw[thick,-{Stealth[length=7pt]}] (256,23) -- (264,23);
+\node[font=\small] at (322,22) {$\sigma_{2}$};
+\draw[azul,thick] (250, 185) .. controls (252,155) and (258,107) .. (258, 67);
+\fill[extremo] (258, 67) circle (3);
+\node[font=\small] at (240,120) {$\gamma_{2}$};
+\draw[thick] (410,70) ellipse (55 and 24);
+\draw[thick,-{Stealth[length=7pt]}] (406,46) -- (414,46);
+\node[font=\small] at (440,32) {$\sigma_{3}$};
+\draw[azul,thick] (250, 185) .. controls (286,155) and (370,125) .. (370, 85);
+\fill[extremo] (370, 85) circle (3);
+\node[font=\small] at (352,140) {$\gamma_{3}$};
+\fill[extremo] (250, 185) circle (3.5);
+\node[font=\small] at (250,203) {$x_0$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: Cada $\sigma_i$ es un lazo, y el camino $\gamma_i$ (en azul) une el punto base $x_0$ con él; el lazo $\gamma_i\sigma_i\bar\gamma_i$ está basado en $x_0$ y es homólogo a $\sigma_i$.
+
+
+Por los Lemas~4.30 y~4.31, el lazo $\gamma_i\sigma_i\bar\gamma_i$, que está basado en $x_0$, es homólogo a $\sigma_i$:
+\[
+  \gamma_i\sigma_i\bar\gamma_i\sim\sigma_i .
+\]
+Entonces
+\[
+  h\Bigl[\prod_i\gamma_i\sigma_i\bar\gamma_i\Bigr]=\Bigl[\sum_i\sigma_i\Bigr],
+\]
+y esto dice que $h$ es suprayectiva. Nótese que lo que se usó fue una combinación de los cuatro lemas y el hecho de que $X$ es arco-conexo.
+
+\medskip
+Solo falta ver que el núcleo de $h$ es el subgrupo conmutador de $\pi_1(X,x_0)$; para que este video no quede larguísimo, esa verificación se deja para el siguiente video.
+
+% Solo si hay errores CONFIRMADOS por el autor (ver CONVENCIONES.md):
+% \begin{erratas}
+%   \errata{203}{3:23}{Se dice ..., pero debe decir ...}
+% \end{erratas}
+
+\end{document}
