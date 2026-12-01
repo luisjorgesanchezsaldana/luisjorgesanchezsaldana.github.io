@@ -1,0 +1,52 @@
+<!-- Fragmento de las notas de homologia-de-una-esfera-4. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.47 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.47.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=VkvaOqWG54w&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>Invarianza de la dimensión</h4>
+<p>En este video se siguen viendo consecuencias del cálculo de la homología de las esferas, ahora con un teorema que se conoce como <i>invarianza de la dimensión</i>. Esencialmente dice que \(\mathbb R^n\) es homeomorfo a \(\mathbb R^m\) si y solo si \(n=m\). Ya se había demostrado un caso particular, que \(\mathbb R^2\) no es homeomorfo a ningún otro \(\mathbb R^n\); ahora se demuestra con mucha más generalidad, usando el cálculo de la homología de las esferas. Aunque parezca muy intuitivo, no es nada obvio: por ejemplo, demostrar de manera directa que \(\mathbb R^4\) no es homeomorfo a \(\mathbb R^5\) no es enteramente trivial. Con toda la maquinaria que se ha desarrollado, la demostración es algo sencilla, pero porque ya se desarrolló mucha teoría, y muy intensa. El teorema que se demuestra es todavía más general.</p>
+<div class="thm"><b>Teorema 4.47 (invarianza de la dimensión).</b> <i>Sean \(U\subseteq\mathbb R^n\) y \(V\subseteq\mathbb R^m\) abiertos. Si \(U\) y \(V\) son homeomorfos, entonces \(n=m\).</i></div>
+<p>Si se toma \(U=\mathbb R^n\) y \(V=\mathbb R^m\) se obtiene el enunciado de que \(\mathbb R^n\) es homeomorfo a \(\mathbb R^m\) si y solo si \(n=m\).</p>
+<p><i>Demostración.</i> Sea \(x\in U\), y considérese el grupo de homología de la pareja \((U,U-\{x\})\): se está relativizando todo lo que está fuera de \(x\), es decir, se ignora todo lo que pasa fuera de \(x\). Por escisión (Teorema 4.40),
+\[
+  H_k(U,U-\{x\})\cong H_k(\mathbb R^n,\mathbb R^n-\{x\}):
+\]
+como \(U\subseteq\mathbb R^n\), la pareja \((\mathbb R^n,\mathbb R^n-\{x\})\) también ignora todo lo que está fuera de \(x\), y por escisión se puede eliminar todo lo que está fuera de \(U\), porque está en la parte por la que se relativiza. Aquí se usa fuertemente que \(U\) es abierto, para que \(\mathbb R^n-U\) sea cerrado y se pueda aplicar escisión.</p>
+<figure>
+<svg viewBox="0 0 320 200" role="img" aria-label="dimension" style="max-width:400px">
+<rect x="20" y="20" width="280" height="160" style="fill:var(--muted);fill-opacity:.18;stroke:none"/>
+<rect class="arr" x="20" y="20" width="280" height="160" style="fill:none"/>
+<path class="f1" d="M80,60 C130,30 230,40 250,80 C270,120 220,165 160,160 C100,155 55,130 60,100 C62,80 70,66 80,60Z" style="fill:var(--accent);fill-opacity:.15"/>
+<circle class="endpt" cx="160" cy="105" r="3.8"/>
+<text x="160" y="128" text-anchor="middle">x</text>
+<text x="205" y="80" text-anchor="middle">U</text>
+<text x="280" y="40" text-anchor="middle">ℝ<tspan baseline-shift="super" font-size="10">n</tspan></text>
+</svg>
+<figcaption>Escisión en la demostración: se escinde \(Z=\mathbb R^n-U\) (en gris), que es cerrado y está contenido en el abierto \(\mathbb R^n-\{x\}\); así \(H_k(U,U-\{x\})\cong H_k(\mathbb R^n,\mathbb R^n-\{x\})\).</figcaption>
+</figure>
+<p>Ahora se aplica la sucesión exacta larga de la pareja \((\mathbb R^n,\mathbb R^n-\{x\})\), en homología reducida:
+\[
+  \cdots\to\tilde H_k(\mathbb R^n-\{x\})\to\tilde H_k(\mathbb R^n)\to H_k(\mathbb R^n,\mathbb R^n-\{x\})\to\tilde H_{k-1}(\mathbb R^n-\{x\})\to\cdots
+\]
+Como \(\mathbb R^n\) es contraíble, sus grupos de homología reducida son \(0\), y entonces
+\[
+  H_k(\mathbb R^n,\mathbb R^n-\{x\})\cong\tilde H_{k-1}(\mathbb R^n-\{x\})\cong\tilde H_{k-1}(S^{n-1})\qquad\forall k ,
+\]
+porque \(\mathbb R^n-\{x\}\) se retrae por deformación a una esfera \(S^{n-1}\) alrededor de \(x\). Por el cálculo de la homología de las esferas (Proposición 4.44),
+\[
+  H_k(U,U-\{x\})\cong\begin{cases}\mathbb Z & \text{si } k=n,\\ 0 & \text{si } k\neq n.\end{cases}
+\]
+Análogamente, si \(y\in V\),
+\[
+  H_k(V,V-\{y\})\cong\begin{cases}\mathbb Z & \text{si } k=m,\\ 0 & \text{si } k\neq m.\end{cases}
+\]
+Como \(U\) es homeomorfo a \(V\) mediante un homeomorfismo \(f\), la pareja \((U,U-\{x\})\) es homeomorfa a \((V,V-\{f(x)\})\), así que estas homologías son isomorfas; la única forma en que pueden serlo es que \(n=m\).</p>
+<p>Recapitulando: se usaron la sucesión exacta larga de la pareja, la invarianza homotópica, escisión y el cálculo de la homología de las esferas; es decir, muchas de las cosas que se han demostrado hasta ahora. Pero la demostración no quedó tan larga, y se demostró un resultado nada intuitivo, de naturaleza puramente topológica.</p>
+
+<div class="erratas"><h4>Observaciones y erratas del video</h4><ul>
+  <li><a href="https://www.youtube.com/watch?v=VkvaOqWG54w&amp;t=225" target="_blank" rel="noopener">3:45</a> Se escribe \(\tilde H_{k-1}(\mathbb R^n-\{x\})\cong H_{k-1}(S^{n-1})\), sin tilde del lado derecho; debe ser \(\tilde H_{k-1}(S^{n-1})\), pues para \(n=k=1\) se tendría \(H_0(S^0)\cong\mathbb Z^2\) en lugar de \(\mathbb Z\).</li>
+  <li><a href="https://www.youtube.com/watch?v=VkvaOqWG54w&amp;t=255" target="_blank" rel="noopener">4:15</a> En la pizarra se escribe \(H_k(U,U-\{x\})\cong\mathbb Z\) si \(k=n\) y \(0\) si \(k\neq 0\); debe decir \(k\neq n\).</li>
+</ul></div>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/homologia-de-una-esfera-4.tex">homologia-de-una-esfera-4.tex</a>.</p>

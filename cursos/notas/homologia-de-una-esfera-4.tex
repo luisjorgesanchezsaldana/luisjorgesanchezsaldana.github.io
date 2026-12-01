@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{VkvaOqWG54w}
+\input{preambulo}
+\unidad{4}{47} % unidad 4; primer enunciado: 4.47
+
+\title{Aplicaciones: invarianza de la dimensión}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=VkvaOqWG54w}{\guillemotleft{}Homología singular - invarianza de la dimensión\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Si abiertos de $\mathbb R^n$ y de $\mathbb R^m$ son homeomorfos, entonces $n=m$; en particular, $\mathbb R^n$ es homeomorfo a $\mathbb R^m$ si y solo si $n=m$.
+\normalsize
+
+\section*{Invarianza de la dimensión}
+
+En este video se siguen viendo consecuencias del cálculo de la homología de las esferas, ahora con un teorema que se conoce como \emph{invarianza de la dimensión}. Esencialmente dice que $\mathbb R^n$ es homeomorfo a $\mathbb R^m$ si y solo si $n=m$. Ya se había demostrado un caso particular, que $\mathbb R^2$ no es homeomorfo a ningún otro $\mathbb R^n$; ahora se demuestra con mucha más generalidad, usando el cálculo de la homología de las esferas. Aunque parezca muy intuitivo, no es nada obvio: por ejemplo, demostrar de manera directa que $\mathbb R^4$ no es homeomorfo a $\mathbb R^5$ no es enteramente trivial. Con toda la maquinaria que se ha desarrollado, la demostración es algo sencilla, pero porque ya se desarrolló mucha teoría, y muy intensa. El teorema que se demuestra es todavía más general.
+
+\begin{teo}[Invarianza de la dimensión]\label{teo:dimension}
+Sean $U\subseteq\mathbb R^n$ y $V\subseteq\mathbb R^m$ abiertos. Si $U$ y $V$ son homeomorfos, entonces $n=m$.
+\end{teo}
+
+Si se toma $U=\mathbb R^n$ y $V=\mathbb R^m$ se obtiene el enunciado de que $\mathbb R^n$ es homeomorfo a $\mathbb R^m$ si y solo si $n=m$.
+
+\begin{proof}
+Sea $x\in U$, y considérese el grupo de homología de la pareja $(U,U-\{x\})$: se está relativizando todo lo que está fuera de $x$, es decir, se ignora todo lo que pasa fuera de $x$. Por escisión (Teorema~4.40),
+\[
+  H_k(U,U-\{x\})\cong H_k(\mathbb R^n,\mathbb R^n-\{x\}):
+\]
+como $U\subseteq\mathbb R^n$, la pareja $(\mathbb R^n,\mathbb R^n-\{x\})$ también ignora todo lo que está fuera de $x$, y por escisión se puede eliminar todo lo que está fuera de $U$, porque está en la parte por la que se relativiza. Aquí se usa fuertemente que $U$ es abierto, para que $\mathbb R^n-U$ sea cerrado y se pueda aplicar escisión.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\fill[gray,opacity=.18] (20,20) rectangle (300,180);
+\draw[gray] (20,20) rectangle (300,180);
+\fill[white] (80,60) .. controls (130,30) and (230,40) .. (250,80) .. controls (270,120) and (220,165) .. (160,160) .. controls (100,155) and (55,130) .. (60,100) .. controls (62,80) and (70,66) .. (80,60) -- cycle; \fill[azul,opacity=.15] (80,60) .. controls (130,30) and (230,40) .. (250,80) .. controls (270,120) and (220,165) .. (160,160) .. controls (100,155) and (55,130) .. (60,100) .. controls (62,80) and (70,66) .. (80,60) -- cycle; \draw[azul,thick] (80,60) .. controls (130,30) and (230,40) .. (250,80) .. controls (270,120) and (220,165) .. (160,160) .. controls (100,155) and (55,130) .. (60,100) .. controls (62,80) and (70,66) .. (80,60) -- cycle;
+\fill[extremo] (160,105) circle (3.5);
+\node[font=\small] at (160,123) {$x$};
+\node[font=\small] at (205,75) {$U$};
+\node[font=\small] at (280,35) {$\mathbb R^n$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: Escisión en la demostración: se escinde $Z=\mathbb R^n-U$ (en gris), que es cerrado y está contenido en el abierto $\mathbb R^n-\{x\}$; así $H_k(U,U-\{x\})\cong H_k(\mathbb R^n,\mathbb R^n-\{x\})$.
+
+
+Ahora se aplica la sucesión exacta larga de la pareja $(\mathbb R^n,\mathbb R^n-\{x\})$, en homología reducida:
+\[
+  \cdots\to\tilde H_k(\mathbb R^n-\{x\})\to\tilde H_k(\mathbb R^n)\to H_k(\mathbb R^n,\mathbb R^n-\{x\})\to\tilde H_{k-1}(\mathbb R^n-\{x\})\to\cdots
+\]
+Como $\mathbb R^n$ es contraíble, sus grupos de homología reducida son $0$, y entonces
+\[
+  H_k(\mathbb R^n,\mathbb R^n-\{x\})\cong\tilde H_{k-1}(\mathbb R^n-\{x\})\cong\tilde H_{k-1}(S^{n-1})\qquad\forall k ,
+\]
+porque $\mathbb R^n-\{x\}$ se retrae por deformación a una esfera $S^{n-1}$ alrededor de $x$. Por el cálculo de la homología de las esferas (Proposición~4.44),
+\[
+  H_k(U,U-\{x\})\cong\begin{cases}\mathbb Z & \text{si } k=n,\\ 0 & \text{si } k\neq n.\end{cases}
+\]
+Análogamente, si $y\in V$,
+\[
+  H_k(V,V-\{y\})\cong\begin{cases}\mathbb Z & \text{si } k=m,\\ 0 & \text{si } k\neq m.\end{cases}
+\]
+Como $U$ es homeomorfo a $V$ mediante un homeomorfismo $f$, la pareja $(U,U-\{x\})$ es homeomorfa a $(V,V-\{f(x)\})$, así que estas homologías son isomorfas; la única forma en que pueden serlo es que $n=m$.
+\end{proof}
+
+Recapitulando: se usaron la sucesión exacta larga de la pareja, la invarianza homotópica, escisión y el cálculo de la homología de las esferas; es decir, muchas de las cosas que se han demostrado hasta ahora. Pero la demostración no quedó tan larga, y se demostró un resultado nada intuitivo, de naturaleza puramente topológica.
+
+\begin{erratas}
+  \errata{225}{3:45}{Se escribe $\tilde H_{k-1}(\mathbb R^n-\{x\})\cong H_{k-1}(S^{n-1})$, sin tilde del lado derecho; debe ser $\tilde H_{k-1}(S^{n-1})$, pues para $n=k=1$ se tendría $H_0(S^0)\cong\mathbb Z^2$ en lugar de $\mathbb Z$.}
+  \errata{255}{4:15}{En la pizarra se escribe $H_k(U,U-\{x\})\cong\mathbb Z$ si $k=n$ y $0$ si $k\neq 0$; debe decir $k\neq n$.}
+\end{erratas}
+
+\end{document}
