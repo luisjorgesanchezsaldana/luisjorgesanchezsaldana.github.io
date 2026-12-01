@@ -1,0 +1,50 @@
+<!-- Fragmento de las notas de homologia-de-una-esfera. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.44 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.44.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=8J_VKIKLC8k&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>La homología de las esferas</h4>
+<p>En este video se calcula la homología de una esfera. Es el primer ejemplo de cálculo de la homología de un espacio que se puede llamar sofisticado: ya se sabía calcular la homología de un punto o de una unión disjunta de puntos, y ahora se hace para las esferas de cualquier dimensión.</p>
+<div class="thm"><b>Proposición 4.44.</b> <i>\[
+  \tilde H_i(S^n;R)=\begin{cases} R & \text{si } n=i,\\ 0 & \text{si } n\neq i.\end{cases}
+\]</i></div>
+<p>Es un cálculo completo de la homología de \(S^n\): se calculan todos sus grupos de homología. Esencialmente también da la homología no reducida de la esfera, porque lo único que hay que hacer es sumar una copia de \(R\) en dimensión \(0\).</p>
+<p><i>Demostración.</i> Por inducción en \(n\). Si \(n=0\), la esfera de dimensión cero es un conjunto con dos puntos, \(S^0=\{1,-1\}\). Ya se sabe calcular la homología de una unión disjunta de puntos: es cero en dimensión distinta de cero, y en dimensión cero hay tantos sumandos \(R\) como componentes conexas, así que \(H_0(S^0)\cong R\oplus R\). En homología reducida se muere un sumando, y entonces
+\[
+  \tilde H_i(S^0)=\begin{cases} R & i=0,\\ 0 & i\neq 0,\end{cases}
+\]
+que es lo que dice el enunciado cuando \(n=0\).</p>
+<p>Supóngase que el enunciado es cierto para algún \(n\), y se demuestra para \(n+1\). Considérese la pareja \((D^{n+1},S^n)\), donde \(S^n\) se ve como la frontera del disco. Esta pareja es una buena pareja (Definición 4.41): la frontera es retracto por deformación de una vecindad, la que queda entre \(S^n\) y una esfera concéntrica de radio un poco más pequeño, empujando de manera radial.</p>
+<figure>
+<svg viewBox="0 0 230 200" role="img" aria-label="esfera" style="max-width:290px">
+<defs><marker id="nbm-esfera" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+<circle cx="110" cy="100" r="70" style="fill:var(--accent);opacity:.12"/>
+<path d="M40,100a70,70 0 1,0 140,0a70,70 0 1,0 -140,0M54,100a56,56 0 1,0 112,0a56,56 0 1,0 -112,0" style="fill:var(--muted);fill-opacity:.25;fill-rule:evenodd"/>
+<circle class="arr" cx="110" cy="100" r="56" style="fill:none;stroke-dasharray:4 3"/>
+<circle class="f0" cx="110" cy="100" r="70" style="fill:none"/>
+<line class="arr" x1="166.0" y1="100.0" x2="178.0" y2="100.0" marker-end="url(#nbm-esfera)"/>
+<line class="arr" x1="149.6" y1="139.6" x2="158.1" y2="148.1" marker-end="url(#nbm-esfera)"/>
+<line class="arr" x1="110.0" y1="156.0" x2="110.0" y2="168.0" marker-end="url(#nbm-esfera)"/>
+<line class="arr" x1="70.4" y1="139.6" x2="61.9" y2="148.1" marker-end="url(#nbm-esfera)"/>
+<line class="arr" x1="54.0" y1="100.0" x2="42.0" y2="100.0" marker-end="url(#nbm-esfera)"/>
+<line class="arr" x1="70.4" y1="60.4" x2="61.9" y2="51.9" marker-end="url(#nbm-esfera)"/>
+<line class="arr" x1="110.0" y1="44.0" x2="110.0" y2="32.0" marker-end="url(#nbm-esfera)"/>
+<line class="arr" x1="149.6" y1="60.4" x2="158.1" y2="51.9" marker-end="url(#nbm-esfera)"/>
+<text x="195" y="45" text-anchor="middle">S<tspan baseline-shift="super" font-size="10">n</tspan></text>
+<text x="110" y="105" text-anchor="middle">D<tspan baseline-shift="super" font-size="10">n+1</tspan></text>
+</svg>
+<figcaption>El disco \(D^{n+1}\) y su frontera \(S^n\): la vecindad de \(S^n\) entre la esfera concéntrica de radio un poco más pequeño (punteada) y \(S^n\) se retrae por deformación a \(S^n\), empujando de manera radial.</figcaption>
+</figure>
+<p>Como \(S^{n+1}\cong D^{n+1}/S^n\), por el Corolario 4.43 se tiene la sucesión exacta larga
+\[
+  \cdots\to\tilde H_i(S^n)\to\tilde H_i(D^{n+1})\to\tilde H_i(S^{n+1})\to\tilde H_{i-1}(S^n)\to\tilde H_{i-1}(D^{n+1})\to\cdots
+\]
+en homología reducida. El disco \(D^{n+1}\) es contraíble, así que todos sus grupos de homología reducida son cero. Aquí se usa la conveniencia de la homología reducida: si no se hubiera tomado reducida, habría que hacer casos, ver qué pasa en dimensión mayor que \(0\) y en dimensión \(0\). Por la exactitud de la sucesión, el homomorfismo \(\tilde H_i(S^{n+1})\to\tilde H_{i-1}(S^n)\) es un isomorfismo:
+\[
+  \tilde H_i(S^{n+1})\cong\tilde H_{i-1}(S^n)\qquad\forall i .
+\]
+Es decir, la homología de la esfera de dimensión \(n+1\) es exactamente la de la esfera de dimensión \(n\), con un pequeño desfase en los índices. De aquí, con la hipótesis de inducción, se sigue el resultado; terminar de convencerse de esto queda de tarea.</p>
+<p>El cálculo salió muy sencillo, pero porque en el fondo se usaron teoremas muy poderosos de homología: la sucesión exacta larga de la pareja, que lleva a la sucesión exacta larga del cociente, la cual usa el teorema de escisión.</p>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/homologia-de-una-esfera.tex">homologia-de-una-esfera.tex</a>.</p>

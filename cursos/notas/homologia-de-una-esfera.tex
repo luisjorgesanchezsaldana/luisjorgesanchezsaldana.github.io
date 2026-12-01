@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{8J_VKIKLC8k}
+\input{preambulo}
+\unidad{4}{44} % unidad 4; primer enunciado: 4.44
+
+\title{La homología de una esfera}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=8J_VKIKLC8k}{\guillemotleft{}Homología singular - la homología de una esfera\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se calcula toda la homología reducida de las esferas, por inducción, con la sucesión exacta larga del buen par $(D^{n+1},S^n)$.
+\normalsize
+
+\section*{La homología de las esferas}
+
+En este video se calcula la homología de una esfera. Es el primer ejemplo de cálculo de la homología de un espacio que se puede llamar sofisticado: ya se sabía calcular la homología de un punto o de una unión disjunta de puntos, y ahora se hace para las esferas de cualquier dimensión.
+
+\begin{prop}\label{prop:esferas}
+\[
+  \tilde H_i(S^n;R)=\begin{cases} R & \text{si } n=i,\\ 0 & \text{si } n\neq i.\end{cases}
+\]
+\end{prop}
+
+Es un cálculo completo de la homología de $S^n$: se calculan todos sus grupos de homología. Esencialmente también da la homología no reducida de la esfera, porque lo único que hay que hacer es sumar una copia de $R$ en dimensión $0$.
+
+\begin{proof}
+Por inducción en $n$. Si $n=0$, la esfera de dimensión cero es un conjunto con dos puntos, $S^0=\{1,-1\}$. Ya se sabe calcular la homología de una unión disjunta de puntos: es cero en dimensión distinta de cero, y en dimensión cero hay tantos sumandos $R$ como componentes conexas, así que $H_0(S^0)\cong R\oplus R$. En homología reducida se muere un sumando, y entonces
+\[
+  \tilde H_i(S^0)=\begin{cases} R & i=0,\\ 0 & i\neq 0,\end{cases}
+\]
+que es lo que dice el enunciado cuando $n=0$.
+
+Supóngase que el enunciado es cierto para algún $n$, y se demuestra para $n+1$. Considérese la pareja $(D^{n+1},S^n)$, donde $S^n$ se ve como la frontera del disco. Esta pareja es una buena pareja (Definición~4.41): la frontera es retracto por deformación de una vecindad, la que queda entre $S^n$ y una esfera concéntrica de radio un poco más pequeño, empujando de manera radial.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\fill[azul,opacity=.12] (110,100) circle (70);
+\fill[gray,opacity=.25,even odd rule] (110,100) circle (70) (110,100) circle (56);
+\draw[gray,dashed] (110,100) circle (56);
+\draw[thick] (110,100) circle (70);
+\draw[gray,-{Stealth[length=5pt]}] (166.0,100.0) -- (178.0,100.0);
+\draw[gray,-{Stealth[length=5pt]}] (149.6,139.6) -- (158.1,148.1);
+\draw[gray,-{Stealth[length=5pt]}] (110.0,156.0) -- (110.0,168.0);
+\draw[gray,-{Stealth[length=5pt]}] (70.4,139.6) -- (61.9,148.1);
+\draw[gray,-{Stealth[length=5pt]}] (54.0,100.0) -- (42.0,100.0);
+\draw[gray,-{Stealth[length=5pt]}] (70.4,60.4) -- (61.9,51.9);
+\draw[gray,-{Stealth[length=5pt]}] (110.0,44.0) -- (110.0,32.0);
+\draw[gray,-{Stealth[length=5pt]}] (149.6,60.4) -- (158.1,51.9);
+\node[font=\small] at (195,40) {$S^n$};
+\node[font=\small] at (110,100) {$D^{n+1}$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: El disco $D^{n+1}$ y su frontera $S^n$: la vecindad de $S^n$ entre la esfera concéntrica de radio un poco más pequeño (punteada) y $S^n$ se retrae por deformación a $S^n$, empujando de manera radial.
+
+
+Como $S^{n+1}\cong D^{n+1}/S^n$, por el Corolario~4.43 se tiene la sucesión exacta larga
+\[
+  \cdots\to\tilde H_i(S^n)\to\tilde H_i(D^{n+1})\to\tilde H_i(S^{n+1})\to\tilde H_{i-1}(S^n)\to\tilde H_{i-1}(D^{n+1})\to\cdots
+\]
+en homología reducida. El disco $D^{n+1}$ es contraíble, así que todos sus grupos de homología reducida son cero. Aquí se usa la conveniencia de la homología reducida: si no se hubiera tomado reducida, habría que hacer casos, ver qué pasa en dimensión mayor que $0$ y en dimensión $0$. Por la exactitud de la sucesión, el homomorfismo $\tilde H_i(S^{n+1})\to\tilde H_{i-1}(S^n)$ es un isomorfismo:
+\[
+  \tilde H_i(S^{n+1})\cong\tilde H_{i-1}(S^n)\qquad\forall i .
+\]
+Es decir, la homología de la esfera de dimensión $n+1$ es exactamente la de la esfera de dimensión $n$, con un pequeño desfase en los índices. De aquí, con la hipótesis de inducción, se sigue el resultado; terminar de convencerse de esto queda de tarea.
+\end{proof}
+
+El cálculo salió muy sencillo, pero porque en el fondo se usaron teoremas muy poderosos de homología: la sucesión exacta larga de la pareja, que lleva a la sucesión exacta larga del cociente, la cual usa el teorema de escisión.
+
+% Solo si hay errores CONFIRMADOS por el autor (ver CONVENCIONES.md):
+% \begin{erratas}
+%   \errata{203}{3:23}{Se dice ..., pero debe decir ...}
+% \end{erratas}
+
+\end{document}
