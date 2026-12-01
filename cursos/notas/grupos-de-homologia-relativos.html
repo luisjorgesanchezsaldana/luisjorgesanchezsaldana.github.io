@@ -1,0 +1,65 @@
+<!-- Fragmento de las notas de grupos-de-homologia-relativos. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.37 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.37.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=CwVxrSoU_ZU&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>El complejo de cadenas de una pareja</h4>
+<p>En este video se habla de homología relativa. Es una variante de la homología singular, que de hecho se define en términos de ella, y es una generalización de la homología reducida.</p>
+<p>Sean \(A\subseteq X\) espacios topológicos, es decir, \(X\) es un espacio topológico y \(A\) un subespacio con la topología de subespacio. Se dice que \((X,A)\) es un <i>par</i> o una <i>pareja</i>: de ahora en adelante, siempre que se diga un par o una pareja, se refiere a algo de este estilo, donde el segundo espacio está contenido en el primero.</p>
+<p>La observación súper fundamental que lleva a la definición de la homología de la pareja es que el complejo de cadenas singulares de \(A\), \(C_\bullet(A)\), es un subcomplejo del complejo de cadenas singulares de \(X\), \(C_\bullet(X)\). Entonces tiene sentido tomar el complejo cociente.</p>
+<div class="def"><b>Definición 4.37 (homología relativa).</b> El <i>complejo de cadenas singulares de la pareja</i> \((X,A)\) es el complejo cociente
+\[
+  C_\bullet(X,A):=C_\bullet(X)/C_\bullet(A),\qquad\text{es decir,}\qquad C_n(X,A)=C_n(X)/C_n(A),
+\]
+con la frontera inducida en los cocientes. Los <i>grupos de homología de la pareja</i> (o <i>relativos</i>) son
+\[
+  H_n(X,A):=H_n(C_\bullet(X,A)).
+\]</div>
+<p>En dimensión \(n\), el complejo de la pareja es el cociente de los respectivos módulos en dimensión \(n\), y la frontera inducida en los cocientes está bien definida porque \(C_\bullet(A)\) es un subcomplejo: la frontera manda cadenas en \(A\) en cadenas en \(A\).</p>
+<p><b>Ejemplo/Ejercicio.</b> Si \(x_0\in X\), entonces
+\[
+  H_n(X,\{x_0\})\cong\tilde H_n(X).
+\]
+Es un ejercicio bastante sencillo, que se puede verificar por cuenta propia.</p>
+<h4>La sucesión exacta larga de la pareja</h4>
+<p>Por definición, se tiene la sucesión exacta corta de complejos
+\[
+  0\to C_\bullet(A)\xrightarrow{\ \iota\ }C_\bullet(X)\xrightarrow{\ j\ }C_\bullet(X,A)\to 0 ,
+\]
+donde \(\iota\) es la inclusión y \(j\) la proyección al cociente. Una vez que se tiene una sucesión exacta corta de complejos de cadenas, lo primero que uno tiene en la cabeza es aplicar el teorema fundamental del álgebra homológica (Teorema 4.12), el cual da la sucesión exacta larga
+\[
+  \cdots\to H_n(A)\xrightarrow{\iota_*}H_n(X)\xrightarrow{j_*}H_n(X,A)\xrightarrow{\delta}H_{n-1}(A)\xrightarrow{\iota_*}H_{n-1}(X)\to\cdots
+\]
+que se llamará <i>la sucesión exacta larga de la pareja</i>. Aquí \(\iota_*\) es el homomorfismo inducido por la inclusión, \(j_*\) el inducido por \(j\), y \(\delta\) el homomorfismo frontera (de conexión).</p>
+<p>Nótese que si \(H_{n+1}(X,A)=0\) y \(H_n(X,A)=0\), entonces por exactitud el homomorfismo \(\iota_*\colon H_n(A)\to H_n(X)\) inducido por la inclusión es un isomorfismo; de hecho, \(\iota_*\) es un isomorfismo en todas las dimensiones si y solo si todos los grupos de homología relativa son \(0\). De alguna manera, los grupos de homología de la pareja miden qué tan diferentes son los grupos de homología del subespacio \(A\) y los del espacio \(X\). Esa es una forma en la que sin duda se pueden pensar, pero, sobre todo cuando se vea escisión, se verá que estos grupos son bastante más útiles que solo eso.</p>
+<h4>El homomorfismo frontera</h4>
+<p>Recuérdese cómo se obtenía \(\delta\) del diagrama
+\[
+  \begin{array}{ccccccccc}
+    0\to & C_n(A) & \to & C_n(X) & \xrightarrow{\ j\ } & C_n(X,A) & \to 0\\[2pt]
+    & \big\downarrow{\scriptstyle\partial} & & \big\downarrow{\scriptstyle\partial''} & & \big\downarrow{\scriptstyle\partial'} & \\[2pt]
+    0\to & C_{n-1}(A) & \xrightarrow{\ \iota\ } & C_{n-1}(X) & \to & C_{n-1}(X,A) & \to 0
+  \end{array}
+\]
+Se toma un elemento \(x\in\ker\partial'\); como \(j\) es suprayectiva, se encuentra un \(y\in C_n(X)\) que le pega a \(x\); se baja con \(\partial''\) y se obtiene \(\partial''(y)\), que en realidad está en el núcleo de la flecha \(C_{n-1}(X)\to C_{n-1}(X,A)\); por lo tanto corresponde a un elemento \(z\in C_{n-1}(A)\), y ese elemento representa \(\delta[x]\).</p>
+<p>Pensándolo un poco: \(x\) es una cadena en el complejo de la pareja, y como este complejo es por definición un cociente de \(C_\bullet(X)\), \(x\) es en realidad una clase en el cociente; se toma un representante \(y\) de esa clase, que ya es una cadena honesta en \(X\), una combinación lineal de simplejos singulares en \(X\). Luego se calcula su frontera en \(X\), la que ya se sabe calcular desde hace varios videos, y resulta que esa frontera vive en \(A\).</p>
+<figure>
+<svg viewBox="0 0 510 215" role="img" aria-label="relativa" style="max-width:600px">
+<defs><marker id="nbm-relativa" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+<path class="arr" d="M40,40 C120,10 420,10 470,40 C500,70 500,160 470,185 C400,215 110,215 50,185 C15,160 15,70 40,40 Z" style="fill:none"/>
+<path class="arr" d="M90,80 C130,60 200,65 215,95 C230,130 200,165 150,165 C100,165 70,140 72,115 C74,98 80,86 90,80 Z" style="fill:var(--muted);fill-opacity:.15"/>
+<path class="f1" d="M120,120 C170,40 300,30 360,80 C420,130 330,190 260,160 C220,145 210,135 180,130" style="fill:none"/>
+<path class="f1" d="M287,50.5L297,53" marker-end="url(#nbm-relativa)"/>
+<circle class="endpt" cx="120" cy="120" r="3.8"/>
+<circle class="endpt" cx="180" cy="130" r="3.8"/>
+<text x="470" y="30" text-anchor="middle">X</text>
+<text x="110" y="155" text-anchor="middle">A</text>
+<text x="330" y="125" text-anchor="middle">y</text>
+</svg>
+<figcaption>Esquema: una cadena \(y\) en \(X\) (en azul) cuya frontera (en verde) cae en \(A\) (en gris).</figcaption>
+</figure>
+<p>Así, el homomorfismo \(\delta\) toma un elemento de \(H_n(X,A)\), representado por un ciclo en el complejo de la pareja, que a su vez está representado por una cadena \(y\) en \(X\), y simplemente le calcula su frontera de toda la vida: la frontera vive en \(A\) y representa una clase de homología de \(A\). Es decir, el homomorfismo frontera de la sucesión exacta larga de la pareja es simple y sencillamente la frontera de toda la vida, la suma alternada de las restricciones a las caras.</p>
+<p>Lo más importante de este video es la definición de los grupos de homología de la pareja y la sucesión exacta larga de la pareja, que hay que tener súper presente porque se va a usar bastante. Un ejercicio mental muy bonito, para ir agarrando intuición acerca del complejo de cadenas de la pareja y de la homología relativa, es pensar qué representan los ciclos (los núcleos de la frontera) y las fronteras de este complejo de cadenas.</p>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/grupos-de-homologia-relativos.tex">grupos-de-homologia-relativos.tex</a>.</p>
