@@ -1,0 +1,101 @@
+<!-- Fragmento de las notas de grado-de-una-funcion. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.48 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.48.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=io_INuYzqmA&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>Generadores</h4>
+<p>En este video se estudia más a fondo la homología de la esfera con coeficientes en el anillo de los enteros; durante todo el video los coeficientes son \(\mathbb Z\), y no se escriben. Ya se demostró (Proposición 4.44) que para \(n\ge 0\)
+\[
+  \tilde H_i(S^n)=\begin{cases}\mathbb Z & \text{si } n=i,\\ 0 & \text{si } n\neq i,\end{cases}
+\]
+incluso para la \(0\)-esfera. El único grupo de homología interesante es el que coincide con la dimensión de la esfera, y como es isomorfo a \(\mathbb Z\), está generado por un solo elemento. En este video se encuentran concretamente generadores para este grupo. Para esto se trabaja con homología relativa y con la homología de un cociente; se usan varias de las herramientas que se han desarrollado, y el procedimiento no es trivial.</p>
+<h4>Un generador para \(H_n(\Delta^n,\partial\Delta^n)\)</h4>
+<p>Primero se calculan generadores para la homología de la pareja \((D^n,\partial D^n)\), que coincide con la de la esfera:
+\[
+  H_i(D^n,\partial D^n)\cong\tilde H_i(S^n).
+\]
+De nuevo, el único caso interesante es \(i=n\). Primero se reemplaza la pareja \((D^n,\partial D^n)\) por la pareja homeomorfa \((\Delta^n,\partial\Delta^n)\): el \(n\)-simplejo estándar es homeomorfo al disco, y su frontera a la frontera.</p>
+<div class="thm"><b>Proposición 4.48.</b> <i>La función identidad \(\iota_n\colon\Delta^n\to\Delta^n\) es un ciclo que genera a \(H_n(\Delta^n,\partial\Delta^n)\cong\mathbb Z\).</i></div>
+<p>Esto tiene sentido: la identidad \(\Delta^n\to\Delta^n\) es un \(n\)-simplejo singular en \(\Delta^n\), y su frontera cae en \(\partial\Delta^n\), así que su clase de homología es un elemento de \(H_n(\Delta^n,\partial\Delta^n)\).</p>
+<p><i>Demostración.</i> Por inducción en \(n\). El caso \(n=0\) se deja como ejercicio, sencillito, para ejercitarse en homología de parejas y homología singular: solo hay que recordar que \(\Delta^0\) es un punto y que \(\partial\Delta^0=\varnothing\).</p>
+<p>Supóngase que el enunciado es cierto para \(n-1\), y sea \(\Lambda\subseteq\Delta^n\) la unión de todas las caras de \(\partial\Delta^n\) salvo una (caras de dimensión máxima). Por ejemplo, para \(n=2\), \(\Lambda\) consiste de dos de los lados del triángulo. Antes de que aparezca en el argumento, hay que resaltar que el simplejo completo \(\Delta^n\) se retrae por deformación a \(\Lambda\): se puede empujar todo a través de la cara que falta.</p>
+<figure>
+<svg viewBox="0 0 260 200" role="img" aria-label="lambda" style="max-width:325px">
+<defs><marker id="nbm-lambda" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+<polygon points="60,170 200,170 130,45" style="fill:var(--accent);opacity:.10;stroke:none"/>
+<line class="arr" x1="60" y1="170" x2="200" y2="170" style="stroke-dasharray:4 3"/>
+<polyline class="f1" points="60,170 130,45 200,170" style="fill:none;stroke-width:3"/>
+<line class="arr" x1="100" y1="160" x2="100" y2="120" marker-end="url(#nbm-lambda)"/>
+<line class="arr" x1="130" y1="160" x2="130" y2="80" marker-end="url(#nbm-lambda)"/>
+<line class="arr" x1="160" y1="160" x2="160" y2="120" marker-end="url(#nbm-lambda)"/>
+<text x="46" y="189" text-anchor="middle">v₀</text>
+<text x="214" y="189" text-anchor="middle">v₁</text>
+<text x="130" y="35" text-anchor="middle">v₂</text>
+<text x="70" y="105" text-anchor="middle">Λ</text>
+</svg>
+<figcaption>Para \(n=2\): \(\Lambda\) (en azul) es la unión de todas las caras de \(\partial\Delta^2\) salvo una (punteada); \(\Delta^2\) se retrae por deformación a \(\Lambda\) empujando a través de la cara que falta.</figcaption>
+</figure>
+<p>Considérense los homomorfismos
+\[
+  H_n(\Delta^n,\partial\Delta^n)\xrightarrow{\ \partial\ (1)\ }H_{n-1}(\partial\Delta^n,\Lambda)\xleftarrow{\ (2)\ }H_{n-1}(\Delta^{n-1},\partial\Delta^{n-1}),
+\]
+donde, por hipótesis de inducción, la identidad \(\iota_{n-1}\) es un generador del grupo de la derecha; ahí aparece el paso inductivo. El homomorfismo \((2)\) es inducido por la inclusión: \(\Delta^{n-1}\) se incluye en \(\partial\Delta^n\) justamente como la cara que no está en \(\Lambda\). El homomorfismo \((1)\) es un poco más delicado: es el homomorfismo frontera de la sucesión exacta larga de la tercia \((\Delta^n,\partial\Delta^n,\Lambda)\), pues por definición \(\Lambda\subseteq\partial\Delta^n\subseteq\Delta^n\).</p>
+<p><i>\((1)\) es isomorfismo.</i> En la sucesión exacta larga de la tercia, cada tercer término es \(H_i(\Delta^n,\Lambda)\); como \(\Delta^n\) se retrae por deformación a \(\Lambda\), por invarianza homotópica \(H_i(\Delta^n,\Lambda)\cong H_i(\Lambda,\Lambda)=0\) para todo \(i\). Por lo tanto los homomorfismos frontera de esa sucesión son isomorfismos; en particular \((1)\).</p>
+<p><i>\((2)\) es isomorfismo.</i> Se tiene el cuadrado conmutativo
+\[
+  \begin{array}{ccc}
+    H_{n-1}(\partial\Delta^n,\Lambda) & \xleftarrow{\ (2)\ } & H_{n-1}(\Delta^{n-1},\partial\Delta^{n-1})\\[2pt]
+    \big\downarrow{\scriptstyle\cong} & & \big\downarrow{\scriptstyle\cong}\\[2pt]
+    \tilde H_{n-1}(\partial\Delta^n/\Lambda) & \xleftarrow{\ \cong\ } & \tilde H_{n-1}(\Delta^{n-1}/\partial\Delta^{n-1})
+  \end{array}
+\]
+donde los isomorfismos verticales son los de la homología de un cociente (Teorema 4.42). El cociente \(\partial\Delta^n/\Lambda\) es una esfera de dimensión \(n-1\), pues se colapsan todas las caras de la frontera salvo una, lo que es como colapsar la frontera de un simplejo de dimensión \(n-1\); y del otro lado, \(\Delta^{n-1}/\partial\Delta^{n-1}\) también es una esfera de dimensión \(n-1\). La función inducida entre los cocientes es un homeomorfismo, así que el homomorfismo de abajo es un isomorfismo, y por lo tanto \((2)\) también lo es.</p>
+<p>Solo falta rastrear qué pasa con el ciclo \(\iota_n\). Bajo \((1)\), que es un homomorfismo frontera, \(\iota_n\) va a dar al ciclo \(\partial\iota_n\), que es la suma alternada de las caras; en \(C_{n-1}(\partial\Delta^n,\Lambda)\) la única cara que sobrevive es la que no está en \(\Lambda\), así que \(\partial\iota_n\) corresponde, bajo \((2)\), a \(\pm\iota_{n-1}\). Como \(\iota_{n-1}\) es un generador y \((1)\) y \((2)\) son isomorfismos, \(\iota_n\) también es un generador.</p>
+<h4>Un generador para \(H_n(S^n)\)</h4>
+<p>Ahora se piensa la esfera como la unión de dos \(n\)-simplejos a través de su frontera:
+\[
+  S^n=\Delta^n_1\cup_{\partial\Delta^n}\Delta^n_2 .
+\]
+Los simplejos siempre vienen con su orientación: se toman dos copias de \([v_0,\dots,v_n]\) y se pegan \(v_0\) con \(v_0\), \(v_1\) con \(v_1\), etcétera, a lo largo de la frontera. Para distinguir un simplejo del otro se llaman \(\Delta^n_1\) y \(\Delta^n_2\). Geométricamente se pueden pensar como el hemisferio norte y el hemisferio sur.</p>
+<figure>
+<svg viewBox="0 0 280 200" role="img" aria-label="dos" style="max-width:350px">
+<defs><marker id="nbm-dos" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+<path class="f0" d="M70,100 C90,30 190,30 210,100" style="fill:none"/>
+<path class="f1" d="M70,100 C90,170 190,170 210,100" style="fill:none"/>
+<path class="f0" d="M135,47.5L145,47.5" marker-end="url(#nbm-dos)"/><path class="f1" d="M135,152.5L145,152.5" marker-end="url(#nbm-dos)"/>
+<circle class="endpt" cx="70" cy="100" r="3.8"/>
+<circle class="endpt" cx="210" cy="100" r="3.8"/>
+<text x="52" y="105" text-anchor="middle">v₀</text>
+<text x="228" y="105" text-anchor="middle">v₁</text>
+<text x="140" y="30" text-anchor="middle">Δ₁</text>
+<text x="140" y="180" text-anchor="middle">Δ₂</text>
+</svg>
+<figcaption>Para \(n=1\): \(S^1=\Delta^1_1\cup_{\partial\Delta^1}\Delta^1_2\), dos copias de \([v_0,v_1]\) pegadas a lo largo de su frontera; el ciclo \(\Delta^1_1-\Delta^1_2\) recorre el círculo una vez.</figcaption>
+</figure>
+<p>Las inclusiones de \(\Delta^n_1\) y de \(\Delta^n_2\) en \(S^n\) son \(n\)-simplejos singulares, así que \(\Delta^n_1-\Delta^n_2\) es una cadena singular; además es un ciclo, porque al calcular las fronteras cada término se cancela, justamente por el signo menos.</p>
+<div class="thm"><b>Proposición 4.49.</b> <i>\(\Delta^n_1-\Delta^n_2\) es un generador de \(H_n(S^n)\) si \(n>0\).</i></div>
+<p><i>Demostración.</i> Se hace algo parecido a lo anterior. Considérense
+\[
+  H_n(S^n)\xrightarrow{\ (1)\ }H_n(S^n,\Delta^n_2)\xleftarrow{\ (2)\ }H_n(\Delta^n_1,\partial\Delta^n_1),
+\]
+ambos inducidos por inclusiones; esto tiene sentido porque \(\Delta^n_1\subseteq S^n\) y \(\partial\Delta^n_1=\Delta^n_1\cap\Delta^n_2\subseteq\Delta^n_2\).</p>
+<p><i>\((1)\) es isomorfismo.</i> En la sucesión exacta larga de la pareja \((S^n,\Delta^n_2)\), cada tercer término es la homología de \(\Delta^n_2\), que es contraíble; como \(\tilde H_*(\Delta^n_2)=0\), se obtiene el isomorfismo.</p>
+<p><i>\((2)\) es isomorfismo.</i> Con el mismo truco de antes, se tiene el cuadrado conmutativo
+\[
+  \begin{array}{ccc}
+    H_n(S^n,\Delta^n_2) & \xleftarrow{\ (2)\ } & H_n(\Delta^n_1,\partial\Delta^n_1)\\[2pt]
+    \big\downarrow{\scriptstyle\cong} & & \big\downarrow{\scriptstyle\cong}\\[2pt]
+    \tilde H_n(S^n/\Delta^n_2) & \xleftarrow{\ \cong\ } & \tilde H_n(\Delta^n_1/\partial\Delta^n_1)
+  \end{array}
+\]
+donde ambos cocientes son esferas de dimensión \(n\) y la función inducida entre los cocientes es un homeomorfismo; por lo tanto \((2)\) es un isomorfismo.</p>
+<p>Ahora se sigue el ciclo \(\Delta^n_1-\Delta^n_2\). Bajo \((1)\), el término \(\Delta^n_2\) muere en \(H_n(S^n,\Delta^n_2)\), así que va a dar a la clase de \(\Delta^n_1\); y esta clase proviene, bajo \((2)\), de la identidad de \(\Delta^n_1\), que por la Proposición 4.48 es un generador de \(H_n(\Delta^n_1,\partial\Delta^n_1)\). Como \((1)\) y \((2)\) son isomorfismos, \(\Delta^n_1-\Delta^n_2\) es un generador de \(H_n(S^n)\).</p>
+<p>Puede parecer mucho detalle solo para encontrar un generador, pero pronto se verá una aplicación de esto, al estudiar los homomorfismos inducidos entre esferas.</p>
+
+<div class="erratas"><h4>Observaciones y erratas del video</h4><ul>
+  <li><a href="https://www.youtube.com/watch?v=io_INuYzqmA&amp;t=125" target="_blank" rel="noopener">2:05</a> Se escribe \(H_i(D^n,\partial D^n)\cong H_i(S^n)\), sin tilde; debe ser \(\tilde H_i(S^n)\), pues para \(i=0\) y \(n\ge 1\) el lado izquierdo es \(0\) mientras que \(H_0(S^n)\cong\mathbb Z\).</li>
+  <li><a href="https://www.youtube.com/watch?v=io_INuYzqmA&amp;t=850" target="_blank" rel="noopener">14:10</a> Para ver que \((1)\) es isomorfismo se escribe que \(\tilde H_n(\Delta^2_n)=0\), con los índices intercambiados; debe ser \(\Delta^n_2\), y en la sucesión exacta larga de la pareja \((S^n,\Delta^n_2)\) se usan \(\tilde H_n(\Delta^n_2)=0\) y \(\tilde H_{n-1}(\Delta^n_2)=0\).</li>
+</ul></div>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/grado-de-una-funcion.tex">grado-de-una-funcion.tex</a>.</p>
