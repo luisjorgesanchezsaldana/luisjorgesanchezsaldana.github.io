@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{SNnUSHDxirw}
+\input{preambulo}
+\unidad{4}{50} % unidad 4; primer enunciado: 4.50
+
+\title{El grado de una función entre esferas}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=SNnUSHDxirw}{\guillemotleft{}Homología singular - El grado de una función entre esferas\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se define el grado de una función de una esfera en sí misma y se prueban sus propiedades básicas: identidad, funciones no suprayectivas, homotopía, composición, reflexiones, la antipodal y funciones sin puntos fijos.
+\normalsize
+
+\section*{Definición del grado}
+
+En este video se habla del grado de una función entre esferas. De nuevo, a lo largo de todo el video se usan coeficientes enteros, $\mathbb Z$.
+
+Sea $f\colon S^n\to S^n$ una función. Esta función induce un homomorfismo
+\[
+  f_*\colon\tilde H_n(S^n)\longrightarrow\tilde H_n(S^n),
+\]
+y ya se demostró que ambos grupos son isomorfos a $\mathbb Z$ (Proposición~4.44). Si $\tilde H_n(S^n)=\langle\alpha\rangle$, entonces $f_*$ tiene que ser de la forma
+\[
+  f_*(n\alpha)=dn\alpha ,\qquad d\in\mathbb Z ;
+\]
+es decir, $f_*$ es esencialmente multiplicar por un entero $d$.
+
+\begin{defn}[Grado]\label{defn:grado}
+El \emph{grado} de $f\colon S^n\to S^n$ es el entero $d$ tal que $f_*\colon\tilde H_n(S^n)\to\tilde H_n(S^n)$ es multiplicar por $d$; se denota $\deg(f)=d$.
+\end{defn}
+
+Recapitulando: a una función entre esferas se le asocia el homomorfismo inducido en $\tilde H_n(S^n)\cong\mathbb Z$, que es multiplicar por algún entero, y a ese entero se le llama el grado de la función.
+
+\section*{Propiedades del grado}
+
+\begin{prop}\label{prop:grado}
+Sean $f,g\colon S^n\to S^n$.
+\begin{enumerate}
+  \item[a)] $\deg(\mathrm{Id})=1$.
+  \item[b)] Si $f$ no es suprayectiva, entonces $\deg(f)=0$.
+  \item[c)] Si $f\simeq g$, entonces $\deg(f)=\deg(g)$.
+  \item[d)] $\deg(fg)=\deg(f)\deg(g)$.
+  \item[e)] Si $f$ es una reflexión que intercambia dos hemisferios, entonces $\deg(f)=-1$.
+  \item[f)] La función antipodal $-\mathrm{Id}\colon S^n\to S^n$ tiene grado $(-1)^{n+1}$.
+  \item[g)] Si $f$ no tiene puntos fijos, entonces $\deg(f)=(-1)^{n+1}$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\emph{a)} La identidad entre esferas induce la identidad entre los grupos de homología, por funtorialidad; es decir, es multiplicar por $1$.
+
+\emph{b)} Sea $x_0\in S^n-f(S^n)$, un punto que no está en la imagen. Entonces $f$ se factoriza como $S^n\to S^n-\{x_0\}\hookrightarrow S^n$, y al tomar grupos de homología se obtiene el triángulo conmutativo
+\[
+  \begin{array}{ccc}
+    & \tilde H_n(S^n-\{x_0\}) & \\[2pt]
+    \nearrow & & \searrow\\[2pt]
+    \tilde H_n(S^n) & \xrightarrow{\ f_*\ } & \tilde H_n(S^n)
+  \end{array}
+\]
+Pero $S^n-\{x_0\}$ es homeomorfo a $\mathbb R^n$, que es contraíble, así que $\tilde H_n(S^n-\{x_0\})=0$. Como el diagrama conmuta, $f_*$ es el homomorfismo constante $0$, es decir, multiplicar por $0$, y $\deg(f)=0$.
+
+\emph{c)} Si $f\simeq g$, los homomorfismos inducidos en grupos de homología son iguales (Teorema~4.35), así que los grados son iguales. Una cosa curiosa es que el converso también es cierto, pero no es trivial; se deja pendiente para después.
+
+\emph{d)} El inducido por la composición es la composición de los inducidos, $(fg)_*=f_*g_*$: multiplicar por $\deg(g)$ y luego por $\deg(f)$ es multiplicar por $\deg(f)\deg(g)$.
+
+\emph{e)} Se tiene la esfera y una subesfera en el ecuador, y la función refleja a través de ella: cada punto se manda al punto simétrico del otro lado. Recuérdese que en el video anterior la esfera se pensó como la unión de dos simplejos $\Delta^n_1$ y $\Delta^n_2$ pegados por su frontera (aquí, la frontera es el ecuador), y se demostró que $\tilde H_n(S^n)$ está generado por la clase de $\Delta^n_1-\Delta^n_2$ (Proposición~4.49).
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\fill[azul,opacity=.12] (40,100) arc (180:360:80) -- cycle;
+\draw[thick] (120,100) circle (80);
+\draw[azul,thick] (120,100) ellipse (80 and 18);
+\fill[extremo] (150,55) circle (3); \fill[extremo] (150,145) circle (3); \draw[gray,dashed] (150,55) -- (150,145);
+\draw[gray,-{Stealth}] (215,60) .. controls (245,80) and (245,120) .. (215,140);
+\node[font=\small] at (28,45) {$\Delta^n_1$};
+\node[font=\small] at (28,160) {$\Delta^n_2$};
+\node[font=\small] at (255,100) {$f$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: Una reflexión $f$ a través del ecuador intercambia los hemisferios $\Delta^n_1$ y $\Delta^n_2$: cada punto se manda al punto simétrico del otro lado.
+
+
+La reflexión intercambia los dos hemisferios, así que
+\[
+  f_*[\Delta^n_1-\Delta^n_2]=[\Delta^n_2-\Delta^n_1]=-[\Delta^n_1-\Delta^n_2] :
+\]
+el homomorfismo inducido multiplica el generador por $-1$, y $\deg(f)=-1$. Demostrar esta propiedad resultó muy sencillo, pero después de saber cuál es un generador de la homología de la esfera, lo cual costó bastante trabajo.
+
+\emph{f)} Es súper interesante que, a pesar de que la función antipodal se define con la misma fórmula para cualquier esfera, su grado depende de la dimensión de la esfera, concretamente de su paridad. La función antipodal se puede factorizar como una composición de $n+1$ reflexiones:
+\[
+  \begin{aligned}
+  (x_1,x_2,\dots,x_{n+1})&\mapsto(-x_1,x_2,\dots,x_{n+1})\mapsto(-x_1,-x_2,\dots,x_{n+1})\\
+  &\mapsto\cdots\mapsto(-x_1,-x_2,\dots,-x_{n+1}),
+  \end{aligned}
+\]
+multiplicando por $-1$ una coordenada a la vez; cada paso es una reflexión como las de e), pues intercambia dos hemisferios. Por e) y la multiplicatividad d), $\deg(-\mathrm{Id})=(-1)^{n+1}$.
+
+\emph{g)} El grado es exactamente el mismo que el de la función antipodal, así que lo que sucede es que, si $f$ no tiene puntos fijos, $f$ es homotópica a la función antipodal, y por c) tienen el mismo grado. Demostrar esto se deja como un ejercicio divertido; la idea es la siguiente: si $x$ es un punto, como $f$ no tiene puntos fijos, $f(x)\neq x$, y se puede trazar un círculo máximo en la esfera que comienza en $x$ y pasa por $f(x)$; se va empujando $f(x)$ a lo largo de ese círculo hasta el antípoda de $x$. Hay que convencerse de que esto da una homotopía entre $f$ y la función antipodal.
+\end{proof}
+
+% Solo si hay errores CONFIRMADOS por el autor (ver CONVENCIONES.md):
+% \begin{erratas}
+%   \errata{203}{3:23}{Se dice ..., pero debe decir ...}
+% \end{erratas}
+
+\end{document}
