@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{8wG1MCLPLEs}
+\input{preambulo}
+\unidad{4}{38} % unidad 4; primer enunciado: 4.38
+
+\title{Grupos de homología relativos: funciones entre parejas}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=8wG1MCLPLEs}{\guillemotleft{}Homología singular - más acerca de la homología de la pareja\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Funciones y homotopías entre parejas, homomorfismos inducidos entre las sucesiones exactas largas, invarianza homotópica para parejas y el ejemplo del disco y su frontera.
+\normalsize
+
+\section*{Funciones entre parejas}
+
+En este video se continúa con la homología de la pareja: ya se dio la definición, y ahora se dan algunas propiedades de estos grupos y de la sucesión exacta larga de la pareja. Para esto se dan las siguientes definiciones.
+
+\begin{defn}[Funciones y homotopías entre parejas]\label{defn:parejas}
+Una \emph{función} $f\colon(X,A)\to(Y,B)$ es una función (continua) $f\colon X\to Y$ tal que $f(A)\subseteq B$. Se dice que $f\simeq g\colon(X,A)\to(Y,B)$ si existe una homotopía
+\[
+  H\colon(X\times I,A\times I)\longrightarrow(Y,B)\qquad\text{tal que}\qquad H(x,1)=f(x),\quad H(x,0)=g(x)\quad\forall x\in X .
+\]
+\end{defn}
+
+Es decir, $f$ toma los puntos de $A$ y los manda a algún lugar de $B$; y una homotopía entre funciones de parejas va deformando $f$ en $g$, pero en todo momento de la deformación los puntos de $A$ siguen cayendo en $B$.
+
+\medskip\noindent\textbf{Observación.} Una función $f\colon(X,A)\to(Y,B)$ induce un homomorfismo de complejos de cadenas
+\[
+  f_\#\colon C_\bullet(X,A)\longrightarrow C_\bullet(Y,B),
+\]
+y por lo tanto homomorfismos $f_*\colon H_n(X,A)\to H_n(Y,B)$. Esto se verifica esencialmente así: se tienen las sucesiones exactas cortas de las dos parejas, y la función $f\colon X\to Y$ induce $f_\#\colon C_\bullet(X)\to C_\bullet(Y)$; como $f$ toma los elementos de $A$ en $B$, toma cadenas en $A$ en cadenas en $B$, así que se tiene la función inducida en los cocientes:
+\[
+  \begin{array}{ccccccccc}
+    0\to & C_\bullet(A) & \to & C_\bullet(X) & \to & C_\bullet(X,A) & \to 0\\[2pt]
+    & \big\downarrow{\scriptstyle f_\#} & & \big\downarrow{\scriptstyle f_\#} & & \big\downarrow{\scriptstyle f_\#} & \\[2pt]
+    0\to & C_\bullet(B) & \to & C_\bullet(Y) & \to & C_\bullet(Y,B) & \to 0
+  \end{array}
+\]
+Una vez que se tiene un homomorfismo de complejos de cadenas, en automático se tienen homomorfismos entre los grupos de homología. Pero hay todavía más: por la naturalidad del homomorfismo de conexión (Teorema~4.13), de este diagrama entre sucesiones exactas cortas de complejos de cadenas se obtiene el diagrama conmutativo entre las sucesiones exactas largas de las parejas
+\[
+  \begin{array}{ccccccccc}
+    \cdots\to & H_n(A) & \to & H_n(X) & \to & H_n(X,A) & \to\cdots\\[2pt]
+    & \big\downarrow{\scriptstyle f_*} & & \big\downarrow{\scriptstyle f_*} & & \big\downarrow{\scriptstyle f_*} & \\[2pt]
+    \cdots\to & H_n(B) & \to & H_n(Y) & \to & H_n(Y,B) & \to\cdots
+  \end{array}
+\]
+que se extiende de manera indefinida a la izquierda y a la derecha, y en el que todos los cuadrados conmutan. Así, una función entre parejas induce una función entre las sucesiones exactas largas de las parejas.
+
+\section*{Invarianza homotópica para parejas}
+
+Funciones homotópicas entre espacios inducen funciones iguales en homología (Teorema~4.35); se tiene el resultado análogo para la homología de la pareja.
+
+\begin{prop}\label{prop:invarianza-parejas}
+Si $f\simeq g\colon(X,A)\to(Y,B)$, entonces
+\[
+  f_*=g_*\colon H_n(X,A)\to H_n(Y,B)\qquad\forall n .
+\]
+\end{prop}
+
+\begin{proof}
+La demostración es esencialmente la misma que la del Teorema~4.35. El operador prisma $P\colon C_n(X)\to C_{n+1}(Y)$, que fue la parte más complicada de la invarianza homotópica, manda a $C_n(A)$ en $C_{n+1}(B)$ (se puede verificar recordando cómo se definía). Por lo tanto induce un operador prisma en los cocientes,
+\[
+  P\colon C_n(X,A)\longrightarrow C_{n+1}(Y,B),
+\]
+y la relación
+\[
+  \partial P+P\partial=g_\#-f_\#
+\]
+se sigue cumpliendo: se cumple antes de pasar al cociente, y las funciones en el cociente solo se aplican en representantes. Por lo tanto los homomorfismos inducidos $f_\#$ y $g_\#$ entre los complejos de cadenas de las parejas son homotópicos, y entonces los inducidos en homología son iguales.
+\end{proof}
+
+\section*{Ejemplo: el disco y su frontera}
+
+\medskip\noindent\textbf{Ejemplo.} Considérese la pareja
+\[
+  (D^n,\partial D^n)=(D^n,S^{n-1}),
+\]
+el disco $n$-dimensional y su frontera, que es la esfera de dimensión $n-1$. Se tiene la sucesión exacta larga de la pareja
+\[
+  \cdots\to H_n(S^{n-1})\to H_n(D^n)\to H_n(D^n,S^{n-1})\to H_{n-1}(S^{n-1})\to H_{n-1}(D^n)\to\cdots
+\]
+Como el disco es contraíble, sus grupos de homología son cero, salvo en dimensión $0$: $H_n(D^n)=0$ si $n>0$, y $H_{n-1}(D^n)=0$ si $n-1>0$. En esta cuenta se comienza a ver la importancia de la homología reducida: como el grupo de homología en dimensión $0$ de un espacio contraíble no es cero, hay que andar considerando casos como estos. Por la exactitud de la sucesión, el homomorfismo $H_n(D^n,S^{n-1})\to H_{n-1}(S^{n-1})$ es un isomorfismo si $n-1>0$:
+\[
+  H_n(D^n,S^{n-1})\cong H_{n-1}(S^{n-1})\qquad\text{si } n-1>0 .
+\]
+Es decir, los grupos de homología de la pareja del disco y su frontera son los mismos, salvo un desfase en los subíndices, que los grupos de homología de la esfera, los cuales todavía no se han calculado, pero se van a calcular más adelante.
+
+\begin{erratas}
+  \errata{65}{1:05}{En la definición de homotopía entre parejas se escribe $H(x,1)=f(x)$ y $H(x,0)=g(x)$, al revés que en el video anterior (Teorema~4.35), donde $f$ está en el tiempo $0$ y $g$ en el $1$. Con esta convención, la relación del operador prisma que se usa en la demostración de la Proposición~4.39 queda $\partial P+P\partial=f_\#-g_\#$; la conclusión $f_*=g_*$ no cambia.}
+\end{erratas}
+
+\end{document}
