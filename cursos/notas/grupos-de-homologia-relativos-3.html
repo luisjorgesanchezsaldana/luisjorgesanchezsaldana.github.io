@@ -1,0 +1,28 @@
+<!-- Fragmento de las notas de grupos-de-homologia-relativos-3. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.40 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.40.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=3AyVfJWCLfU&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>La sucesión exacta de la tercia</h4>
+<p>En este video se habla de la sucesión exacta de la tercia. Es muy parecida a la sucesión exacta de la pareja, nada más que, como su nombre lo dice, se usan tres espacios en lugar de dos; y se deduce, como de costumbre, usando el teorema fundamental del álgebra homológica (Teorema 4.12).</p>
+<p>Sean \(Z\subseteq Y\subseteq X\) espacios topológicos. De manera inmediata, a partir de la definición,
+\[
+  C_\bullet(Z)\le C_\bullet(Y)\le C_\bullet(X):
+\]
+el complejo de cadenas singulares de \(Z\) es un subcomplejo del de \(Y\), y este a su vez es un subcomplejo del de \(X\). Eso implica que el cociente de los dos primeros, \(C_\bullet(Y,Z)\), se encaja como un subcomplejo de \(C_\bullet(X,Z)\), y el cociente es
+\[
+  \frac{C_\bullet(X,Z)}{C_\bullet(Y,Z)}=\frac{C_\bullet(X)/C_\bullet(Z)}{C_\bullet(Y)/C_\bullet(Z)}\cong C_\bullet(X,Y),
+\]
+por el tercer teorema de isomorfismo. Así, se obtiene que
+\[
+  0\to C_\bullet(Y,Z)\xrightarrow{\ \iota\ }C_\bullet(X,Z)\xrightarrow{\ j\ }C_\bullet(X,Y)\to 0
+\]
+es una sucesión exacta corta de complejos de cadenas, y por el teorema fundamental del álgebra homológica se obtiene la sucesión exacta larga
+\[
+  \cdots\to H_n(Y,Z)\xrightarrow{\iota_*}H_n(X,Z)\xrightarrow{j_*}H_n(X,Y)\xrightarrow{\partial}H_{n-1}(Y,Z)\to\cdots
+\]
+que se llama la <i>sucesión exacta larga de la tercia</i>. Como de costumbre, \(\partial\) es el homomorfismo frontera, donde se baja la dimensión; los otros homomorfismos, \(\iota_*\) y \(j_*\), son los inducidos por las inclusiones de parejas \((Y,Z)\hookrightarrow(X,Z)\) y \((X,Z)\hookrightarrow(X,Y)\).</p>
+<p>Esto se parece muchísimo a la sucesión exacta larga de una pareja, nada más que aquí, a diferencia de esa, todos los grupos son de homología relativa. Esta sucesión exacta larga se va a usar en algún momento, pero también es útil tenerla en la caja de herramientas para cuando se quiera calcular cosas, incluso con grupos de homología singular.</p>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/grupos-de-homologia-relativos-3.tex">grupos-de-homologia-relativos-3.tex</a>.</p>

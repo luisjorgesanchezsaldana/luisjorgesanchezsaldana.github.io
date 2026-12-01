@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{3AyVfJWCLfU}
+\input{preambulo}
+\unidad{4}{40} % unidad 4; primer enunciado: 4.40
+
+\title{Grupos de homología relativos: la sucesión exacta de la tercia}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=3AyVfJWCLfU}{\guillemotleft{}Homología singular - la sucesión exacta de la tercia\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Para Z ⊆ Y ⊆ X se obtiene la sucesión exacta larga de la tercia, formada solo por grupos de homología relativa.
+\normalsize
+
+\section*{La sucesión exacta de la tercia}
+
+En este video se habla de la sucesión exacta de la tercia. Es muy parecida a la sucesión exacta de la pareja, nada más que, como su nombre lo dice, se usan tres espacios en lugar de dos; y se deduce, como de costumbre, usando el teorema fundamental del álgebra homológica (Teorema~4.12).
+
+Sean $Z\subseteq Y\subseteq X$ espacios topológicos. De manera inmediata, a partir de la definición,
+\[
+  C_\bullet(Z)\le C_\bullet(Y)\le C_\bullet(X):
+\]
+el complejo de cadenas singulares de $Z$ es un subcomplejo del de $Y$, y este a su vez es un subcomplejo del de $X$. Eso implica que el cociente de los dos primeros, $C_\bullet(Y,Z)$, se encaja como un subcomplejo de $C_\bullet(X,Z)$, y el cociente es
+\[
+  \frac{C_\bullet(X,Z)}{C_\bullet(Y,Z)}=\frac{C_\bullet(X)/C_\bullet(Z)}{C_\bullet(Y)/C_\bullet(Z)}\cong C_\bullet(X,Y),
+\]
+por el tercer teorema de isomorfismo. Así, se obtiene que
+\[
+  0\to C_\bullet(Y,Z)\xrightarrow{\ \iota\ }C_\bullet(X,Z)\xrightarrow{\ j\ }C_\bullet(X,Y)\to 0
+\]
+es una sucesión exacta corta de complejos de cadenas, y por el teorema fundamental del álgebra homológica se obtiene la sucesión exacta larga
+\[
+  \cdots\to H_n(Y,Z)\xrightarrow{\iota_*}H_n(X,Z)\xrightarrow{j_*}H_n(X,Y)\xrightarrow{\partial}H_{n-1}(Y,Z)\to\cdots
+\]
+que se llama la \emph{sucesión exacta larga de la tercia}. Como de costumbre, $\partial$ es el homomorfismo frontera, donde se baja la dimensión; los otros homomorfismos, $\iota_*$ y $j_*$, son los inducidos por las inclusiones de parejas $(Y,Z)\hookrightarrow(X,Z)$ y $(X,Z)\hookrightarrow(X,Y)$.
+
+Esto se parece muchísimo a la sucesión exacta larga de una pareja, nada más que aquí, a diferencia de esa, todos los grupos son de homología relativa. Esta sucesión exacta larga se va a usar en algún momento, pero también es útil tenerla en la caja de herramientas para cuando se quiera calcular cosas, incluso con grupos de homología singular.
+
+% Solo si hay errores CONFIRMADOS por el autor (ver CONVENCIONES.md):
+% \begin{erratas}
+%   \errata{203}{3:23}{Se dice ..., pero debe decir ...}
+% \end{erratas}
+
+\end{document}
