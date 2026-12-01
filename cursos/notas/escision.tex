@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{exjJjtlwYZI}
+\input{preambulo}
+\unidad{4}{40} % unidad 4; primer enunciado: 4.40
+
+\title{Escisión}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=exjJjtlwYZI}{\guillemotleft{}Homología singular - escisión\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se enuncia el teorema de escisión en sus dos formulaciones equivalentes; la demostración queda pendiente.
+\normalsize
+
+\section*{El teorema de escisión}
+
+En este video se habla de escisión, una de las propiedades súper fundamentales de la homología. Cuando se definió la homología de una pareja $(X,A)$, se dijo que, intuitivamente, se está calculando la homología de $X$ ignorando lo que pasa dentro del subespacio $A$. La escisión hace todavía más preciso este enunciado. Sin embargo, a pesar de que lo que dice es muy intuitivo, demostrarlo es muy complicado: en este video la demostración queda pendiente, y solo se da el enunciado, en realidad en dos formulaciones equivalentes.
+
+\begin{teo}[Escisión]\label{teo:escision}
+Sean $Z\subseteq A\subseteq X$ tales que la cerradura de $Z$ está contenida en el interior de $A$. Entonces la inclusión
+\[
+  (X-Z,A-Z)\hookrightarrow(X,A)
+\]
+induce isomorfismos
+\[
+  H_n(X-Z,A-Z)\longrightarrow H_n(X,A)\qquad\forall n .
+\]
+Equivalentemente, para subespacios $A,B\subseteq X$ cuyos interiores cubren a $X$, la inclusión $(B,A\cap B)\hookrightarrow(X,A)$ induce isomorfismos
+\[
+  H_n(B,A\cap B)\longrightarrow H_n(X,A)\qquad\forall n .
+\]
+\end{teo}
+
+Recuérdese que la cerradura de $Z$ es el cerrado más pequeño que contiene a $Z$, y el interior de $A$ es el abierto más grande contenido en $A$. Hay que ser muy cuidadosos al querer aplicar escisión, porque hay que verificar que $Z$ y $A$ cumplen esta condición; esencialmente dice que $Z$ está bien metido dentro de $A$, no casi viéndose salir, sino bien adentro.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\draw[gray] (30,30) rectangle (330,190);
+\fill[gray,opacity=.15] (180,110) ellipse (115 and 62); \draw[gray] (180,110) ellipse (115 and 62);
+\fill[azul,opacity=.25] (190,112) ellipse (50 and 28); \draw[azul,thick] (190,112) ellipse (50 and 28);
+\node[font=\small] at (312,48) {$X$};
+\node[font=\small] at (95,80) {$A$};
+\node[font=\small] at (190,112) {$Z$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: La hipótesis del teorema de escisión: $Z\subseteq A\subseteq X$ con $\bar Z\subseteq\operatorname{int}A$; $Z$ está bien metido dentro de $A$.
+
+
+Esto es lo que se decía de que los grupos de homología de la pareja ignoran lo que pasa dentro de $A$: si de veras se ignora todo lo que pasa dentro de $A$, se le puede quitar un pedazo, un subespacio $Z$, y se sigue obteniendo lo mismo. Pero este enunciado para nada es trivial; su demostración es bastante complicada y se omite en este video. El teorema se cumple para cualesquiera coeficientes: aquí no se escribió ninguno, pero vale para cualquier anillo que se tome como coeficientes, $\mathbb Z$, $\mathbb Q$, $\mathbb R$ o cualquiera.
+
+En la formulación equivalente, $A$ y $B$ no necesariamente están contenidos uno en el otro, y la condición de que la unión de sus interiores sea $X$ quiere decir que cubren a todo $X$ y no están casi separándose, sino que se traslapan en algo gordito.
+
+\section*{Las dos formulaciones son equivalentes}
+
+($\Rightarrow$) Si se tienen $Z\subseteq A\subseteq X$ como en la primera formulación, se define
+\[
+  B=X-Z .
+\]
+No es complicado verificar que $A\cup B=X$, y de hecho que los interiores de $A$ y $B$ cubren a todo $X$.
+
+($\Leftarrow$) Si se tienen $A,B\subseteq X$ cuyos interiores cubren a $X$, se define
+\[
+  Z=X-B ,
+\]
+y no es complicado verificar (queda de tarea) que $Z$ cumple las condiciones que se quieren.
+
+Lo único que se hace es cambiar un poco la perspectiva del enunciado. Ambas formulaciones son muy importantes y se van a usar. La demostración del teorema de escisión queda pendiente, pero su enunciado se va a utilizar en los videos que siguen.
+
+% Solo si hay errores CONFIRMADOS por el autor (ver CONVENCIONES.md):
+% \begin{erratas}
+%   \errata{203}{3:23}{Se dice ..., pero debe decir ...}
+% \end{erratas}
+
+\end{document}

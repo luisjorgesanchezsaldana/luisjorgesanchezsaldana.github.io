@@ -1,0 +1,48 @@
+<!-- Fragmento de las notas de escision. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.40 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.40.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=exjJjtlwYZI&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>El teorema de escisión</h4>
+<p>En este video se habla de escisión, una de las propiedades súper fundamentales de la homología. Cuando se definió la homología de una pareja \((X,A)\), se dijo que, intuitivamente, se está calculando la homología de \(X\) ignorando lo que pasa dentro del subespacio \(A\). La escisión hace todavía más preciso este enunciado. Sin embargo, a pesar de que lo que dice es muy intuitivo, demostrarlo es muy complicado: en este video la demostración queda pendiente, y solo se da el enunciado, en realidad en dos formulaciones equivalentes.</p>
+<div class="thm"><b>Teorema 4.40 (escisión).</b> <i>Sean \(Z\subseteq A\subseteq X\) tales que la cerradura de \(Z\) está contenida en el interior de \(A\). Entonces la inclusión
+\[
+  (X-Z,A-Z)\hookrightarrow(X,A)
+\]
+induce isomorfismos
+\[
+  H_n(X-Z,A-Z)\longrightarrow H_n(X,A)\qquad\forall n .
+\]
+Equivalentemente, para subespacios \(A,B\subseteq X\) cuyos interiores cubren a \(X\), la inclusión \((B,A\cap B)\hookrightarrow(X,A)\) induce isomorfismos
+\[
+  H_n(B,A\cap B)\longrightarrow H_n(X,A)\qquad\forall n .
+\]</i></div>
+<p>Recuérdese que la cerradura de \(Z\) es el cerrado más pequeño que contiene a \(Z\), y el interior de \(A\) es el abierto más grande contenido en \(A\). Hay que ser muy cuidadosos al querer aplicar escisión, porque hay que verificar que \(Z\) y \(A\) cumplen esta condición; esencialmente dice que \(Z\) está bien metido dentro de \(A\), no casi viéndose salir, sino bien adentro.</p>
+<figure>
+<svg viewBox="0 0 360 215" role="img" aria-label="escision" style="max-width:450px">
+<rect class="arr" x="30" y="30" width="300" height="160" rx="18" style="fill:none"/>
+<ellipse class="arr" cx="180" cy="110" rx="115" ry="62" style="fill:var(--muted);fill-opacity:.15"/>
+<ellipse class="f1" cx="190" cy="112" rx="50" ry="28" style="fill:var(--accent);fill-opacity:.25"/>
+<text x="312" y="53" text-anchor="middle">X</text>
+<text x="95" y="85" text-anchor="middle">A</text>
+<text x="190" y="117" text-anchor="middle">Z</text>
+</svg>
+<figcaption>La hipótesis del teorema de escisión: \(Z\subseteq A\subseteq X\) con \(\bar Z\subseteq\operatorname{int}A\); \(Z\) está bien metido dentro de \(A\).</figcaption>
+</figure>
+<p>Esto es lo que se decía de que los grupos de homología de la pareja ignoran lo que pasa dentro de \(A\): si de veras se ignora todo lo que pasa dentro de \(A\), se le puede quitar un pedazo, un subespacio \(Z\), y se sigue obteniendo lo mismo. Pero este enunciado para nada es trivial; su demostración es bastante complicada y se omite en este video. El teorema se cumple para cualesquiera coeficientes: aquí no se escribió ninguno, pero vale para cualquier anillo que se tome como coeficientes, \(\mathbb Z\), \(\mathbb Q\), \(\mathbb R\) o cualquiera.</p>
+<p>En la formulación equivalente, \(A\) y \(B\) no necesariamente están contenidos uno en el otro, y la condición de que la unión de sus interiores sea \(X\) quiere decir que cubren a todo \(X\) y no están casi separándose, sino que se traslapan en algo gordito.</p>
+<h4>Las dos formulaciones son equivalentes</h4>
+<p>(\(\Rightarrow\)) Si se tienen \(Z\subseteq A\subseteq X\) como en la primera formulación, se define
+\[
+  B=X-Z .
+\]
+No es complicado verificar que \(A\cup B=X\), y de hecho que los interiores de \(A\) y \(B\) cubren a todo \(X\).</p>
+<p>(\(\Leftarrow\)) Si se tienen \(A,B\subseteq X\) cuyos interiores cubren a \(X\), se define
+\[
+  Z=X-B ,
+\]
+y no es complicado verificar (queda de tarea) que \(Z\) cumple las condiciones que se quieren.</p>
+<p>Lo único que se hace es cambiar un poco la perspectiva del enunciado. Ambas formulaciones son muy importantes y se van a usar. La demostración del teorema de escisión queda pendiente, pero su enunciado se va a utilizar en los videos que siguen.</p>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/escision.tex">escision.tex</a>.</p>
