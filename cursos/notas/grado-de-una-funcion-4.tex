@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{IHs4p8alDho}
+\input{preambulo}
+\unidad{4}{53} % unidad 4; primer enunciado: 4.53
+
+\title{Acciones libres en la esfera}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=IHs4p8alDho}{\guillemotleft{}Homología singular - acciones libres en la esfera\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Otra aplicación del grado: el único grupo no trivial que puede actuar libremente en una esfera de dimensión par es $\mathbb Z/2$.
+\normalsize
+
+\section*{Acciones libres}
+
+En este video se continúa con las aplicaciones del grado de funciones entre esferas; ahora se habla de acciones libres en la esfera. Se demuestra un teorema muy bonito, cuya demostración es muy cortita, que dice que el único grupo que puede actuar libremente en una esfera de dimensión par es $\mathbb Z/2$, el cíclico de dos elementos.
+
+\begin{defn}[Acción libre]\label{defn:accion-libre}
+Una \emph{acción} de un grupo $G$ en un espacio $X$ es un homomorfismo de grupos
+\[
+  G\longrightarrow\operatorname{Homeo}(X);
+\]
+es decir, a cada elemento de $G$ se le asocia un homeomorfismo de $X$. La acción es \emph{libre} si $gx=x$ para algún $x\in X$ implica $g=e$.
+\end{defn}
+
+Esto quiere decir que el único elemento del grupo que puede dejar fijo algún punto de $X$ es la identidad; dicho de otra manera, cualquier elemento no trivial de $G$ mueve todos los puntos de $X$.
+
+\emph{Ejemplo.} Sea $C_2=\mathbb Z/2=\{1,t\}$ el cíclico de dos elementos. A $1$ se le asocia la identidad de $S^n$ y a $t$ la función $-\mathrm{Id}_{S^n}$:
+\[
+  1\longmapsto\mathrm{Id}_{S^n},\qquad t\longmapsto-\mathrm{Id}_{S^n}.
+\]
+Es fácil verificar que esta es una acción de $\mathbb Z/2$ en $S^n$. Más aún, es libre: el único elemento no trivial va a dar a la función antipodal, que no deja fijo absolutamente ningún punto.
+
+\begin{teo}\label{teo:acciones-libres}
+$\mathbb Z/2$ es el único grupo no trivial que actúa libremente en $S^n$ si $n$ es par.
+\end{teo}
+
+Cabe mencionar que si $n$ es impar hay muchos grupos que actúan en las esferas de dimensión impar, pero de eso no se habla en este video.
+
+\begin{proof}
+Como el grado de un homeomorfismo de $S^n$ es $\pm1$, y el grado es multiplicativo (Proposición~4.51), se tiene un homomorfismo de grupos
+\[
+  \deg\colon\operatorname{Homeo}(S^n)\longrightarrow\{1,-1\},
+\]
+que manda cada homeomorfismo a su grado. Si un grupo $G$ actúa en la esfera, se tiene un homomorfismo $G\to\operatorname{Homeo}(S^n)$, y por lo tanto el homomorfismo composición
+\[
+  d\colon G\longrightarrow\operatorname{Homeo}(S^n)\xrightarrow{\ \deg\ }\{1,-1\},
+\]
+que a cada $g\in G$ le asocia el grado del homeomorfismo correspondiente.
+
+Si $G$ actúa libremente, todo elemento $g\neq1$ de $G$ va a dar a un homeomorfismo que no tiene ni un solo punto fijo, y ya se demostró que entonces su grado es $(-1)^{n+1}$ (Proposición~4.51\,g). Como $n$ es par, $n+1$ es impar, así que
+\[
+  d(g)=(-1)^{n+1}=-1\qquad\text{para todo } g\neq1 .
+\]
+Es decir, todos los elementos no triviales de $G$ van a dar a $-1$, y el único elemento que va a dar a $1$ es la identidad: $\ker d=1$, así que $d$ es inyectiva. Por lo tanto $G$ solo puede tener uno o dos elementos, y si $G$ no es trivial, entonces $G\cong\mathbb Z/2$.
+\end{proof}
+
+\end{document}
