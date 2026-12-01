@@ -1,0 +1,50 @@
+<!-- Fragmento de las notas de homologia-de-una-esfera-2. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.45 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.45.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=JyhkGLGQwJ4&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>El teorema del punto fijo de Brouwer</h4>
+<p>En este video se enuncia y se demuestra el teorema del punto fijo de Brouwer. En un video anterior, en la lista del grupo fundamental, se demostró solo para dimensión \(2\) (Teorema 1.21); aquí se demuestra para cualquier dimensión. La demostración es completamente análoga a la de dimensión \(2\), nada más que ahora se usa la homología de la \((n-1)\)-esfera en lugar del grupo fundamental del círculo.</p>
+<div class="thm"><b>Teorema 4.45 (teorema del punto fijo de Brouwer).</b> <i>Sea \(n\ge 1\). Toda función continua \(f\colon D^n\to D^n\) tiene un punto fijo, es decir, existe \(x\) tal que \(f(x)=x\).</i></div>
+<p><i>Demostración.</i> Por contradicción: supóngase que \(f\colon D^n\to D^n\) no tiene punto fijo. Entonces, igualito que en la demostración en dimensión \(2\), se puede construir una retracción (no por deformación, simplemente una retracción) \(r\colon D^n\to S^{n-1}\) del disco en su frontera. Rapidísimo: si \(x\in D^n\), como \(f\) no tiene punto fijo, \(f(x)\) es otro punto, y queda bien determinado el segmento que comienza en \(f(x)\) y pasa por \(x\); si \(f(x)\) fuera igual a \(x\) no estaría bien definido, pero como son diferentes sí lo está. Se prolonga hasta que le pega a la frontera, y a ese punto se le llama \(r(x)\).</p>
+<figure>
+<svg viewBox="0 0 230 190" role="img" aria-label="brouwer" style="max-width:290px">
+<circle class="f0" cx="110" cy="100" r="70" style="fill:var(--accent);fill-opacity:.10"/>
+<line class="arr" x1="80" y1="125" x2="118" y2="95"/>
+<line class="f1" x1="118" y1="95" x2="165.6" y2="57.4"/>
+<circle class="endpt" cx="80" cy="125" r="3.5"/>
+<circle class="endpt" cx="118" cy="95" r="3.5"/>
+<circle class="endpt" cx="165.6" cy="57.4" r="3.5"/>
+<text x="74" y="146" text-anchor="middle">f(x)</text>
+<text x="122" y="116" text-anchor="middle">x</text>
+<text x="185.57574558118174" y="54.44020085696178" text-anchor="middle">r(x)</text>
+<text x="195" y="170" text-anchor="middle">D<tspan baseline-shift="super" font-size="10">n</tspan></text>
+<text x="40" y="35" text-anchor="middle">S<tspan baseline-shift="super" font-size="10">n−1</tspan></text>
+</svg>
+<figcaption>La retracción \(r\colon D^n\to S^{n-1}\): \(r(x)\) es el punto donde el segmento que comienza en \(f(x)\) y pasa por \(x\) le pega a la frontera.</figcaption>
+</figure>
+<p>Que \(r\) sea una retracción quiere decir que el diagrama
+\[
+  \begin{array}{ccc}
+    D^n & \xrightarrow{\ r\ } & S^{n-1}\\[2pt]
+    {\scriptstyle\iota}\big\uparrow & \nearrow{\scriptstyle\mathrm{Id}} & \\[2pt]
+    S^{n-1} & &
+  \end{array}
+\]
+conmuta, es decir, \(r\circ\iota=\mathrm{Id}\), donde \(\iota\) es la inclusión de \(S^{n-1}\) en \(D^n\). Aplicando \(H_{n-1}(-;\mathbb Z)\) a este diagrama se obtiene un diagrama conmutativo con \(\iota_*\), \(r_*\) y el inducido por la identidad, que es la identidad. Pero ya se sabe quiénes son estos grupos: \(H_{n-1}(D^n)=0\) porque el disco es contraíble, mientras que \(H_{n-1}(S^{n-1})\cong\mathbb Z\), por lo que se calculó en el video anterior (Proposición 4.44). Así, se tiene el diagrama conmutativo
+\[
+  \begin{array}{ccc}
+    0 & \longrightarrow & \mathbb Z\\[2pt]
+    \big\uparrow & \nearrow{\scriptstyle\mathrm{Id}} & \\[2pt]
+    \mathbb Z & &
+  \end{array}
+\]
+lo cual es una contradicción: por un lado, \(\mathrm{Id}_{\mathbb Z}\) se factoriza por el \(0\), así que es el homomorfismo cero; por el otro, es la identidad. Se estaría afirmando que el homomorfismo identidad es igual al homomorfismo cero. Esto contradice que \(f\) no tuviera punto fijo.</p>
+<p>La demostración es muy sencilla, claro, porque recae en el hecho de que ya se calculó el \((n-1)\)-ésimo grupo de homología de \(S^{n-1}\).</p>
+
+<div class="erratas"><h4>Observaciones y erratas del video</h4><ul>
+  <li><a href="https://www.youtube.com/watch?v=JyhkGLGQwJ4&amp;t=175" target="_blank" rel="noopener">2:55</a> Se dice que \(H_{n-1}(D^n)=0\) porque el disco es contraíble, pero esto falla para \(n=1\): \(H_0(D^1)\cong\mathbb Z\) y \(H_0(S^0)\cong\mathbb Z^2\), y no se obtiene contradicción. El argumento funciona para todo \(n\ge 1\) usando homología reducida: \(\tilde H_{n-1}(D^n)=0\) y \(\tilde H_{n-1}(S^{n-1})\cong\mathbb Z\) (Proposición 4.44).</li>
+</ul></div>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/homologia-de-una-esfera-2.tex">homologia-de-una-esfera-2.tex</a>.</p>

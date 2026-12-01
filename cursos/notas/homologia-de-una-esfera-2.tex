@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{JyhkGLGQwJ4}
+\input{preambulo}
+\unidad{4}{45} % unidad 4; primer enunciado: 4.45
+
+\title{Aplicaciones: el teorema del punto fijo de Brouwer}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=JyhkGLGQwJ4}{\guillemotleft{}Homología singular - el teorema del punto fijo de Brouwer\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Con la homología de las esferas se demuestra el teorema del punto fijo de Brouwer en cualquier dimensión.
+\normalsize
+
+\section*{El teorema del punto fijo de Brouwer}
+
+En este video se enuncia y se demuestra el teorema del punto fijo de Brouwer. En un video anterior, en la lista del grupo fundamental, se demostró solo para dimensión $2$ (Teorema~1.21); aquí se demuestra para cualquier dimensión. La demostración es completamente análoga a la de dimensión $2$, nada más que ahora se usa la homología de la $(n-1)$-esfera en lugar del grupo fundamental del círculo.
+
+\begin{teo}[Teorema del punto fijo de Brouwer]\label{teo:brouwer}
+Sea $n\ge 1$. Toda función continua $f\colon D^n\to D^n$ tiene un punto fijo, es decir, existe $x$ tal que $f(x)=x$.
+\end{teo}
+
+\begin{proof}
+Por contradicción: supóngase que $f\colon D^n\to D^n$ no tiene punto fijo. Entonces, igualito que en la demostración en dimensión $2$, se puede construir una retracción (no por deformación, simplemente una retracción) $r\colon D^n\to S^{n-1}$ del disco en su frontera. Rapidísimo: si $x\in D^n$, como $f$ no tiene punto fijo, $f(x)$ es otro punto, y queda bien determinado el segmento que comienza en $f(x)$ y pasa por $x$; si $f(x)$ fuera igual a $x$ no estaría bien definido, pero como son diferentes sí lo está. Se prolonga hasta que le pega a la frontera, y a ese punto se le llama $r(x)$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\fill[azul,opacity=.10] (110,100) circle (70); \draw[thick] (110,100) circle (70);
+\draw[gray] (80, 125) -- (118, 95);
+\draw[azul,thick] (118, 95) -- (165.6,57.4);
+\fill[extremo] (80, 125) circle (3.2);
+\fill[extremo] (118, 95) circle (3.2);
+\fill[extremo] (165.6, 57.4) circle (3.2);
+\node[font=\small] at (74,141) {$f(x)$};
+\node[font=\small] at (122,111) {$x$};
+\node[font=\small] at (185.57574558118174,49.44020085696178) {$r(x)$};
+\node[font=\small] at (195,165) {$D^n$};
+\node[font=\small] at (40,30) {$S^{n-1}$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: La retracción $r\colon D^n\to S^{n-1}$: $r(x)$ es el punto donde el segmento que comienza en $f(x)$ y pasa por $x$ le pega a la frontera.
+
+
+Que $r$ sea una retracción quiere decir que el diagrama
+\[
+  \begin{array}{ccc}
+    D^n & \xrightarrow{\ r\ } & S^{n-1}\\[2pt]
+    {\scriptstyle\iota}\big\uparrow & \nearrow{\scriptstyle\mathrm{Id}} & \\[2pt]
+    S^{n-1} & &
+  \end{array}
+\]
+conmuta, es decir, $r\circ\iota=\mathrm{Id}$, donde $\iota$ es la inclusión de $S^{n-1}$ en $D^n$. Aplicando $H_{n-1}(-;\mathbb Z)$ a este diagrama se obtiene un diagrama conmutativo con $\iota_*$, $r_*$ y el inducido por la identidad, que es la identidad. Pero ya se sabe quiénes son estos grupos: $H_{n-1}(D^n)=0$ porque el disco es contraíble, mientras que $H_{n-1}(S^{n-1})\cong\mathbb Z$, por lo que se calculó en el video anterior (Proposición~4.44). Así, se tiene el diagrama conmutativo
+\[
+  \begin{array}{ccc}
+    0 & \longrightarrow & \mathbb Z\\[2pt]
+    \big\uparrow & \nearrow{\scriptstyle\mathrm{Id}} & \\[2pt]
+    \mathbb Z & &
+  \end{array}
+\]
+lo cual es una contradicción: por un lado, $\mathrm{Id}_{\mathbb Z}$ se factoriza por el $0$, así que es el homomorfismo cero; por el otro, es la identidad. Se estaría afirmando que el homomorfismo identidad es igual al homomorfismo cero. Esto contradice que $f$ no tuviera punto fijo.
+\end{proof}
+
+La demostración es muy sencilla, claro, porque recae en el hecho de que ya se calculó el $(n-1)$-ésimo grupo de homología de $S^{n-1}$.
+
+\begin{erratas}
+  \errata{175}{2:55}{Se dice que $H_{n-1}(D^n)=0$ porque el disco es contraíble, pero esto falla para $n=1$: $H_0(D^1)\cong\mathbb Z$ y $H_0(S^0)\cong\mathbb Z^2$, y no se obtiene contradicción. El argumento funciona para todo $n\ge 1$ usando homología reducida: $\tilde H_{n-1}(D^n)=0$ y $\tilde H_{n-1}(S^{n-1})\cong\mathbb Z$ (Proposición~4.44).}
+\end{erratas}
+
+\end{document}
