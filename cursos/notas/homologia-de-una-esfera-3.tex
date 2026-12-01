@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{1qlstKUIiwg}
+\input{preambulo}
+\unidad{4}{46} % unidad 4; primer enunciado: 4.46
+
+\title{Aplicaciones: la homología de una cuña}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=1qlstKUIiwg}{\guillemotleft{}Homología singular - la homología de una cuña\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). La homología reducida de una cuña de espacios es la suma directa de las homologías reducidas de los espacios, vía la sucesión exacta larga del cociente.
+\normalsize
+
+\section*{La homología de una cuña}
+
+En este video se habla de la homología de una cuña de espacios. Con el teorema de van Kampen se calculó que el grupo fundamental de una cuña de espacios es el producto libre de los grupos fundamentales de los espacios. Algo muy parecido sucede con los grupos de homología, nada más que no puede ser el producto libre, porque el producto libre no es abeliano y los grupos de homología siempre son abelianos: lo que resulta es que todos los grupos de homología (reducida) de una cuña son isomorfos a la suma directa de los grupos de homología de los espacios. Este resultado es consecuencia de la sucesión exacta larga del cociente, así que la demostración no es trivial, aunque, usando lo que ya se sabe, va a ser bastante sencilla.
+
+Recuérdese que la cuña de los espacios $X_\alpha$ es
+\[
+  \bigvee_\alpha X_\alpha=\bigsqcup_\alpha X_\alpha\Big/x_\alpha\sim x_\beta ,
+\]
+donde $x_\alpha\in X_\alpha$ es el punto a través del cual se hace la cuña: se toma la unión disjunta de los $X_\alpha$ y se colapsan todos los $x_\alpha$, identificando $x_\alpha$ con $x_\beta$ para todos los índices.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\draw[thick] (95,100) circle (55);
+\draw[azul,thick] (195,100) circle (45);
+\fill[azul,opacity=.15] (150,100) .. controls (115,40) and (125,5) .. (150,5) .. controls (175,5) and (185,40) .. (150,100); \draw[gray] (150,100) .. controls (115,40) and (125,5) .. (150,5) .. controls (175,5) and (185,40) .. (150,100);
+\fill[extremo] (150,100) circle (3.5);
+\node[font=\small] at (40,50) {$X_1$};
+\node[font=\small] at (250,60) {$X_2$};
+\node[font=\small] at (185,15) {$X_3$};
+\node[font=\small] at (150,125) {$x_\alpha$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: Una cuña $\bigvee_\alpha X_\alpha$: los espacios $X_\alpha$ se pegan identificando todos los puntos base $x_\alpha$ en uno solo.
+
+
+\begin{prop}\label{prop:cuna}
+Sea $\bigvee_\alpha X_\alpha$ tal que $(X_\alpha,x_\alpha)$ es una buena pareja para todo $\alpha\in I$, donde $x_\alpha$ es el punto con el que se hace la cuña. Entonces las inclusiones $\iota_\alpha\colon X_\alpha\hookrightarrow\bigvee_\alpha X_\alpha$ inducen un isomorfismo
+\[
+  \bigoplus_\alpha\iota_{\alpha*}\colon\bigoplus_\alpha\tilde H_n(X_\alpha)\longrightarrow\tilde H_n\Bigl(\bigvee_\alpha X_\alpha\Bigr)\qquad\forall n .
+\]
+\end{prop}
+
+Que $(X_\alpha,x_\alpha)$ sea una buena pareja quiere decir esencialmente que el punto $x_\alpha$ tiene una vecindad que se retrae por deformación al punto, es decir, que se contrae al punto sin moverlo; es muy parecido a lo que se pedía para el grupo fundamental.
+
+\begin{proof}
+Considérese la buena pareja
+\[
+  (X,A)=\Bigl(\bigsqcup_\alpha X_\alpha,\ \bigsqcup_\alpha\{x_\alpha\}\Bigr);
+\]
+no es difícil ver que, como todas las parejas $(X_\alpha,x_\alpha)$ son buenas, esta también lo es. Se aplica la sucesión exacta larga del cociente (Corolario~4.43):
+\[
+  \cdots\to\tilde H_n(A)\to\tilde H_n(X)\to\tilde H_n(X/A)\to\tilde H_{n-1}(A)\to\tilde H_{n-1}(X)\to\cdots
+\]
+Por definición, el espacio $X/A$ es exactamente la cuña $\bigvee_\alpha X_\alpha$, que es la homología que se quiere calcular. Por otro lado, como $X$ es la unión disjunta de los $X_\alpha$, por un resultado anterior (Proposición~4.24) su homología es la suma directa de las homologías de los $X_\alpha$, y lo mismo pasa con $A$, que es la unión disjunta de espacios de un solo punto. Así, se tiene el diagrama
+\[
+  \begin{array}{ccccccc}
+    \tilde H_n(A) & \to & \tilde H_n(X) & \to & \tilde H_n(X/A) & \to & \tilde H_{n-1}(A)\\[2pt]
+    \big\downarrow{\scriptstyle\cong} & & \big\downarrow{\scriptstyle\cong} & & \big\downarrow{\scriptstyle\cong} & & \big\downarrow{\scriptstyle\cong}\\[2pt]
+    \bigoplus_\alpha\tilde H_n(\{x_\alpha\}) & \to & \bigoplus_\alpha\tilde H_n(X_\alpha) & \to & \tilde H_n\bigl(\bigvee_\alpha X_\alpha\bigr) & \to & \bigoplus_\alpha\tilde H_{n-1}(\{x_\alpha\})
+  \end{array}
+\]
+La homología reducida de un espacio que consiste de un solo punto es $0$ (y la suma completa también es $0$), así que, por exactitud, el homomorfismo $\bigoplus_\alpha\tilde H_n(X_\alpha)\to\tilde H_n\bigl(\bigvee_\alpha X_\alpha\bigr)$ es un isomorfismo para todo $n$, que es lo que dice el enunciado.
+\end{proof}
+
+Es una aplicación súper directa de la sucesión exacta larga del cociente; la demostración es muy sencilla porque se aplica la maquinaria súper intensa que ya está demostrada.
+
+\begin{erratas}
+  \errata{240}{4:00}{En la demostración se identifican $\tilde H_n(\bigsqcup_\alpha X_\alpha)\cong\bigoplus_\alpha\tilde H_n(X_\alpha)$ y $\tilde H_n(\bigsqcup_\alpha\{x_\alpha\})=0$, pero ambas fallan en dimensión $0$ cuando hay más de un espacio: la homología reducida de una unión disjunta no es la suma directa de las reducidas (por ejemplo, $\tilde H_0$ de $k$ puntos es $R^{k-1}$). El resultado sí es cierto; una forma de arreglar el argumento es usar homología relativa: $\tilde H_n(X/A)\cong H_n(X,A)\cong\bigoplus_\alpha H_n(X_\alpha,x_\alpha)\cong\bigoplus_\alpha\tilde H_n(X_\alpha)$ (Hatcher, Corolario~2.25).}
+\end{erratas}
+
+\end{document}
