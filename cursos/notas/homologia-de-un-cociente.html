@@ -1,0 +1,74 @@
+<!-- Fragmento de las notas de homologia-de-un-cociente. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.41 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.41.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=IGUNtxa0Kos&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>Buenos pares</h4>
+<p>En este video se habla de la homología de un cociente. Si \(X\) es un espacio y \(A\subseteq X\) un subespacio, el espacio cociente \(X/A\) simplemente colapsa \(A\) a un punto: se toma el mismo espacio y, de alguna manera, \(A\) se colapsa a un solo punto. Dependiendo del subespacio \(A\) y del espacio \(X\), en la práctica \(X\) y \(X/A\) pueden no verse tan iguales.</p>
+<figure>
+<svg viewBox="0 0 550 165" role="img" aria-label="cociente" style="max-width:650px">
+<defs><marker id="nbm-cociente" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+<polygon class="f0" points="40,150 70,40 230,40 200,150" style="fill:none"/>
+<ellipse class="f1" cx="135" cy="95" rx="28" ry="22" style="fill:var(--accent);fill-opacity:.25"/>
+<text x="135" y="100" text-anchor="middle">A</text>
+<text x="220" y="30" text-anchor="middle">X</text>
+<line class="arr" x1="250" y1="95" x2="310" y2="95" marker-end="url(#nbm-cociente)"/>
+<text x="280" y="85" text-anchor="middle">q</text>
+<polygon class="f0" points="330,150 360,40 520,40 490,150" style="fill:none"/>
+<circle cx="425" cy="95" r="3.8" style="fill:var(--accent)"/>
+<text x="445" y="117" text-anchor="middle">A/A</text>
+<text x="520" y="30" text-anchor="middle">X/A</text>
+</svg>
+<figcaption>El cociente \(X/A\) se obtiene de \(X\) colapsando el subespacio \(A\) a un punto.</figcaption>
+</figure>
+<p>Al formar \(X/A\) se toma todo \(X\) y se ignora todo lo que está adentro de \(A\), que se vuelve un solo punto; y como \(X/A\) también es un espacio topológico, tiene sentido hablar de sus grupos de homología. Por otro lado, ya se tiene en homología una noción de ignorar todo lo que pasa dentro de \(A\): la homología de la pareja \((X,A)\). Como en ambas nociones se ignora de alguna manera la información que proviene del subespacio \(A\), la pregunta es si hay alguna relación entre estos grupos de homología. La respuesta es sí, pero no siempre. Antes de dar la relación hay que dar una definición.</p>
+<div class="def"><b>Definición 4.41 (buen par).</b> Se dice que \((X,A)\) es una <i>pareja buena</i> (o un <i>buen par</i>) si \(A\) es cerrado y es retracto por deformación de alguna vecindad en \(X\).</div>
+<p>Es decir, existe alguna vecindad \(V\) de \(A\), algo más grandecito, que se retrae por deformación a \(A\).</p>
+<h4>El teorema</h4>
+<div class="thm"><b>Teorema 4.42.</b> <i>Sea \((X,A)\) un buen par. Entonces la proyección al cociente
+\[
+  q\colon(X,A)\longrightarrow(X/A,A/A)
+\]
+induce isomorfismos
+\[
+  q_*\colon H_n(X,A)\longrightarrow H_n(X/A,A/A)\qquad\forall n .
+\]</i></div>
+<p>Así, sí hay una relación entre los grupos de homología del cociente y de la pareja: siempre que se tenga un buen par, son isomorfos. Si no se tiene un buen par, esto podría no ser cierto. El paso clave en la demostración es usar el teorema de escisión; por eso se enuncia este teorema justo después.</p>
+<p><i>Demostración.</i> Sea \(V\) una vecindad de \(A\) en \(X\) que se retrae por deformación a \(A\); existe porque \((X,A)\) es un buen par. Considérese el diagrama conmutativo
+\[
+  \begin{array}{ccccc}
+    H_n(X,A) & \xrightarrow{\ (1)\ } & H_n(X,V) & \xleftarrow{\ (3)\ } & H_n(X-A,V-A)\\[2pt]
+    \big\downarrow{\scriptstyle q_*\,(c)} & & \big\downarrow{\scriptstyle q_*\,(b)} & & \big\downarrow{\scriptstyle q_*\,(a)}\\[2pt]
+    H_n(X/A,A/A) & \xrightarrow{\ (2)\ } & H_n(X/A,V/A) & \xleftarrow{\ (4)\ } & H_n(X/A-A/A,V/A-A/A)
+  \end{array}
+\]
+en el que la flecha de la izquierda es la que interesa, las flechas horizontales \((1)\) a \((4)\) son inducidas por inclusiones de parejas y las verticales son inducidas por la proyección al cociente. Se puede verificar con calma que todo esto está bien definido.</p>
+<p><i>\((1)\) es isomorfismo:</i> la retracción por deformación de \(V\) en \(A\) induce una equivalencia homotópica entre \((X,A)\) y \((X,V)\), y equivalencias homotópicas de parejas dan isomorfismos (Proposición 4.39).</p>
+<p><i>\((2)\) es isomorfismo:</i> la retracción por deformación de \(V\) en \(A\) induce una retracción por deformación de \(V/A\) en \(A/A\), y el argumento es completamente análogo al de \((1)\).</p>
+<p><i>\((3)\) y \((4)\) son isomorfismos:</i> por escisión (Teorema 4.40), tal cual. Para usar escisión habría que ver que la cerradura de \(A\) está contenida en el interior de \(V\); pero \(A\) es cerrado y \(V\) es una vecindad de \(A\), así que no hay nada que verificar. Lo mismo con \(A/A\) dentro de \(V/A\).</p>
+<p><i>\((a)\) es isomorfismo:</i> porque \(q\) induce un homeomorfismo en el complemento de \(A\). Por ejemplo, si \(X\) es un cilindro y \(A\) su tapa de arriba, el cociente \(X/A\) es un cono; si se quita la tapa, la parte de abajo es homeomorfa al cono menos el puntito.</p>
+<p>Como \((3)\), \((4)\) y \((a)\) son isomorfismos y el cuadrado de la derecha conmuta, \((b)\) también es un isomorfismo; y como \((1)\), \((2)\) y \((b)\) son isomorfismos y el cuadrado de la izquierda conmuta, \((c)\) también lo es. Esta es justamente la flecha del enunciado.</p>
+<h4>La sucesión exacta larga de un buen par</h4>
+<div class="thm"><b>Corolario 4.43.</b> <i>Sea \((X,A)\) un buen par. Entonces se tiene la siguiente sucesión exacta larga:
+\[
+  \cdots\to\tilde H_n(A)\xrightarrow{\iota_*}\tilde H_n(X)\xrightarrow{j_*}\tilde H_n(X/A)\xrightarrow{\partial}\tilde H_{n-1}(A)\xrightarrow{\iota_*}\tilde H_{n-1}(X)\to\cdots
+\]</i></div>
+<p>Es una sucesión exacta larga que relaciona los grupos de homología de \(A\), de \(X\) y del cociente, y algo súper importante en el enunciado es que son grupos de homología <i>reducida</i>. Tiene la ventaja de que en todo momento se habla de grupos de homología de espacios topológicos, los de toda la vida, en lugar de grupos de homología relativa.</p>
+<p><i>Demostración.</i> Considérese la sucesión exacta larga de la pareja \((X,A)\); esta sucesión exacta larga también se cumple para grupos de homología reducida:
+\[
+  \cdots\to\tilde H_n(A)\to\tilde H_n(X)\to H_n(X,A)\to\tilde H_{n-1}(A)\to\tilde H_{n-1}(X)\to\cdots
+\]
+(la homología reducida de una pareja, que no se había definido, es la misma que la no reducida). Por el teorema anterior,
+\[
+  H_n(X,A)\cong H_n(X/A,A/A)=\tilde H_n(X/A),
+\]
+pues \(A/A\) es un punto, y la homología de un espacio relativa a un subespacio que consiste de un solo punto es su homología reducida.</p>
+<p>Lo que hay que quedarse en la cabeza es que ya se tiene una relación entre la homología de un espacio, de un subespacio y del cociente. Este corolario y todos estos resultados van a llevar a cálculos bastante más concretos de grupos de homología para espacios más sofisticados, a partir del próximo video.</p>
+
+<div class="erratas"><h4>Observaciones y erratas del video</h4><ul>
+  <li><a href="https://www.youtube.com/watch?v=IGUNtxa0Kos&amp;t=120" target="_blank" rel="noopener">2:00</a> En la definición de buen par se suele pedir además que \(A\) sea no vacío (así lo hace Hatcher), para que \(A/A\) sea un punto y el Corolario 4.43 tenga sentido.</li>
+  <li><a href="https://www.youtube.com/watch?v=IGUNtxa0Kos&amp;t=280" target="_blank" rel="noopener">4:40</a> Se dice que la retracción por deformación de \(V\) en \(A\) induce una equivalencia homotópica de parejas entre \((X,A)\) y \((X,V)\), pero en general esa retracción no se extiende a todo \(X\). El argumento usual (Hatcher, Proposición 2.22) es: la inclusión \(A\hookrightarrow V\) es una equivalencia homotópica, así que \(H_n(A)\cong H_n(V)\); con las sucesiones exactas largas de las parejas \((X,A)\) y \((X,V)\) y el lema de los cinco (Lema 4.14) se obtiene \(H_n(X,A)\cong H_n(X,V)\). Lo mismo para la flecha \((2)\), con \(A/A\subseteq V/A\).</li>
+</ul></div>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/homologia-de-un-cociente.tex">homologia-de-un-cociente.tex</a>.</p>
