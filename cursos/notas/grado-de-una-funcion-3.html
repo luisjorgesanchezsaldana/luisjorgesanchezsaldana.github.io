@@ -1,0 +1,49 @@
+<!-- Fragmento de las notas de grado-de-una-funcion-3. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.52 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.52.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=xZCe9YdBJ5E&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>Campos vectoriales en la esfera</h4>
+<p>En este video se habla de una aplicación del grado de una función entre esferas, que tiene que ver con campos vectoriales en las esferas de cualquier dimensión. Concretamente, se demuestra que las únicas esferas que admiten campos vectoriales que no se anulan en ninguna parte son las esferas de dimensión impar. Para la esfera de dimensión \(2\), esto es lo que mucha gente conoce como el teorema de la esfera peluda.</p>
+<p>Recuérdese que un <i>campo vectorial</i> en la esfera es una función que a cada punto de la esfera le asocia un vector en su plano tangente. Si esta asignación varía de manera continua, se dice que el campo vectorial es continuo. En algún punto el vector asociado podría ser el cero, y alrededor de ese punto pueden pasar cosas chistosas; pero eso es más un asunto de geometría diferencial. Lo que interesa aquí es demostrar, por ejemplo, que cualquier campo vectorial continuo en \(S^2\) a fuerza debe tener un cero; de hecho se demuestra algo bastante más general.</p>
+<figure>
+<svg viewBox="0 0 260 200" role="img" aria-label="tangente" style="max-width:325px">
+<defs><marker id="nbm-tangente" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+<circle class="f0" cx="120" cy="100" r="80" style="fill:none"/>
+<ellipse class="arr" cx="120" cy="100" rx="80" ry="18" style="fill:none"/>
+<line class="f0" x1="120" y1="100" x2="175" y2="45" marker-end="url(#nbm-tangente)"/>
+<line class="f1" x1="176.6" y1="43.4" x2="217" y2="83.8" marker-end="url(#nbm-tangente)"/>
+<path class="arr" d="M171,49 L176.6,54.7 L182.3,49" style="fill:none"/>
+<circle cx="120" cy="100" r="2.5" style="fill:var(--fg)"/>
+<circle class="endpt" cx="176.6" cy="43.4" r="3.5"/>
+<text x="108" y="115" text-anchor="middle">0</text>
+<text x="180" y="30" text-anchor="middle">x</text>
+<text x="238" y="97" text-anchor="middle">v(x)</text>
+</svg>
+<figcaption>Un vector \(v(x)\) (en azul) es tangente a la esfera en \(x\) si y solo si es ortogonal al vector que va del centro al punto \(x\).</figcaption>
+</figure>
+<div class="thm"><b>Teorema 4.52.</b> <i>\(S^n\) tiene un campo vectorial que no se anula en ningún punto si y solo si \(n\) es impar.</i></div>
+<p>Dicho de otra forma: cualquier campo vectorial en \(S^n\) tiene un cero si y solo si \(n\) es par.</p>
+<p><i>Demostración.</i> (\(\Rightarrow\)) Sea \(x\mapsto v(x)\) un campo vectorial en \(S^n\) tal que \(v(x)\neq0\) para todo \(x\in S^n\). Si se piensa en el vector que va del centro de la esfera al punto \(x\), que \(v(x)\) sea tangente en \(x\) quiere decir que \(v(x)\) y \(x\) son ortogonales; dicho de otra forma, el plano tangente en \(x\) es el complemento ortogonal del vector que determina el punto.</p>
+<p>Se puede suponer además que \(|v(x)|=1\) para todo \(x\), después de normalizar: basta reemplazar \(v(x)\) por \(v(x)/|v(x)|\), lo cual siempre se puede justamente porque los vectores no son cero. Se define la homotopía \(f_t\colon S^n\to S^n\),
+\[
+  f_t(x)=(\cos\pi t)\,x+(\operatorname{sen}\pi t)\,v(x),\qquad 0\le t\le 1 .
+\]
+Está bien definida porque, como \(x\) y \(v(x)\) son vectores unitarios y ortogonales, toda esta expresión vive sobre la circunferencia máxima determinada por \(x\) y \(v(x)\). Se tiene
+\[
+  f_0(x)=x,\qquad f_1(x)=-x ,
+\]
+es decir, la función antipodal es homotópica a la identidad: \(-\mathrm{Id}\simeq\mathrm{Id}\). Por lo tanto, por la Proposición 4.51,
+\[
+  (-1)^{n+1}=\deg(-\mathrm{Id})=\deg(\mathrm{Id})=1 ,
+\]
+y esto implica directamente que \(n\) es impar.</p>
+<p>(\(\Leftarrow\)) Sea \(n\) impar, y recuérdese que \(S^n\subseteq\mathbb R^{n+1}\). Como \(n\) es impar, \(n+1\) es par, y se puede definir
+\[
+  v(x_1,x_2,\dots,x_n,x_{n+1})=(-x_2,x_1,\dots,-x_{n+1},x_n):
+\]
+se intercambian las coordenadas por parejas, \(x_1\) con \(x_2\), \(x_3\) con \(x_4\), y así sucesivamente hasta \(x_n\) con \(x_{n+1}\), y en cada pareja se le cambia el signo a una. Esto es posible justamente porque \(n+1\) es par. El vector \(v(x)\) es ortogonal a \(x\), así que esta asignación da un campo vectorial en la esfera; y es fácil ver que es continuo y que no se anula en ninguna parte.</p>
+<p>Esta es la primera aplicación del grado de funciones entre esferas. Si se usa la formulación equivalente, que cualquier campo vectorial en \(S^n\) se anula en algún punto si y solo si \(n\) es par, para \(n=2\) se obtiene el famoso teorema de que todo campo vectorial en la esfera se tiene que anular en algún lugar. Es lo que se conoce como el <i>teorema de la bola peluda</i> o <i>de la esfera peluda</i>, un teorema súper famoso en geometría diferencial. La gente bromea diciendo que por eso todos tenemos un remolino en la cabeza: no se puede tener el cabello bien peinadito.</p>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/grado-de-una-funcion-3.tex">grado-de-una-funcion-3.tex</a>.</p>
