@@ -1,0 +1,110 @@
+<!-- Fragmento de las notas de complejos-cw. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.55 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.55.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=W4qyK_R6uGg&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>Motivación</h4>
+<p>Los complejos CW son espacios topológicos con varias características muy interesantes, sobre todo desde el punto de vista de la topología algebraica. A grandes rasgos, un complejo CW es un espacio que se puede armar pegando discos de diferentes dimensiones, como si fuera una especie de lego.</p>
+<p>Se estudian mucho en topología algebraica porque se prestan para calcularles los invariantes que se definen en ella, como el grupo fundamental o los grupos de homología. Además tienen la gran ventaja de que son muy variados: hay muchísimos, y muchos de los espacios con los que uno está familiarizado son complejos CW. Por ejemplo, las esferas, el toro, los simplejos y cualquier \(\mathbb R^n\) son complejos CW.</p>
+<h4>Discos, esferas y células</h4>
+<p>Recordemos que el <i>\(n\)-disco</i> es
+\[
+  D^n=\{x\in\mathbb R^n:\ \|x\|\le1\},
+\]
+y que la <i>\((n-1)\)-esfera</i> es
+\[
+  S^{n-1}=\{x\in\mathbb R^n:\ \|x\|=1\}.
+\]
+De estas definiciones, \(S^{n-1}\) es un subespacio de \(D^n\); más aún, topológicamente la frontera de \(D^n\) es exactamente \(S^{n-1}\):
+\[
+  S^{n-1}\subseteq D^n,\qquad \partial D^n=S^{n-1}.
+\]
+Por ejemplo, \(D^0\) es un punto, \(D^1\) es un intervalo cerrado, \(D^2\) es un disco con todo y su relleno y \(D^3\) es una bola, también con todo y su relleno. Por su parte, \(S^0\) son dos puntos (la frontera de \(D^1\)), \(S^1\) es la circunferencia (la frontera de \(D^2\)) y \(S^2\) es la \(2\)-esfera sin el relleno (la frontera de \(D^3\)).</p>
+<figure>
+<svg viewBox="0 0 630 160" role="img" aria-label="discos D0, D1, D2 y D3">
+<text x="60" y="30" text-anchor="middle">D<tspan dy="-7" font-size="11">0</tspan></text>
+<text x="190" y="30" text-anchor="middle">D<tspan dy="-7" font-size="11">1</tspan></text>
+<text x="345" y="30" text-anchor="middle">D<tspan dy="-7" font-size="11">2</tspan></text>
+<text x="520" y="30" text-anchor="middle">D<tspan dy="-7" font-size="11">3</tspan></text>
+<circle class="endpt" cx="60" cy="95" r="3.8"/>
+<line class="f1" x1="140" y1="95" x2="240" y2="95"/>
+<circle class="endpt" cx="140" cy="95" r="3.8"/>
+<circle class="endpt" cx="240" cy="95" r="3.8"/>
+<circle cx="345" cy="95" r="50" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<circle class="end" cx="345" cy="95" r="50" style="fill:none"/>
+<circle cx="520" cy="95" r="50" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<circle class="end" cx="520" cy="95" r="50" style="fill:none"/>
+<path d="M470 95 A50 14 0 0 0 570 95" style="fill:none;stroke:var(--ok);stroke-width:1.25"/>
+<path d="M570 95 A50 14 0 0 0 470 95" style="fill:none;stroke:var(--ok);stroke-width:1.25;stroke-dasharray:5 4"/>
+</svg>
+<figcaption>En azul, el interior de cada disco; en verde, su frontera \(S^{n-1}\) (\(S^0\) son los dos extremos del intervalo).</figcaption>
+</figure>
+<div class="def"><b>Definición 4.55 (célula).</b> El <i>\(n\)-disco abierto</i> es
+\[
+  e^n=\{x\in\mathbb R^n:\ \|x\|&lt;1\}.
+\]
+A \(e^n\) se le llama la <i>\(n\)-célula abierta</i> o, si no hay riesgo de confusión, simplemente la <i>\(n\)-célula</i>. Ocasionalmente también se usará la notación \(D^n\) para la <i>\(n\)-célula cerrada</i>.</div>
+<p>Como conjuntos (no como espacios topológicos),
+\[
+  D^n=e^n\sqcup S^{n-1},
+\]
+es decir, \(D^n\) es la unión disjunta de \(e^n\) y de su frontera. Hay que tener en cuenta que no es una unión disjunta de espacios topológicos: \(D^n\) es conexo, así que no se descompone como unión disjunta de espacios; pero como conjuntos sí es cierto, y eso se usará más adelante.</p>
+<h4>Complejos CW</h4>
+<div class="def"><b>Definición 4.56 (complejo CW).</b> Un espacio \(X\) es un <i>complejo CW</i> si se puede construir mediante el siguiente procedimiento.
+<ol style="list-style:none;padding-left:1.2em">
+<li>(1) Se comienza con un espacio discreto \(X^0\), al que se le llama el <i>\(0\)-esqueleto</i> de \(X\).</li>
+<li>(2) De manera inductiva, el <i>\(n\)-esqueleto</i> \(X^n\) se obtiene a partir del \((n-1)\)-esqueleto \(X^{n-1}\) pegando \(n\)-células \(e^n_\alpha\) vía funciones
+\[
+  \varphi_\alpha\colon S^{n-1}\longrightarrow X^{n-1}.
+\]
+Formalmente,
+\[
+  X^n=\Bigl(X^{n-1}\sqcup\coprod_\alpha D^n_\alpha\Bigr)\Big/\!\sim,
+  \qquad x\sim\varphi_\alpha(x)\ \text{ para } x\in\partial D^n_\alpha,
+\]
+donde la unión disjunta tiene la topología de unión disjunta de espacios topológicos (la del coproducto) y \(X^n\) tiene la topología cociente.</li>
+<li>(3) El procedimiento puede terminar en un número finito de pasos, digamos \(m\), y entonces \(X=X^m\); o puede continuar pegando células de dimensión arbitrariamente grande, y entonces
+\[
+  X=\bigcup_n X^n .
+\]
+En este último caso a \(X\) se le da la <i>topología débil</i>: \(A\subseteq X\) es abierto (respectivamente cerrado) si y solo si \(A\cap X^n\) es abierto (respectivamente cerrado) en \(X^n\) para todo \(n\).</li>
+</ol></div>
+<p>La colección de discos \(D^n_\alpha\) que se pegan en cada paso puede ser finita o infinita. En el paso (2) se dice exactamente cuál es la topología de cada \(X^n\): se toma \(X^{n-1}\), se hace la unión disjunta con la colección de discos, se toma el cociente y se le da la topología cociente.</p>
+<p><i>Ejemplo.</i> Si ya se tiene un \(0\)-esqueleto \(X^0\), que se puede pensar como una nube de puntos bien separados (todo subconjunto de \(X^0\) es abierto y cerrado), el \(1\)-esqueleto \(X^1\) se construye pegando algunas \(1\)-células: se puede pegar una \(1\)-célula entre dos puntos, o una cuyos dos extremos van al mismo punto (si la función \(\varphi_\alpha\) es constante), o más de una entre los mismos dos puntos. Para obtener el \(2\)-esqueleto \(X^2\) se pueden pegar \(2\)-células: por ejemplo, un disco para rellenar un hueco de \(X^1\), o un disco cuya frontera completa se pega a un solo punto, con lo que se obtiene algo como una esfera.</p>
+<figure>
+<svg viewBox="0 0 630 170" role="img" aria-label="esqueletos X0, X1 y X2">
+<text x="100" y="22" text-anchor="middle">X<tspan dy="-7" font-size="11">0</tspan></text>
+<text x="310" y="22" text-anchor="middle">X<tspan dy="-7" font-size="11">1</tspan></text>
+<text x="520" y="22" text-anchor="middle">X<tspan dy="-7" font-size="11">2</tspan></text>
+<g transform="translate(420,0)">
+<path d="M45 70 C0 40 0 110 45 70 Z" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<path d="M105 45 Q160 45 160 95 Q110 95 105 45 Z" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<circle cx="60" cy="122" r="18" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<circle class="f1" cx="60" cy="122" r="18" style="fill:none"/>
+<path d="M42 122 A18 5 0 0 0 78 122" style="fill:none;stroke:var(--accent);stroke-width:1.25"/>
+<path d="M78 122 A18 5 0 0 0 42 122" style="fill:none;stroke:var(--accent);stroke-width:1.25;stroke-dasharray:4 3"/>
+</g>
+<g transform="translate(210,0)">
+<path class="f0" d="M45 70 C0 40 0 110 45 70" style="fill:none"/>
+<path class="f0" d="M45 70 Q70 40 105 45" style="fill:none"/>
+<path class="f0" d="M105 45 Q160 45 160 95" style="fill:none"/>
+<path class="f0" d="M105 45 Q110 95 160 95" style="fill:none"/>
+<line class="f0" x1="160" y1="95" x2="140" y2="150"/>
+</g>
+<g transform="translate(420,0)">
+<path class="f0" d="M45 70 C0 40 0 110 45 70" style="fill:none"/>
+<path class="f0" d="M45 70 Q70 40 105 45" style="fill:none"/>
+<path class="f0" d="M105 45 Q160 45 160 95" style="fill:none"/>
+<path class="f0" d="M105 45 Q110 95 160 95" style="fill:none"/>
+<line class="f0" x1="160" y1="95" x2="140" y2="150"/>
+</g>
+<g><circle class="endpt" cx="45" cy="70" r="3.8"/><circle class="endpt" cx="105" cy="45" r="3.8"/><circle class="endpt" cx="160" cy="95" r="3.8"/><circle class="endpt" cx="60" cy="140" r="3.8"/><circle class="endpt" cx="140" cy="150" r="3.8"/></g>
+<g transform="translate(210,0)"><circle class="endpt" cx="45" cy="70" r="3.8"/><circle class="endpt" cx="105" cy="45" r="3.8"/><circle class="endpt" cx="160" cy="95" r="3.8"/><circle class="endpt" cx="60" cy="140" r="3.8"/><circle class="endpt" cx="140" cy="150" r="3.8"/></g>
+<g transform="translate(420,0)"><circle class="endpt" cx="45" cy="70" r="3.8"/><circle class="endpt" cx="105" cy="45" r="3.8"/><circle class="endpt" cx="160" cy="95" r="3.8"/><circle class="endpt" cx="60" cy="140" r="3.8"/><circle class="endpt" cx="140" cy="150" r="3.8"/></g>
+</svg>
+<figcaption>En verde, las \(0\)-células; en negro, las \(1\)-células; en azul, las \(2\)-células. En \(X^2\) se rellenan el lazo y el hueco entre las dos \(1\)-células paralelas, y se pega un disco cuya frontera va toda a un punto, lo que da una esfera.</figcaption>
+</figure>
+<p>En resumen: un espacio \(X\) es un complejo CW si se puede construir de manera inductiva, en un procedimiento que puede terminar o no, pegando primero células de dimensión \(0\), luego de dimensión \(1\), luego de dimensión \(2\), y así sucesivamente. En el siguiente video se construyen ejemplos de complejos CW.</p>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/complejos-cw.tex">complejos-cw.tex</a>.</p>
