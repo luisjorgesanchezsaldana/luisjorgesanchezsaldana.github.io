@@ -1,0 +1,65 @@
+<!-- Fragmento de las notas de la-sucesion-de-mayer-vietoris. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.76 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.76.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=f3_T5UKlDZw&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>La sucesión de Mayer–Vietoris</h4>
+<p>En este video se habla de la sucesión de Mayer–Vietoris. La idea es dar un análogo, en algún sentido, del teorema de van Kampen para el grupo fundamental: supongamos que un espacio topológico es la unión de dos subespacios que conocemos mejor, en el sentido de que sabemos calcular sus grupos de homología. La pregunta es si a partir de eso se pueden calcular los grupos de homología del espacio total, y la sucesión de Mayer–Vietoris da una respuesta.</p>
+<p>En este video solo se da la formulación de la sucesión, sin demostración. La demostración queda pendiente, esencialmente porque tiene que ver con la demostración del teorema de escisión, que en el momento del video también estaba pendiente.</p>
+<div class="thm"><b>Teorema 4.76 (Mayer–Vietoris).</b> <i>Sean \(X\) un espacio topológico y \(A,B\subseteq X\) tales que \(X=\operatorname{int}(A)\cup\operatorname{int}(B)\). Entonces se tiene la sucesión exacta larga
+\[
+  \cdots\longrightarrow H_n(A\cap B)\xrightarrow{\ \Phi\ }H_n(A)\oplus H_n(B)\xrightarrow{\ \Psi\ }H_n(X)\xrightarrow{\ \partial\ }H_{n-1}(A\cap B)\longrightarrow\cdots
+\]</i></div>
+<p>La hipótesis \(X=\operatorname{int}(A)\cup\operatorname{int}(B)\) es súper súper importante.</p>
+<p>La pregunta natural es quiénes son los homomorfismos de esta sucesión exacta larga. Sean las inclusiones
+\[
+  i\colon A\cap B\hookrightarrow A,\qquad j\colon A\cap B\hookrightarrow B,\qquad k\colon A\hookrightarrow X,\qquad l\colon B\hookrightarrow X .
+\]</p>
+<p>Un elemento \(x\in H_n(A\cap B)\) se manda a la pareja formada por el inducido por \(i\) y menos el inducido por \(j\), y un elemento \((y,z)\in H_n(A)\oplus H_n(B)\) se manda a \(k_*y+l_*z\):
+\[
+  \Phi(x)=(i_*x,-j_*x),\qquad\Psi(y,z)=k_*y+l_*z .
+\]</p>
+<p>Así, estas dos flechas están dadas completamente en términos de inclusiones. Como siempre, la pregunta es quién es el homomorfismo de conexión \(\partial\), en el que baja la dimensión. Se puede describir, aunque es un poquito más complicado. Sea \([w]\in H_n(X)\). Lo que uno puede demostrar, y esto es parte de la demostración tanto del teorema de escisión como de la sucesión de Mayer–Vietoris, es que \([w]\) se puede representar como \([a+b]\), donde \(a\) es una cadena en \(A\) y \(b\) es una cadena en \(B\); la igualdad no es cierta a nivel de cadenas, sino hasta que se toman clases de homología. Entonces se define
+\[
+  \partial[w]=\partial[a+b]=[\partial a],
+\]</p>
+<p>donde \(\partial a\) es la frontera de toda la vida.</p>
+<h4>Una variante para complejos CW</h4>
+<p>Antes de continuar, una pequeña variante. Supongamos ahora que \(X\) es un complejo CW y que \(A\) y \(B\) son subcomplejos. Uno puede demostrar, y queda como ejercicio, que se puede tomar una vecindad de \(A\) y una vecindad de \(B\) que se retraen por deformación a \(A\) y a \(B\), respectivamente; entonces esas vecindades tienen los mismos grupos de homología que \(A\) y \(B\).</p>
+<div class="thm"><b>Corolario 4.77.</b> <i>Sean \(X\) un complejo CW y \(A,B\subseteq X\) subcomplejos con \(X=A\cup B\). Entonces se tiene la sucesión exacta larga
+\[
+  \cdots\longrightarrow H_n(A\cap B)\longrightarrow H_n(A)\oplus H_n(B)\longrightarrow H_n(X)\longrightarrow H_{n-1}(A\cap B)\longrightarrow\cdots
+\]</i></div>
+<p>Es la misma sucesión de Mayer–Vietoris de antes, solo que ahora \(A\) y \(B\) son subconjuntos cerrados, no necesariamente vecindades, y no siempre se cumple que \(\operatorname{int}(A)\cup\operatorname{int}(B)=X\). Aun así, esta versión se deduce de la anterior tomando vecindades que se retraigan por deformación a \(A\) y a \(B\). Esta versión para complejos CW es muy, muy útil, y se usará para dar ejemplos de cómo se usa la sucesión de Mayer–Vietoris.</p>
+<h4>Ejemplo: la esfera</h4>
+<p>Sea \(X=S^n\) y sean \(A\) y \(B\) los hemisferios norte y sur, respectivamente. A \(X\) se le puede dar la estructura celular con dos \(0\)-células, dos \(1\)-células, dos \(2\)-células, y así sucesivamente; con ella, \(A\) y \(B\) son subcomplejos de \(X\). La intersección es la esfera del ecuador, \(A\cap B=S^{n-1}\), y tanto \(A\) como \(B\) son homeomorfos a \(D^n\), es decir, son contraíbles.</p>
+<figure>
+<svg viewBox="0 0 630 175" role="img" aria-label="la esfera como unión de dos hemisferios">
+<defs><marker id="nbm-mayer-vietoris" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+<path d="M190 85 A60 60 0 0 1 310 85 A60 14 0 0 1 190 85 Z" style="fill:var(--accent);opacity:.22;stroke:none"/>
+<path d="M190 85 A60 60 0 0 0 310 85 A60 14 0 0 0 190 85 Z" style="fill:#2f6b4f;opacity:.22;stroke:none"/>
+<circle class="f0" cx="250" cy="85" r="60" style="fill:none"/>
+<path class="f0" d="M190 85 A60 14 0 0 0 310 85" style="fill:none;stroke-width:2.5"/>
+<path class="f0" d="M310 85 A60 14 0 0 0 190 85" style="fill:none;stroke-dasharray:6 5"/>
+<text x="250" y="55" text-anchor="middle" font-style="italic">A</text>
+<text x="250" y="127" text-anchor="middle" font-style="italic">B</text>
+<line class="arr" x1="365" y1="85" x2="318" y2="90" marker-end="url(#nbm-mayer-vietoris)"/>
+<text x="372" y="90"><tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B</tspan> = <tspan font-style="italic">S</tspan><tspan dy="-8" font-size="11">n−1</tspan></text>
+</svg>
+<figcaption>La esfera \(S^n\) como unión de los hemisferios norte \(A\) (en azul) y sur \(B\) (en verde); su intersección es el ecuador \(A\cap B=S^{n-1}\).</figcaption>
+</figure>
+<p>Por la sucesión exacta de Mayer–Vietoris se tiene
+\[
+  \cdots\longrightarrow H_i(S^{n-1})\longrightarrow H_i(D^n)\oplus H_i(D^n)\longrightarrow H_i(S^n)\longrightarrow H_{i-1}(S^{n-1})\longrightarrow\cdots
+\]</p>
+<p>Como los discos son contraíbles, sus grupos de homología se vuelven \(0\), y lo que se obtiene finalmente es
+\[
+  H_i(S^n)\cong H_{i-1}(S^{n-1}).
+\]</p>
+<p>Mediante un proceso inductivo, esto lleva a otra forma de calcular la homología de la esfera; ese proceso inductivo ya se hizo anteriormente, así que queda de ejercicio.</p>
+
+<div class="erratas"><h4>Observaciones y erratas del video</h4><ul>
+  <li><a href="https://www.youtube.com/watch?v=f3_T5UKlDZw&amp;t=337" target="_blank" rel="noopener">5:37</a> Se tacha \(H_i(D^n)\) como si fuera \(0\), pero eso vale solo para \(i&gt;0\); el isomorfismo \(H_i(S^n)\cong H_{i-1}(S^{n-1})\) vale para \(i\ge2\), o para toda \(i\) con homología reducida.</li>
+</ul></div>
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/la-sucesion-de-mayer-vietoris.tex">la-sucesion-de-mayer-vietoris.tex</a>.</p>
