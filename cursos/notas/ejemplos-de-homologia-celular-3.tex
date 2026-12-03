@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{1y_0qS2Gd40}
+\input{preambulo}
+\unidad{4}{73} % unidad 4; primer enunciado: 4.73
+
+\title{Ejemplos de homología celular: espacios proyectivos}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=1y_0qS2Gd40}{\guillemotleft{}Homología celular - ejemplos - espacios proyectivos\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se calcula la homología de los espacios proyectivos reales $\mathbb RP^n$ con coeficientes en $\mathbb Z$, en $\mathbb Z/2$ y en $\mathbb Q$.
+\normalsize
+
+\section*{Coeficientes enteros}
+
+En este video se continúa con ejemplos de cálculos de homología (singular) usando el complejo de cadenas celular; en esta ocasión, de los espacios proyectivos. Concretamente, se calcula la homología con coeficientes enteros de todos los espacios proyectivos reales, y luego con otros coeficientes.
+
+Recordemos que ya se había dado una estructura celular para el espacio proyectivo real de dimensión $n$, con una célula de cada dimensión desde $0$ hasta $n$:
+\[
+  \mathbb RP^n=e^0\cup e^1\cup\cdots\cup e^n .
+\]
+
+Además, la función de pegado de la $k$-célula, $\varphi\colon S^{k-1}\to\mathbb RP^{k-1}$, que cae en el $(k-1)$-esqueleto de $\mathbb RP^n$, es la proyección cubriente $2$ a $1$, la que identifica los puntos antípodas. Entonces el complejo de cadenas celular se ve así, con puras copias de $\mathbb Z$:
+\[
+  0\longrightarrow\mathbb Z\xrightarrow{\ d_n\ }\mathbb Z\xrightarrow{\ d_{n-1}\ }\cdots\xrightarrow{\ d_1\ }\mathbb Z\longrightarrow0 .
+\]
+
+El problema es saber quiénes son las funciones $d_k$. Por la fórmula para la frontera (Teorema~4.72), para calcular $d_k$ hay que calcular el grado de la composición
+\[
+  S^{k-1}\xrightarrow{\ \varphi\ }\mathbb RP^{k-1}\xrightarrow{\ q\ }\mathbb RP^{k-1}/\mathbb RP^{k-2}\xrightarrow{\ \cong\ }S^{k-1},
+\]
+
+\noindent donde $q$ es el cociente y la última flecha es un homeomorfismo.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\fill[azul,opacity=.22] (40,85) arc[start angle=180,end angle=360,x radius=60,y radius=60] arc[start angle=0,end angle=180,x radius=60,y radius=14] -- cycle;
+\fill[extremo,opacity=.22] (40,85) arc[start angle=180,end angle=0,x radius=60,y radius=60] arc[start angle=0,end angle=180,x radius=60,y radius=14] -- cycle;
+\draw[thick] (100,85) circle (60);
+\draw[thick] (40,85) arc[start angle=180,end angle=0,x radius=60,y radius=14];
+\draw[thick,dashed] (40,85) arc[start angle=180,end angle=360,x radius=60,y radius=14];
+\node at (100,172) {$S^{k-1}$};
+\draw[gray,-{Stealth}] (175,55) -- (395,70);
+\draw[gray,-{Stealth}] (175,125) -- (395,100);
+\node[above] at (285,60) {\small $q\varphi$};
+\draw[thick] (470,85) circle (60);
+\draw[thick] (410,85) arc[start angle=180,end angle=0,x radius=60,y radius=14];
+\draw[thick,dashed] (410,85) arc[start angle=180,end angle=360,x radius=60,y radius=14];
+\node at (470,172) {$S^{k-1}$};
+\end{tikzpicture}
+
+\small Los dos hemisferios abiertos de $S^{k-1}$ (en azul y en verde) se mandan, cada uno homeomorfamente, en $S^{k-1}$ menos un punto; los dos homeomorfismos difieren por la función antípoda.
+\end{center}
+
+Pensemos en la esfera $S^{k-1}$ con su hemisferio superior y su hemisferio inferior. Como $\varphi$ es el cubriente $2$ a $1$ del espacio proyectivo, el hemisferio superior abierto se proyecta homeomorfamente en $S^{k-1}$ menos un punto, y el hemisferio inferior abierto también se proyecta homeomorfamente en $S^{k-1}$ menos un punto. Además, estos dos homeomorfismos difieren solamente por la función antípoda: uno se obtiene del otro después de aplicar la función antípoda. Uno de los homeomorfismos tiene grado $1$, porque así se escoge la orientación, y la función antípoda de $S^{k-1}$ tiene grado $(-1)^k$. Por lo tanto
+\[
+  d_k=\deg(q\varphi)=1+(-1)^k=
+  \begin{cases}
+    2 & \text{si } k \text{ es par},\\
+    0 & \text{si } k \text{ es impar}.
+  \end{cases}
+\]
+
+Así, $d_1=0$ y las fronteras se van alternando entre $0$ y $2$. Los últimos dependen de la paridad de la dimensión del espacio proyectivo, así que hay dos posibilidades para el complejo de cadenas celular:
+\[
+  \begin{array}{ll}
+  0\longrightarrow\mathbb Z\xrightarrow{\ 2\ }\mathbb Z\xrightarrow{\ 0\ }\cdots\xrightarrow{\ 0\ }\mathbb Z\longrightarrow0 & \text{si } n \text{ es par},\\[4pt]
+  0\longrightarrow\mathbb Z\xrightarrow{\ 0\ }\mathbb Z\xrightarrow{\ 2\ }\cdots\xrightarrow{\ 0\ }\mathbb Z\longrightarrow0 & \text{si } n \text{ es impar}.
+\end{array}
+\]
+
+De aquí se calculan los grupos de homología:
+\[
+  H_k(\mathbb RP^n)\cong
+  \begin{cases}
+    \mathbb Z & \text{si } k=0, \text{ y si } k=n \text{ es impar},\\
+    \mathbb Z/2 & \text{si } k \text{ es impar y } 0<k<n,\\
+    0 & \text{en otro caso.}
+  \end{cases}
+\]
+
+Es decir, en dimensión $0$ la homología siempre es $\mathbb Z$, como ya se había demostrado desde hace mucho; luego se van intercalando $\mathbb Z/2$ y $0$, y en la dimensión tope se termina en $0$ si $n$ es par o en $\mathbb Z$ si $n$ es impar. Las homologías difieren un poquito, sobre todo en la dimensión tope, dependiendo de la paridad de $n$.
+
+\section*{Coeficientes en $\mathbb Z/2$}
+
+Ahora pasa algo bien interesante si se toman coeficientes en $\mathbb Z/2$. El complejo de cadenas celular tiene una copia de $\mathbb Z/2$ en cada dimensión de $0$ a $n$, y por todo lo que ya se demostró, las fronteras son de nuevo multiplicar por $0$ o por $2$. Pero en $\mathbb Z/2$, multiplicar por $2$ es exactamente lo mismo que multiplicar por $0$, así que todas las fronteras son $0$:
+\[
+  0\longrightarrow\mathbb Z/2\xrightarrow{\ 0\ }\mathbb Z/2\xrightarrow{\ 0\ }\cdots\xrightarrow{\ 0\ }\mathbb Z/2\longrightarrow0 .
+\]
+
+Aquí no hay ninguna diferencia entre los casos $n$ par y $n$ impar: siempre todas las fronteras son $0$. Por lo tanto
+\[
+  H_i(\mathbb RP^n;\mathbb Z/2)\cong
+  \begin{cases}
+    \mathbb Z/2 & \text{si } i=0,1,\dots,n,\\
+    0 & \text{si } i>n .
+  \end{cases}
+\]
+
+Así se ve cómo sí hay diferencias entre la homología con coeficientes enteros y la homología con coeficientes en $\mathbb Z/2$.
+
+\section*{Coeficientes racionales}
+
+Otro ejemplo: coeficientes en los números racionales. Nuevamente se tiene una copia de $\mathbb Q$ por cada célula,
+\[
+  0\longrightarrow\mathbb Q\xrightarrow{\ d_n\ }\mathbb Q\xrightarrow{\ d_{n-1}\ }\cdots\xrightarrow{\ d_1\ }\mathbb Q\longrightarrow0,
+\]
+
+\noindent y de nuevo las fronteras son multiplicar por $0$ o multiplicar por $2$, según el caso; en el pizarrón se considera el caso en que $d_n$ es multiplicar por $2$. Ahora pasa algo bien chistoso: multiplicar por $2$ en los enteros no es un isomorfismo, pero multiplicar por $2$ en los racionales sí es un isomorfismo. Se deja de tarea, pero no es nada difícil verificar que entonces
+\[
+  H_i(\mathbb RP^n;\mathbb Q)\cong
+  \begin{cases}
+    \mathbb Q & \text{si } i=0,\\
+    0 & \text{si } i>0 .
+  \end{cases}
+\]
+
+En dimensión $0$ siempre quedan los coeficientes, y en todas las dimensiones mayores que $0$ los grupos son $0$: con coeficientes racionales, es como la homología de un punto. Esto es bien interesante: las diferencias son gigantes al ir cambiando de coeficientes.
+
+% Solo si hay errores CONFIRMADOS por el autor (ver CONVENCIONES.md):
+% \begin{erratas}
+%   \errata{203}{3:23}{Se dice ..., pero debe decir ...}
+% \end{erratas}
+
+\begin{erratas}
+  \errata{411}{6:51}{Se dice que $H_i(\mathbb RP^n;\mathbb Q)=0$ para todo $i>0$, pero esto es para $n$ par; si $n$ es impar, $H_n(\mathbb RP^n;\mathbb Q)\cong\mathbb Q$.}
+\end{erratas}
+
+\end{document}
