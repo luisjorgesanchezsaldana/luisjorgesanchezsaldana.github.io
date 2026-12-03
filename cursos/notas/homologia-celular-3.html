@@ -1,0 +1,55 @@
+<!-- Fragmento de las notas de homologia-celular-3. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.68 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.68.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=H4Q6aGbeN_c&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>El complejo de cadenas celular</h4>
+<p>En este video se ven algunas consecuencias sencillas de la definición de homología celular y, por supuesto, del hecho de que la homología celular es isomorfa a la homología singular (Teorema 4.67). Para ser concretos, \(X\) es un complejo CW y se toman coeficientes en \(R=\mathbb Z\).</p>
+<p>Recordemos que el complejo de cadenas celular (Definición 4.66) se ve así:
+\[
+  \cdots\longrightarrow\bigoplus_{\substack{(n+1)\text{-}\\\text{células}}}R\xrightarrow{\ d_{n+1}\ }\bigoplus_{\substack{n\text{-}\\\text{células}}}R\xrightarrow{\ d_n\ }\bigoplus_{\substack{(n-1)\text{-}\\\text{células}}}R\longrightarrow\cdots
+\]
+En cada dimensión los módulos son libres, aunque para la mayoría de lo que sigue no importa si los coeficientes están en \(\mathbb Z\) o en otro anillo \(R\): en dimensión \(n+1\) hay una copia de \(R\) por cada \((n+1)\)-célula, en dimensión \(n\) una por cada \(n\)-célula, y en dimensión \(n-1\) una por cada \((n-1)\)-célula. Las fronteras \(d_n\) se definen en términos de los homomorfismos de las sucesiones exactas largas de ciertas parejas, pero aquí no se necesita más sobre ellas.</p>
+<h4>Primeras consecuencias</h4>
+<div class="thm"><b>Corolario 4.68.</b> <i>Si \(X\) no tiene \(n\)-células, entonces \(H_n(X)=0\).</i></div>
+<p><i>Demostración.</i> Si \(X\) no tiene \(n\)-células, el módulo del complejo de cadenas celular en dimensión \(n\) es \(0\). Entonces \(\ker d_n=0\) y, por lo tanto, \(\ker d_n/\operatorname{Im}d_{n+1}=0\), que es justamente \(H_n(X)\).</p>
+<p>Esto no es nada obvio si se trabaja con la definición de homología singular en vez de la de homología celular. Aquí es donde comienzan a notarse las ventajas de la homología celular sobre la homología singular; por supuesto, la homología singular también tiene sus ventajas, como todas las propiedades que ya se demostraron antes.</p>
+<div class="thm"><b>Corolario 4.69.</b> <i>Sea \(R=\mathbb Z\). Si \(X\) tiene \(k\) \(n\)-células, entonces \(H_n(X)\) está generado por a lo más \(k\) elementos.</i></div>
+<p><i>Demostración.</i> Aquí se usa fuertemente que los coeficientes son enteros. Se tiene
+\[
+  H_n(X)\cong\ker d_n/\operatorname{Im}d_{n+1},
+\]
+y \(\ker d_n\) vive en el módulo de dimensión \(n\), que es \(\mathbb Z^k\), una copia de \(\mathbb Z\) por cada \(n\)-célula. Entonces \(\ker d_n\) es isomorfo a algún \(\mathbb Z^{k'}\) con \(k'\le k\), y al tomar el cociente, \(H_n(X)\) está generado por las imágenes de esos \(k'\) elementos.</p>
+<p>Esta observación es muy fácil: solo se usa un poquito de la estructura de los grupos abelianos libres. Nuevamente, esto tampoco es obvio desde la homología singular. Por ejemplo, con coeficientes en los enteros, si el complejo \(X\) tiene un número finito de células en cada dimensión, entonces cada grupo de homología es finitamente generado.</p>
+<div class="thm"><b>Corolario 4.70.</b> <i>Si \(X\) no tiene células de dimensiones adyacentes, entonces \(H_n(X)\) es libre para toda \(n\), de rango el número de \(n\)-células.</i></div>
+<p>Que \(X\) no tenga células de dimensiones adyacentes quiere decir que no tiene dos células cuyas dimensiones sean consecutivas: por ejemplo, si \(X\) tiene una \(3\)-célula, entonces no tiene ninguna \(4\)-célula ni ninguna \(2\)-célula; si \(X\) tiene una célula de dimensión \(7\), entonces no tiene ninguna de dimensión \(6\) ni ninguna de dimensión \(8\). Este corolario es cierto incluso si \(R\) no es igual a los enteros, y el rango, es decir, el número de copias del anillo que aparecen, es igual al número de \(n\)-células.</p>
+<p><i>Demostración.</i> En el complejo de cadenas celular, entre cada dos dimensiones en las que hay células aparece por lo menos un \(0\):
+\[
+  0\longrightarrow\bigoplus_{\text{células}}R\longrightarrow0\longrightarrow0\longrightarrow\bigoplus R\longrightarrow0\longrightarrow\cdots
+\]
+Así, en las dimensiones donde sí hay células, la frontera que sale va a dar a \(0\), de modo que el kernel es todo el módulo, y la frontera que llega sale de \(0\), de modo que su imagen es \(0\). Por eso los grupos de homología son todos libres, iguales a los módulos del complejo de cadenas celular.</p>
+<h4>Ejemplo: el producto de dos esferas</h4>
+<p>Sea \(n>1\) y sea \(X=S^n\times S^n\), donde \(S^n\) tiene la estructura celular con una \(0\)-célula y una \(n\)-célula, \(S^n=e^0\cup e^n\). Como se vio al hablar de productos de complejos CW, \(X\) tiene la estructura celular con</p>
+<ul>
+  <li>una \(0\)-célula, \(e^0\times e^0\);</li>
+  <li>dos \(n\)-células, \(e^0\times e^n\) y \(e^n\times e^0\);</li>
+  <li>una única \(2n\)-célula, \(e^n\times e^n\).</li>
+</ul>
+<p>Como \(n>1\), estas dimensiones no son adyacentes. El complejo de cadenas celular de \(X\) es
+\[
+  0\longrightarrow R\longrightarrow\cdots\longrightarrow R\oplus R\longrightarrow\cdots\longrightarrow R\longrightarrow0,
+\]
+con \(R\) en dimensión \(0\), \(R\oplus R\) en dimensión \(n\), \(R\) en dimensión \(2n\), y ceros en todas las demás dimensiones. En resumidas cuentas, por el Corolario 4.70,
+\[
+  H_i(S^n\times S^n)\cong
+  \begin{cases}
+    R & \text{si } i=0,\\
+    R\oplus R & \text{si } i=n,\\
+    R & \text{si } i=2n,\\
+    0 & \text{en otro caso.}
+  \end{cases}
+\]
+Esto calcula completamente la homología del producto de dos esferas, y si se toma el producto de más esferas el cálculo es muy parecido. Con homología celular, calcular la homología completa de este espacio fue una cosa súper sencilla.</p>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/homologia-celular-3.tex">homologia-celular-3.tex</a>.</p>
