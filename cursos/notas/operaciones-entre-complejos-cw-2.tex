@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{SKxi6KvOY34}
+\input{preambulo}
+\unidad{4}{63} % unidad 4; primer enunciado: 4.63
+
+\title{Operaciones entre complejos CW: cocientes}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=SKxi6KvOY34}{\guillemotleft{}Complejos CW - cocientes\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se explica que el cociente de un complejo CW por un subcomplejo es un complejo CW y se describen sus células.
+\normalsize
+
+\section*{El cociente por un subcomplejo}
+
+En este video se explica cómo darle una estructura celular al cociente de un complejo CW por un subcomplejo; en otras palabras, el cociente de un complejo CW entre un subcomplejo es de nuevo un complejo CW.
+
+Recordemos que $(X,A)$ es una pareja CW si $A$ es un subcomplejo de $X$, donde $X$ es un complejo CW con una estructura celular fija (Definición~4.61).
+
+\begin{prop}\label{prop:cociente-cw}
+Sea $(X,A)$ una pareja CW. Entonces $X/A$ es un complejo CW.
+\end{prop}
+
+Las células de $X/A$ son muy fáciles de describir: son exactamente las células de $X-A$, es decir, todas las células que no están dentro de $A$, y además una $0$-célula extra. Esta $0$-célula es el punto al que se colapsa $A$.
+
+Si $e^n_\alpha$ es una célula en $X-A$ con función de pegado $\varphi_\alpha\colon S^{n-1}\to X^{n-1}$, la función de pegado correspondiente a esta célula en el cociente es la más o menos obvia. Como $A$ es un complejo CW por sí mismo, se puede tomar el cociente de $X^{n-1}$ entre el $(n-1)$-esqueleto $A^{n-1}$ de $A$, y la función de pegado de la célula en $X/A$ es la composición
+\[
+  S^{n-1}\xrightarrow{\ \varphi_\alpha\ }X^{n-1}\longrightarrow X^{n-1}/A^{n-1}.
+\]
+Así se construye la estructura celular en el cociente $X/A$. Lo que hay que recordar, y es súper importante, es que $A$ es un subcomplejo de $X$ con la estructura celular de $X$ que se fijó inicialmente.
+
+\section*{Ejemplo}
+
+Consideremos la esfera $S^2$ con cualquier estructura celular; para fijar ideas, la de dos $0$-células, dos $1$-células y dos $2$-células. A este espacio se le adjunta una $3$-célula que rellena toda la esfera (la función de pegado es esencialmente la identidad). El espacio que se obtiene es
+\[
+  X=D^3,
+\]
+y $A=S^2$ es un subcomplejo. Entonces
+\[
+  X/A=D^3/S^2=S^3 .
+\]
+La estructura celular que se obtiene en $S^3$ es: la $0$-célula del cociente, y la única célula de $X-A$, que es la $3$-célula que se adjuntó al final. Es decir, $S^3=e^0\cup e^3$ (en el dibujo aparece como de dimensión $2$ porque no se puede dibujar una esfera de dimensión $3$).
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\node at (160,15) {$X=D^3$, \ $A=S^2$};
+\fill[azul,opacity=.18] (160,100) circle (65);
+\draw[azul,thick] (160,100) circle (65);
+\draw[thick] (95,100) arc[start angle=180,end angle=0,x radius=65,y radius=17];
+\draw[thick,dashed] (225,100) arc[start angle=0,end angle=-180,x radius=65,y radius=17];
+\fill[extremo] (95,100) circle (3.5);
+\fill[extremo] (225,100) circle (3.5);
+\draw[gray,-{Stealth}] (265,100) -- (355,100);
+\node at (460,15) {$X/A=S^3$};
+\fill[azul,opacity=.18] (460,100) circle (55);
+\draw[azul,thick] (460,100) circle (55);
+\draw[azul] (405,100) arc[start angle=180,end angle=0,x radius=55,y radius=14];
+\draw[azul,dashed] (515,100) arc[start angle=0,end angle=-180,x radius=55,y radius=14];
+\fill[extremo] (460,155) circle (3.5);
+\end{tikzpicture}
+
+\small A la izquierda, $D^3=S^2\cup e^3$, con $S^2$ con dos células de cada dimensión $0,1,2$. Al colapsar $A=S^2$ a un punto queda $S^3=e^0\cup e^3$: la $0$-célula (en verde) es el punto al que se colapsa $A$.
+\end{center}
+
+\end{document}
