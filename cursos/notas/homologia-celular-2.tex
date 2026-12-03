@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{MjNBmVkFL9E}
+\input{preambulo}
+\unidad{4}{66} % unidad 4; primer enunciado: 4.66
+
+\title{Homología celular: definición y equivalencia con la homología singular}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=MjNBmVkFL9E}{\guillemotleft{}Homología celular - definición y equivalencia con homología singular\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se define el complejo de cadenas celular y la homología celular de un complejo CW, y se demuestra que es isomorfa a la homología singular.
+\normalsize
+
+\section*{El complejo de cadenas celular}
+
+En este video se define la homología celular y se demuestra que es equivalente a la homología singular, en el sentido de que los grupos de homología celular y los de homología singular de un complejo CW son isomorfos. La ventaja de definir otros grupos de homología se verá al estudiar ejemplos, en videos posteriores.
+
+Se fija un complejo CW $X$ y un anillo $R$ de coeficientes. Aunque no se mencione, todo lo que se hace sirve para coeficientes en un anillo cualquiera, no solo para los enteros; para fijar ideas, se puede pensar que $R=\mathbb Z$.
+
+En dimensión $n+1$, el complejo de cadenas celular tiene el grupo de homología $H_{n+1}(X^{n+1},X^n)$, que por el Lema~4.65 es un $R$-módulo libre, suma de copias de $R$, una por cada $(n+1)$-célula; en dimensión $n$ tiene $H_n(X^n,X^{n-1})$, y así sucesivamente:
+\[
+  \cdots\longrightarrow H_{n+1}(X^{n+1},X^n)\xrightarrow{\ d_{n+1}\ }H_n(X^n,X^{n-1})\xrightarrow{\ d_n\ }H_{n-1}(X^{n-1},X^{n-2})\longrightarrow\cdots
+\]
+El subíndice de cada grupo coincide con la dimensión del esqueleto. A diferencia del complejo de cadenas singular, donde los módulos se definen a partir de los simplejos singulares, aquí cada módulo del complejo es un grupo de homología.
+
+Para definir las fronteras se usan las sucesiones exactas largas de las parejas $(X^{n+1},X^n)$, $(X^n,X^{n-1})$, etcétera. De la sucesión exacta larga de $(X^{n+1},X^n)$ sale el homomorfismo de conexión $\partial_{n+1}\colon H_{n+1}(X^{n+1},X^n)\to H_n(X^n)$, que baja en uno la dimensión y cae en la homología del subespacio. Por otro lado, de la sucesión exacta larga de $(X^n,X^{n-1})$ se tiene el homomorfismo $j_n\colon H_n(X^n)\to H_n(X^n,X^{n-1})$ inducido por la inclusión. La frontera $d_{n+1}$ se define de manera que el diagrama
+\[
+  \begin{array}{rcl}
+    & H_n(X^n) & \\[2pt]
+    {\scriptstyle\partial_{n+1}}\nearrow & & \searrow{\scriptstyle j_n}\\[2pt]
+    H_{n+1}(X^{n+1},X^n) & \xrightarrow{\ \ d_{n+1}\ \ } & H_n(X^n,X^{n-1})
+  \end{array}
+\]
+conmute, es decir,
+\[
+  d_{n+1}=j_n\circ\partial_{n+1}.
+\]
+Lo mismo se hace en el siguiente: $d_n=j_{n-1}\circ\partial_n$, con $\partial_n\colon H_n(X^n,X^{n-1})\to H_{n-1}(X^{n-1})$ y $j_{n-1}\colon H_{n-1}(X^{n-1})\to H_{n-1}(X^{n-1},X^{n-2})$; y así sucesivamente.
+
+Para ver que esto es un complejo de cadenas hay que ver que $d_n\circ d_{n+1}=0$, y es facilísimo:
+\[
+  d_n\circ d_{n+1}=j_{n-1}\circ\partial_n\circ j_n\circ\partial_{n+1}=0,
+\]
+porque $\partial_n\circ j_n=0$: son dos homomorfismos consecutivos en la sucesión exacta larga de la pareja $(X^n,X^{n-1})$.
+
+\begin{defn}[Homología celular]\label{defn:homologia-celular}
+El complejo de cadenas
+\[
+  C^{CW}_\bullet(X)\colon\ \cdots\to H_{n+1}(X^{n+1},X^n)\xrightarrow{\ d_{n+1}\ }H_n(X^n,X^{n-1})\xrightarrow{\ d_n\ }\cdots,
+\]
+con $d_{n+1}=j_n\circ\partial_{n+1}$, es el \emph{complejo de cadenas celular} de $X$. Los \emph{grupos de homología celular} de $X$ son los grupos de homología de este complejo:
+\[
+  H^{CW}_n(X)=H_n\bigl(C^{CW}_\bullet(X)\bigr).
+\]
+\end{defn}
+
+Vale la pena recalcar que el $n$-ésimo módulo del complejo de cadenas celular es una suma de copias del anillo, tantas como $n$-células tiene el complejo CW $X$.
+
+\section*{Equivalencia con la homología singular}
+
+\begin{teo}\label{teo:celular-singular}
+$H^{CW}_n(X)\cong H_n(X)$ para toda $n$.
+\end{teo}
+
+\begin{proof}
+Se replica el diagrama con el que se definió la homología celular. Si se continúa la sucesión exacta larga de la pareja $(X^{n+1},X^n)$, después de $H_n(X^n)$ sigue $H_n(X^{n+1})$, que por el inciso (c) del Lema~4.65 es isomorfo a $H_n(X)$; y luego sigue $H_n(X^{n+1},X^n)$, que es $0$ porque esta pareja solo tiene homología no trivial en dimensión $n+1$ (Lema~4.65\,a):
+\[
+  H_{n+1}(X^{n+1},X^n)\xrightarrow{\ \partial_{n+1}\ }H_n(X^n)\longrightarrow H_n(X^{n+1})\longrightarrow 0 .
+\]
+Por el primer teorema de isomorfismo,
+\[
+  H_n(X)\cong H_n(X^{n+1})\cong H_n(X^n)/\operatorname{Im}\partial_{n+1}.
+\]
+
+Si se continúa hacia atrás la sucesión exacta larga de la pareja $(X^n,X^{n-1})$, antes de $H_n(X^n)$ está $H_n(X^{n-1})$, un grupo de homología de dimensión más alta que la del esqueleto, que es $0$ por el Lema~4.65\,b:
+\[
+  0=H_n(X^{n-1})\longrightarrow H_n(X^n)\xrightarrow{\ j_n\ }H_n(X^n,X^{n-1}).
+\]
+Por lo tanto $j_n$ es inyectiva. Entonces $\operatorname{Im}\partial_{n+1}$ se proyecta isomorfamente en $j_n(\operatorname{Im}\partial_{n+1})=\operatorname{Im}d_{n+1}$, y $H_n(X^n)$ se proyecta isomorfamente en $\operatorname{Im}j_n$, que es igual a $\ker\partial_n$ por la exactitud de la sucesión exacta larga de $(X^n,X^{n-1})$.
+
+De manera análoga se ve que $j_{n-1}$ también es inyectiva (porque $H_{n-1}(X^{n-2})=0$), y entonces, como $d_n=j_{n-1}\circ\partial_n$,
+\[
+  \ker\partial_n=\ker d_n .
+\]
+Así que $j_n$ induce un isomorfismo
+\[
+  H_n(X^n)/\operatorname{Im}\partial_{n+1}\xrightarrow{\ \cong\ }\ker\partial_n/\operatorname{Im}d_{n+1}=\ker d_n/\operatorname{Im}d_{n+1}=H^{CW}_n(X).
+\]
+Siguiendo toda la cadena de isomorfismos, $H_n(X)\cong H^{CW}_n(X)$.
+\end{proof}
+
+\end{document}
