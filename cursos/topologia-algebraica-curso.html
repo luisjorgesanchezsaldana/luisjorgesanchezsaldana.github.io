@@ -4,13 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Introducción a la topología algebraica · notas y videos</title>
-<meta name="description" content="Introducción a la topología algebraica: notas y videos del curso, sección por sección. Luis Jorge Sánchez Saldaña, Facultad de Ciencias, UNAM.">
+<meta name="description" content="Curso en video, en español, de introducción a la topología algebraica: grupo fundamental, teorema de van Kampen, espacios cubrientes y homología. 88 videos con sus notas, buscador y ejercicios de práctica. Luis Jorge Sánchez Saldaña, Facultad de Ciencias, UNAM.">
 <meta property="og:title" content="Introducción a la topología algebraica · notas y videos">
-<meta property="og:description" content="Notas y videos del curso, sección por sección. Luis Jorge Sánchez Saldaña, Facultad de Ciencias, UNAM.">
-<meta property="og:image" content="https://luisjorgesanchezsaldana.github.io/og-image.png">
+<meta property="og:description" content="Curso en video, en español: grupo fundamental, van Kampen, espacios cubrientes y homología. 88 videos con sus notas y ejercicios de práctica. Luis Jorge Sánchez Saldaña, Facultad de Ciencias, UNAM.">
+<meta property="og:image" content="https://luisjorgesanchezsaldana.github.io/cursos/og-topologia-algebraica.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Introducción a la topología algebraica: curso en video, en español, con notas y ejercicios">
+<meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://luisjorgesanchezsaldana.github.io/cursos/topologia-algebraica-curso.html">
 <link rel="canonical" href="https://luisjorgesanchezsaldana.github.io/cursos/topologia-algebraica-curso.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course",
+ "name":"Introducción a la topología algebraica",
+ "description":"Curso en video, en español, de introducción a la topología algebraica: grupo fundamental, teorema de van Kampen, espacios cubrientes y homología, con notas de cada video y ejercicios de práctica de los exámenes generales del posgrado de la UNAM.",
+ "url":"https://luisjorgesanchezsaldana.github.io/cursos/topologia-algebraica-curso.html",
+ "inLanguage":"es","isAccessibleForFree":true,
+ "teaches":["Grupo fundamental","Teorema de van Kampen","Espacios cubrientes","Homología singular","Homología celular"],
+ "image":"https://luisjorgesanchezsaldana.github.io/cursos/og-topologia-algebraica.png",
+ "provider":{"@type":"CollegeOrUniversity","name":"Facultad de Ciencias, UNAM","sameAs":"https://www.fciencias.unam.mx/"},
+ "author":{"@type":"Person","name":"Luis Jorge Sánchez Saldaña","url":"https://luisjorgesanchezsaldana.github.io/"},
+ "offers":{"@type":"Offer","category":"Free","price":0,"priceCurrency":"MXN"},
+ "hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","instructor":{"@type":"Person","name":"Luis Jorge Sánchez Saldaña"}}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -596,6 +613,8 @@ addEventListener("keydown",e=>{if(e.key==="/"&&!e.target.closest("input,textarea
 
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash){e.preventDefault();route()}});
 const topBar=document.querySelector(".top"),setTop=()=>document.documentElement.style.setProperty("--top",topBar.offsetHeight+"px");setTop();addEventListener("resize",setTop);
+// Búsqueda que llega desde otra página: topologia-algebraica-curso.html?q=van+kampen
+{const qs=new URLSearchParams(location.search).get("q");if(qs){q.value=qs;q.focus();run()}}
 init().catch(()=>{document.getElementById("main").innerHTML='<p style="padding:40px">No se pudo cargar el curso. <a href="topologia-algebraica.html">Ir a la vista de lista</a>.</p>'});
 </script>
 </body>

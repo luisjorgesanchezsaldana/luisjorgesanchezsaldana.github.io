@@ -130,3 +130,25 @@ footer{padding-block:30px;color:var(--muted);font-size:13px;border-top:1px solid
 nav.top a.l[aria-current="page"]{color:var(--fg);font-weight:600}
 .page > section{border-top:0;padding-top:48px}
 .page > section + section{border-top:1px solid var(--line)}
+
+/* Curso destacado en la portada */
+section.course{padding-block:0 44px;border-top:0}
+.ccard{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;padding:28px 30px;background:var(--surface);border:1px solid var(--line);border-radius:12px;border-top:3px solid var(--accent)}
+.ccard .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lang-tag{font:500 11px/1 var(--mono);letter-spacing:.06em;padding:4px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);text-transform:uppercase}
+.ccard h2{font:600 clamp(24px,3.2vw,30px)/1.2 var(--display);margin:12px 0 10px}
+.ccard h2 a{color:var(--fg);text-decoration:none}
+.ccard h2 a:hover{color:var(--accent)}
+.cdesc{color:var(--muted);margin:0 0 16px;max-width:60ch}
+.cstats{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 18px;padding:0;font-size:14px;color:var(--muted)}
+.cstats b{font:600 20px/1 var(--display);color:var(--fg);margin-right:4px}
+.csearch{display:flex;gap:8px;margin:0 0 14px;max-width:520px}
+.csearch input{flex:1 1 auto;min-width:0;font:14px var(--body);padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.csearch input:focus{outline:2px solid var(--accent);outline-offset:-1px;background:var(--surface)}
+.cunits{list-style:none;margin:0;padding:0;align-self:center;display:grid;gap:8px}
+.cunits a{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;color:var(--fg);text-decoration:none;background:var(--bg)}
+.cunits a:hover{border-color:var(--accent)}
+.cunits .n{grid-row:span 2;font:600 22px/1.1 var(--display);color:var(--accent)}
+.cunits .t{font-weight:500;line-height:1.3}
+.cunits .c{font:12px var(--mono);color:var(--muted)}
+@media (max-width:760px){.ccard{grid-template-columns:1fr;padding:22px 18px;gap:22px}}
