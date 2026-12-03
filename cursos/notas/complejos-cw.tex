@@ -55,8 +55,8 @@ Por ejemplo, $D^0$ es un punto, $D^1$ es un intervalo cerrado, $D^2$ es un disco
 \node at (520,25) {$D^3$};
 \fill[azul,opacity=.18] (520,95) circle (50);
 \draw[extremo,thick] (520,95) circle (50);
-\draw[extremo] (470,95) arc[start angle=180,end angle=360,x radius=50,y radius=14];
-\draw[extremo,dashed] (570,95) arc[start angle=0,end angle=180,x radius=50,y radius=14];
+\draw[extremo] (470,95) arc[start angle=180,end angle=0,x radius=50,y radius=14];
+\draw[extremo,dashed] (570,95) arc[start angle=0,end angle=-180,x radius=50,y radius=14];
 \end{tikzpicture}
 
 \small En azul, el interior de cada disco; en verde, su frontera $S^{n-1}$ ($S^0$ son los dos extremos del intervalo).
@@ -123,8 +123,8 @@ La colección de discos $D^n_\alpha$ que se pegan en cada paso puede ser finita 
   \fill[azul,opacity=.18] (105,45) .. controls (160,45) .. (160,95) .. controls (110,95) .. (105,45);
   \fill[azul,opacity=.18] (60,122) circle (18);
   \draw[azul,thick] (60,122) circle (18);
-  \draw[azul] (42,122) arc[start angle=180,end angle=360,x radius=18,y radius=5];
-  \draw[azul,dashed] (78,122) arc[start angle=0,end angle=180,x radius=18,y radius=5];
+  \draw[azul] (42,122) arc[start angle=180,end angle=0,x radius=18,y radius=5];
+  \draw[azul,dashed] (78,122) arc[start angle=0,end angle=-180,x radius=18,y radius=5];
 \fi
 \fill[extremo] (45,70) circle (3.5);
 \fill[extremo] (105,45) circle (3.5);

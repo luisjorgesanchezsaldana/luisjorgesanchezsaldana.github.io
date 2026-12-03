@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{k4_mLWeIZPw}
+\input{preambulo}
+\unidad{4}{58} % unidad 4; primer enunciado: 4.58
+
+\title{Complejos CW: los espacios proyectivos}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=k4_mLWeIZPw}{\guillemotleft{}Complejos CW - ejemplos - los espacios proyectivos\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se dan varias descripciones del espacio proyectivo real y con una de ellas se le da una estructura de complejo CW con una célula en cada dimensión.
+\normalsize
+
+\section*{El espacio proyectivo real}
+
+En este video se continúa dando ejemplos de complejos CW; ahora, los espacios proyectivos. Primero se recuerda la definición de espacio proyectivo, luego se dan descripciones alternativas, y con una de ellas se exhibe una estructura de complejo CW en estos espacios.
+
+\begin{defn}[Espacio proyectivo real]\label{defn:proyectivo}
+Sea $n\ge0$. El \emph{espacio proyectivo real} de dimensión $n$ es el conjunto
+\[
+  \mathbb RP^n=\{\ell:\ \ell \text{ es una línea en } \mathbb R^{n+1} \text{ y } \bar0\in\ell\},
+\]
+de las líneas en $\mathbb R^{n+1}$ que pasan por el origen.
+\end{defn}
+
+Esto es como conjunto; para hablar de la topología conviene abundar en la descripción. Otra descripción posible es
+\[
+  \mathbb RP^n=\bigl(\mathbb R^{n+1}-\{\bar0\}\bigr)\big/\!\sim,
+  \qquad v\sim w \iff \text{existe } \lambda\in\mathbb R-\{0\} \text{ tal que } v=\lambda w .
+\]
+Es decir, se hace la relación de equivalencia de multiplicación por un escalar no cero. Esto dice lo mismo que la definición: dos vectores pertenecen a una misma línea que pasa por el origen si y solo si son múltiplos escalares uno del otro, y entonces se identifican. La ventaja de esta descripción es que escribe a $\mathbb RP^n$ como el cociente de un espacio topológico, $\mathbb R^{n+1}-\{\bar0\}$, que ya tiene una topología; así que a $\mathbb RP^n$ se le dota de la \emph{topología cociente}, y eso da una topología bien definida en el espacio proyectivo.
+
+\subsection*{Otras descripciones}
+
+No es necesario considerar todo $\mathbb R^{n+1}-\{\bar0\}$: basta tomar $S^n\subseteq\mathbb R^{n+1}$ con la relación de equivalencia que identifica cada punto con su antípoda:
+\[
+  \mathbb RP^n=S^n/\!\sim,\qquad x,y\in S^n,\quad x\sim y\iff x=\pm y .
+\]
+Estas dos descripciones son equivalentes porque, para recuperar el mismo cociente, basta tomar un subconjunto que contenga representantes de todas las clases de equivalencia, es decir, de todas las líneas. La esfera intersecta todas las líneas que pasan por el origen, y cada línea la corta exactamente en dos puntos antípodas, que son los únicos que se identifican.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\foreach \a in {20,75,135} {
+  \draw[gray] ([shift={(\a:85)}]160,90) -- ([shift={(\a+180:85)}]160,90);
+}
+\draw[azul,thick] (160,90) circle (55);
+\foreach \a in {20,75,135} {
+  \fill[extremo] ([shift={(\a:55)}]160,90) circle (3.5);
+  \fill[extremo] ([shift={(\a+180:55)}]160,90) circle (3.5);
+}
+\filldraw[fill=white,draw=gray] (160,90) circle (3);
+\node at (240,155) {$S^1$};
+% hemisferio
+\fill[azul,opacity=.18] (370,110) arc[start angle=180,end angle=360,x radius=90,y radius=85] arc[start angle=0,end angle=180,x radius=90,y radius=22];
+\draw[azul,thick] (370,110) arc[start angle=180,end angle=360,x radius=90,y radius=85];
+\draw[thick] (370,110) arc[start angle=180,end angle=0,x radius=90,y radius=22];
+\draw[thick,dashed] (550,110) arc[start angle=0,end angle=-180,x radius=90,y radius=22];
+\fill[extremo] (370,110) circle (3.5);
+\fill[extremo] (550,110) circle (3.5);
+\filldraw[fill=white,draw=extremo,thick] (505,129) circle (3.5);
+\filldraw[fill=white,draw=extremo,thick] (415,91) circle (3.5);
+\node at (575,55) {$D^n$};
+\node at (590,140) {$S^{n-1}$};
+\end{tikzpicture}
+
+\small A la izquierda ($n=1$): cada línea por el origen corta a la circunferencia en dos puntos antípodas. A la derecha: el hemisferio norte es un disco $D^n$, y solo se identifican los puntos antípodas de su frontera $S^{n-1}$ (los dos puntos rellenos entre sí, y los dos huecos entre sí).
+\end{center}
+
+El espacio todavía se puede hacer más pequeño: en vez de toda la esfera, basta tomar el hemisferio norte (la mitad superior de la esfera), que también contiene representantes de todas las clases de equivalencia. Casi todos sus puntos quedan relacionados solo consigo mismos; los únicos que se relacionan con otros son los del ecuador, y otra vez se relaciona cada punto con su antípoda. El hemisferio norte es un disco de dimensión $n$, y su frontera es $\partial D^n=S^{n-1}$, así que
+\[
+  \mathbb RP^n=D^n/\!\sim,\qquad x\sim y\iff x,y\in\partial D^n=S^{n-1}\ \text{y}\ x=\pm y,
+\]
+donde los puntos del interior de $D^n$ quedan relacionados solo consigo mismos.
+
+\section*{Estructura celular}
+
+En dimensión $2$: el disco $D^2$ es la mitad superior de $S^2$ y su frontera, el ecuador, es $S^1$. Los puntos de arriba solo se relacionan consigo mismos, y en la frontera se relacionan los puntos antípodas. Al hacer este cociente, en la frontera se está construyendo el espacio proyectivo de una dimensión menos. Lo que se concluye de esta descripción es que
+\[
+  \mathbb RP^n=\mathbb RP^{n-1}\cup e^n,
+\]
+donde $\mathbb RP^{n-1}$ surge de identificar los puntos antípodas en la frontera, y $e^n$ es una célula de dimensión $n$. Este juego se puede seguir jugando de manera inductiva:
+\[
+  \mathbb RP^n=\mathbb RP^{n-2}\cup e^{n-1}\cup e^n=\cdots=e^0\cup e^1\cup\cdots\cup e^{n-1}\cup e^n .
+\]
+Es decir, $\mathbb RP^n$ es la unión de una célula de cada dimensión $0,1,\dots,n$, y esto da una estructura celular para el espacio proyectivo.
+
+Más aún, de la construcción se ve cómo se pega cada célula. Para adjuntar la $n$-célula a $\mathbb RP^{n-1}$ hay que dar una función
+\[
+  \varphi\colon S^{n-1}\longrightarrow\mathbb RP^{n-1},
+\]
+y uno se convence fácilmente de que $\varphi$ es simplemente la proyección natural al cociente, pues $\mathbb RP^{n-1}$ es identificar los puntos antípodas de $S^{n-1}$. Con esto queda descrito completamente el espacio proyectivo como complejo celular.
+
+Los espacios proyectivos no se pueden dibujar tan fácilmente (de dimensión $3$ en adelante es imposible), pero con un argumento muy sencillo, casi directamente de la definición, se describió una estructura celular. Es un ejemplo muy bonito que se usará más adelante.
+
+\end{document}

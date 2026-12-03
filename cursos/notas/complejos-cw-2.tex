@@ -94,14 +94,14 @@ Otra estructura celular, que es bien interesante: se comienza con dos puntos ($S
 % una 0-célula y una 2-célula
 \fill[azul,opacity=.18] (180,95) circle (55);
 \draw[azul,thick] (180,95) circle (55);
-\draw[azul] (125,95) arc[start angle=180,end angle=360,x radius=55,y radius=15];
-\draw[azul,dashed] (235,95) arc[start angle=0,end angle=180,x radius=55,y radius=15];
+\draw[azul] (125,95) arc[start angle=180,end angle=0,x radius=55,y radius=15];
+\draw[azul,dashed] (235,95) arc[start angle=0,end angle=-180,x radius=55,y radius=15];
 \fill[extremo] (180,150) circle (3.5);
 % S^0, dos 1-células, dos 2-células
 \fill[azul,opacity=.18] (450,95) circle (55);
 \draw[azul,thick] (450,95) circle (55);
-\draw[thick] (395,95) arc[start angle=180,end angle=360,x radius=55,y radius=15];
-\draw[thick,dashed] (505,95) arc[start angle=0,end angle=180,x radius=55,y radius=15];
+\draw[thick] (395,95) arc[start angle=180,end angle=0,x radius=55,y radius=15];
+\draw[thick,dashed] (505,95) arc[start angle=0,end angle=-180,x radius=55,y radius=15];
 \fill[extremo] (395,95) circle (3.5);
 \fill[extremo] (505,95) circle (3.5);
 \end{tikzpicture}
