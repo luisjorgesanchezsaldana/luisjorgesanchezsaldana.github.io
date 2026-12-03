@@ -1,0 +1,13 @@
+<svg viewBox="20 0 280 120" role="img" aria-label="La figura ocho, con los lazos a y b orientados">
+<defs><marker id="ejm8" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk0"/></marker></defs>
+<path class="f0" d="M160 60 C200 105 265 100 265 60" style="fill:none;stroke-width:2.2"/>
+<path class="f0" d="M265 60 C265 20 200 15 160 60" style="fill:none;stroke-width:2.2"/>
+<path class="f0" d="M160 60 C120 15 55 20 55 60" style="fill:none;stroke-width:2.2"/>
+<path class="f0" d="M55 60 C55 100 120 105 160 60" style="fill:none;stroke-width:2.2"/>
+<line x1="221" y1="91.7" x2="227.5" y2="91.9" style="stroke:none" marker-end="url(#ejm8)"/>
+<line x1="227.5" y1="28.1" x2="221" y2="28.3" style="stroke:none" marker-end="url(#ejm8)"/>
+<line x1="99" y1="28.3" x2="92.5" y2="28.1" style="stroke:none" marker-end="url(#ejm8)"/>
+<line x1="92.5" y1="91.9" x2="99" y2="91.7" style="stroke:none" marker-end="url(#ejm8)"/>
+<circle cx="160" cy="60" r="4" class="pt0"/>
+<text x="285" y="65" text-anchor="middle">a</text><text x="35" y="65" text-anchor="middle">b</text>
+</svg>

@@ -46,6 +46,12 @@ Para que el buscador y los enlaces directos lleguen al párrafo correcto, la pá
 
 Enlaces directos que entiende la página: `#4.17` (tema), `#4.17/3` (abre las notas del Video 3), `#4.17/3/b12` (un párrafo) y `#teo-4-72`, `#defn-4-71`, … (un enunciado). En las notas, las citas como «Teorema 4.67» o «Corolarios 4.68 a 4.70» se convierten solas en enlaces.
 
+## Ejercicios de práctica
+
+Los ejercicios de cada unidad viven en `cursos/ejercicios/unidad-N.tex` (LaTeX, con `\input{../notas/preambulo}` y `\input{ejercicios}`). Cada ejercicio va en el entorno `ejer`, con el examen de donde proviene como argumento opcional (`\begin{ejer}[Examen general 2024-1, problema 3]`); los subtítulos por tema, con `\tema{...}`; los incisos, con `itemize` y `\item[(a)]`; las figuras, entre las marcas `% <figura nombre>` y `% </figura>`, con la versión TikZ en `figuras/nombre.tikz` y la SVG en `figuras/nombre.svg`.
+
+Después de editar un `.tex` de ejercicios: `python3 tools/ejercicios.py` (compila los PDF, genera los `.html` que carga la página y actualiza el campo `ej` de cada unidad en el temario) y luego `python3 tools/indice-curso.py` (para que el buscador los encuentre). `verificar-notas.py` marca error si algo quedó desactualizado. Enlaces directos: `#ej-4` (los ejercicios de la unidad 4) y `#ej-4-7` (el ejercicio 7).
+
 ## Numeración de enunciados por unidad
 
 Definiciones, proposiciones, teoremas, lemas y corolarios comparten **un solo contador por unidad** (1.1, 1.2, ...), pensado para poder hacer referencias cruzadas. Al terminar una nota, actualizar esta tabla con el siguiente número libre de su unidad. Las notas de una unidad deben escribirse en el orden del curso; si se escribe una nota intermedia después, hay que renumerar las que le siguen.

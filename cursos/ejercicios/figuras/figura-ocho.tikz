@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=0.02cm,y=-0.02cm,line cap=round,line join=round]
+\draw[thick] (160,60) .. controls (200,105) and (265,100) .. (265,60);
+\draw[thick] (265,60) .. controls (265,20) and (200,15) .. (160,60);
+\draw[thick] (160,60) .. controls (120,15) and (55,20) .. (55,60);
+\draw[thick] (55,60) .. controls (55,100) and (120,105) .. (160,60);
+\draw[thick,-{Stealth[length=6pt]}] (221,91.7) -- (227.5,91.9);
+\draw[thick,-{Stealth[length=6pt]}] (227.5,28.1) -- (221,28.3);
+\draw[thick,-{Stealth[length=6pt]}] (99,28.3) -- (92.5,28.1);
+\draw[thick,-{Stealth[length=6pt]}] (92.5,91.9) -- (99,91.7);
+\fill (160,60) circle (3.2);
+\node at (285,60) {$a$}; \node at (35,60) {$b$};
+\end{tikzpicture}

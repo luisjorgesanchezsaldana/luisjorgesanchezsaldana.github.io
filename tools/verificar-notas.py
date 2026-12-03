@@ -113,6 +113,12 @@ if "--compilar" in sys.argv:
         else:
             shutil.rmtree(d, ignore_errors=True)
 
+# Ejercicios de práctica (tools/ejercicios.py)
+r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "ejercicios.py"), "--revisar"], capture_output=True, text=True)
+for l in r.stdout.splitlines():
+    if l.startswith("desactualizado:"):
+        errores.append(l.replace("desactualizado:", "ejercicios desactualizados:"))
+
 # Archivos derivados (índice de búsqueda, página de erratas, PDF por unidad)
 r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "indice-curso.py"), "--revisar"], capture_output=True, text=True)
 for l in r.stdout.splitlines():

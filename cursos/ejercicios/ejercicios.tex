@@ -1,0 +1,12 @@
+% Definiciones comunes de los ejercicios de práctica (cursos/ejercicios/unidad-N.tex).
+% Se compila con LuaLaTeX después de \input{../notas/preambulo}; ver tools/ejercicios.py.
+\theoremstyle{definition}
+\newtheorem{ejer}{Ejercicio}
+\newcommand{\nombreunidad}{}
+\newcommand{\numunidad}{}
+\newcommand{\unidadejercicios}[2]{\renewcommand{\numunidad}{#1}\renewcommand{\nombreunidad}{#2}%
+  \title{Ejercicios de práctica\\[6pt]\large Unidad #1. #2}%
+  \author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}\date{}}
+\newcommand{\portadaejercicios}{\maketitle
+  \noindent\small Ejercicios de los exámenes generales de topología algebraica del Posgrado en Ciencias Matemáticas de la UNAM (2022-2 a 2026-2), agrupados por tema. Junto a cada ejercicio se indica el examen del que proviene.\normalsize\par\medskip}
+\newcommand{\tema}[1]{\subsection*{#1}}

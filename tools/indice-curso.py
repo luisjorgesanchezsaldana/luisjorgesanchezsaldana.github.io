@@ -7,8 +7,8 @@
   python3 tools/indice-curso.py --revisar    no escribe nada; sale con código 1 si algo está desactualizado
 
 Archivos que produce (no se editan a mano):
-  cursos/notas/indice.json                  índice para el buscador, los enlaces a enunciados y el
-                                            índice de enunciados de la página del curso
+  cursos/notas/indice.json                  índice para el buscador (notas y ejercicios de práctica), los
+                                            enlaces a enunciados y el índice de enunciados de la página del curso
   cursos/topologia-algebraica-erratas.html  todas las «Observaciones y erratas del video»
   cursos/notas/unidades/unidad-N.tex y .pdf las notas de la unidad N en un solo documento
 
@@ -149,8 +149,17 @@ def generar_indice(temas):
                         E.append({"id": "%s-%s-%s" % (TIPOS[m.group(1)], m.group(2), m.group(3)), "tipo": m.group(1),
                                   "num": "%s.%s" % (m.group(2), m.group(3)), "nombre": m.group(4) or "",
                                   "tema": ti, "v": v, "k": b["k"], "txt": resto[:240]})
+    # Ejercicios de práctica (cursos/ejercicios/unidad-N.html, generados por tools/ejercicios.py)
+    J = []
+    for f in sorted(glob.glob(os.path.join(CURSOS, "ejercicios", "unidad-*.html"))):
+        u = int(re.search(r"unidad-(\d+)\.html$", f).group(1))
+        for m in re.finditer(r'<div class="ej" id="ej-\d+-(\d+)">(.*?)</div>\n', leer(f), re.S):
+            cuerpo = re.sub(r"<figure>.*?</figure>", " ", m.group(2), flags=re.S)
+            txt = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", cuerpo))).strip()
+            txt = re.sub(r"^Ejercicio \d+\.\s*", "", txt)
+            J.append([u, int(m.group(1)), txt])
     T = [{"no": t["no"], "t": t["t"], "u": t["u"], "nv": t["nv"], "notas": [[n["v"], n["slug"]] for n in sorted(t["notas"], key=lambda n: n["v"])]} for t in temas]
-    datos = {"temas": T, "bloques": B, "enunciados": E, "erratas": X}
+    datos = {"temas": T, "bloques": B, "enunciados": E, "erratas": X, "ejercicios": J}
     return json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + "\n", datos
 
 

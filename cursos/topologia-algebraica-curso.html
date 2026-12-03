@@ -232,6 +232,28 @@ button{font:inherit;color:inherit}
   .srch kbd{display:none}
   .sres{left:0;right:0;width:auto}
 }
+
+/* Ejercicios de práctica */
+.notes .ej{margin:12px 0;padding:10px 14px;border-left:3px solid var(--ok);background:var(--bg);border-radius:0 6px 6px 0}
+.notes .ej p{margin:4px 0}
+.notes .ej .src{color:var(--muted);font-size:.86em}
+.notes .ej b:first-child{font-family:var(--body);font-weight:600}
+.notes ul.inc{list-style:none;margin:6px 0 4px;padding:0 0 0 4px}
+.notes ul.inc li{margin:3px 0;padding-left:28px;text-indent:-28px}
+.notes ul.inc .lab{display:inline-block;width:28px;text-indent:0;font-weight:500}
+.notes .ej figure svg{max-width:340px}
+.notes .ej svg .mk0,.notes .ej svg .pt0{fill:var(--fg)}
+.notes .ejintro{color:var(--muted);font-size:.92em}
+.notes .ej{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--toph,var(--top,56px)) + 16px)}
+.nbp .ej figure,.notes .ej figure{background:none;overflow:visible;text-align:center}
+.nbp .ej figure>svg,.notes .ej figure>svg{min-width:0;width:100%;max-width:340px;margin:0 auto}
+.nbp .ej figcaption,.notes .ej figcaption{text-align:center}
+.page.solo{grid-template-columns:minmax(0,1fr)}
+.page.solo .leaf{border-right:0}
+.page.solo .leaf-in{max-width:76ch}
+.ejbar{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--muted);font:14px var(--body)}
+.notes.ejs .ej{font-size:17px}
+.ch a.ejl .n{font-size:14px;color:var(--ok)}
 @media (max-width:980px){
   .page{grid-template-columns:minmax(0,1fr)}
   .side{order:-1;position:sticky;top:var(--top);z-index:10;background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -335,7 +357,7 @@ const hasNb=it=>[].concat(it.nb||[]).length>0;
 
 function contentsHTML(cur){
   return C.units.map((u,ui)=>`<section class="ch"><h3><span>Cap. ${ui+1}</span>${esc(u.name)}<a class="upd" href="notas/unidades/unidad-${ui+1}.pdf" download title="Todas las notas del capítulo en un PDF">PDF</a></h3><ol>${u.items.map((it,ii)=>{const no=`${ui+1}.${ii+1}`,id=`c-${ui+1}-${ii+1}`;
-    return `<li><a href="#${no}"${cur===no?' aria-current="page"':""}><span class="n">${no}</span><span>${esc(it.t)}</span><span class="st ${done[id]?"seen":partial(FLAT.find(x=>x.id===id))?"part":hasNb(it)?"nb":""}" title="${done[id]?"Visto":partial(FLAT.find(x=>x.id===id))?"Visto en parte":hasNb(it)?"Con notas":""}"></span></a></li>`}).join("")}</ol></section>`).join("")
+    return `<li><a href="#${no}"${cur===no?' aria-current="page"':""}><span class="n">${no}</span><span>${esc(it.t)}</span><span class="st ${done[id]?"seen":partial(FLAT.find(x=>x.id===id))?"part":hasNb(it)?"nb":""}" title="${done[id]?"Visto":partial(FLAT.find(x=>x.id===id))?"Visto en parte":hasNb(it)?"Con notas":""}"></span></a></li>`}).join("")}${u.ej?`<li><a class="ejl" href="#ej-${ui+1}"${cur==="ej-"+(ui+1)?' aria-current="page"':""}><span class="n">✎</span><span>Ejercicios de práctica</span><span class="st"></span></a></li>`:""}</ol></section>`).join("")
    +`<div class="legend"><span><i style="border:1.5px solid var(--accent)"></i>con notas</span><span><i style="background:linear-gradient(90deg,var(--ok) 50%,transparent 50%);border:1.5px solid var(--ok)"></i>visto en parte</span><span><i style="background:var(--ok)"></i>visto</span></div>`;
 }
 function renderContents(cur){document.getElementById("contents").innerHTML=contentsHTML(cur);
@@ -358,6 +380,9 @@ async function route(){
   if((m=h.match(/^(defn|prop|teo|lema|cor)-(\d+)-(\d+)$/))){let D;try{D=await index()}catch(_){cover();return}
     const e=D.byNum[`${m[2]}.${m[3]}`];if(!e){cover();return}
     k=FLAT.findIndex(f=>f.no===D.temas[e.tema].no);v=e.v;target={v,k:e.k,hash:h}}
+  else if((m=h.match(/^ej-(\d+)(?:-(\d+))?$/))){const u=+m[1];if(!C.units[u-1]||!C.units[u-1].ej){curK=-1;cover();return}
+    if(curK==="ej-"+u&&m[2]){const el=document.getElementById(`ej-${u}-${m[2]}`);if(el){el.scrollIntoView({behavior:"instant",block:"start"});flash(el);return}}
+    curK="ej-"+u;ejPage(u,m[2]?+m[2]:0);return}
   else if((m=h.match(/^(\d+\.\d+)(?:\/(\d+))?(?:\/b(\d+))?$/))){k=FLAT.findIndex(f=>f.no===m[1]);v=m[2]?+m[2]:1;if(m[3]!=null)target={v,k:+m[3],hash:h}}
   if(k<0){curK=-1;cover();return}
   // Dentro de la misma sección (p. ej. una referencia cruzada) solo se desplaza
@@ -377,6 +402,7 @@ function cover(){
     ${contHTML()}
     <h2>Contenido</h2><div class="toc-full">${contentsHTML()}</div>
     <h2>Definiciones y resultados</h2><div class="enuns">${C.units.map((u,ui)=>`<details class="enun" data-u="${ui+1}"><summary>Cap. ${ui+1} · ${esc(u.name)}</summary><div class="enl"><p class="muted">Cargando…</p></div></details>`).join("")}</div>
+    <h2>Ejercicios de práctica</h2><p class="lnk">Ejercicios de los exámenes generales del posgrado, por capítulo: ${C.units.map((u,ui)=>u.ej?`<a href="#ej-${ui+1}">Cap. ${ui+1}</a> (${u.ej.n})`:"").filter(Boolean).join(" · ")}</p>
     <h2>Observaciones y erratas</h2><p class="lnk"><a href="topologia-algebraica-erratas.html">Todas las observaciones y erratas de los videos, con el minuto exacto</a></p>
     <h2>Bibliografía</h2><ul class="bib">${C.biblio.map(b=>`<li><i>${b.url?`<a href="${b.url}">${esc(b.b)}</a>`:esc(b.b)}</i><br><small>${esc(b.a)}${b.note?" · "+esc(b.note):""}</small></li>`).join("")}</ul>
   </div>`;
@@ -391,10 +417,28 @@ function cover(){
 function contHTML(){const f=last&&FLAT.find(x=>x.no===last.no);if(!f)return"";const v=Math.min(last.v||1,nvOf(f));
   return `<a class="cont" href="#${f.no}${v>1?"/"+v:""}"><span class="k">Continuar donde te quedaste</span><span class="tt">${f.no} ${esc(f.it.t)}${nvOf(f)>1?` · Video ${v}`:""}</span><span aria-hidden="true">→</span></a>`}
 
+async function ejPage(u,n){
+  const U=C.units[u-1],my=++token,last=[...FLAT].reverse().find(f=>f.ui===u-1),nextF=FLAT.find(f=>f.ui===u);
+  renderContents("ej-"+u);document.getElementById("where").textContent=`Cap. ${u} · ${U.name}`;
+  document.title=`Ejercicios de práctica · Cap. ${u} · Topología algebraica`;
+  document.getElementById("main").innerHTML=`<div class="page solo"><article class="leaf"><div class="leaf-in">
+    <header class="sec-h"><div class="kicker">Capítulo ${u} · ${esc(U.name)}</div><h1>Ejercicios de práctica</h1>
+      <div class="ejbar"><a class="btn" href="${esc(U.ej.pdf)}" download>↓ PDF de los ejercicios</a><span>${U.ej.n} ${U.ej.n===1?"ejercicio":"ejercicios"}</span></div></header>
+    <div class="notes ejs" id="notes"><p style="color:var(--muted)">Cargando ejercicios…</p></div>
+    <nav class="pn" aria-label="Secciones">${last?`<a class="pv" href="#${last.no}"><small>← ${last.no}</small><span>${esc(last.it.t)}</span></a>`:""}${nextF?`<a class="nx" href="#${nextF.no}"><small>${nextF.no} →</small><span>${esc(nextF.it.t)}</span></a>`:""}</nav>
+  </div></article></div>`;
+  scrollTo({top:0,behavior:"instant"});onscroll=null;
+  const box=document.getElementById("notes");let d;
+  try{d=await loadNotes(U.ej.src)}catch(_){if(my===token)box.innerHTML='<p>No se pudieron cargar los ejercicios; descarga el PDF.</p>';return}
+  if(my!==token)return;d.querySelector(".ejintro .ejpdf")?.remove();box.replaceChildren(...d.childNodes);
+  if(n){try{await document.fonts.ready}catch(_){}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    const el=document.getElementById(`ej-${u}-${n}`);if(el){el.scrollIntoView({behavior:"instant",block:"start"});flash(el)}}
+}
+
 let token=0;
 async function section(k,v,target){
   const f=FLAT[k],it=f.it,nv=it.videos.length;v=Math.min(Math.max(v||1,1),nv);
-  const my=++token,prev=FLAT[k-1],next=FLAT[k+1];
+  const my=++token,prev=FLAT[k-1],next=FLAT[k+1];const prevEj=prev&&prev.ui!==f.ui&&prev.u.ej;
   // Un tema = un solo texto: las notas de todos sus videos, seguidas; el video de la derecha
   // cambia cuando la lectura llega a la parte de otro video.
   const parts=it.videos.map((u,i)=>({v:i+1,id:vid(u),url:u,nb:nbFor(it,i+1)}));
@@ -408,7 +452,7 @@ async function section(k,v,target){
       <header class="sec-h"><div class="kicker">Capítulo ${f.ui+1} · ${esc(f.u.name)}</div>
         <h1><span class="no">${f.no}</span>${esc(it.t)}</h1>${tabs}</header>
       <div class="notes" id="notes">${parts.map(P=>`<section class="part" id="video-${P.v}" data-v="${P.v}">${nv>1?`<div class="part-h"><span>Video ${P.v} de ${nv}</span></div>`:""}<div class="part-body">${P.nb?'<p style="color:var(--muted)">Cargando notas…</p>':pend(P)}</div></section>`).join("")}</div>
-      <nav class="pn" aria-label="Secciones">${prev?`<a class="pv" href="#${prev.no}"><small>← ${prev.no}</small><span>${esc(prev.it.t)}</span></a>`:""}${next?`<a class="nx" href="#${next.no}"><small>${next.no} →</small><span>${esc(next.it.t)}</span></a>`:""}</nav>
+      <nav class="pn" aria-label="Secciones">${prevEj?`<a class="pv" href="#ej-${prev.ui+1}"><small>← Capítulo ${prev.ui+1}</small><span>Ejercicios de práctica</span></a>`:prev?`<a class="pv" href="#${prev.no}"><small>← ${prev.no}</small><span>${esc(prev.it.t)}</span></a>`:""}${f.u.ej&&(!next||next.ui!==f.ui)?`<a class="nx" href="#ej-${f.ui+1}"><small>Capítulo ${f.ui+1} →</small><span>Ejercicios de práctica</span></a>`:next?`<a class="nx" href="#${next.no}"><small>${next.no} →</small><span>${esc(next.it.t)}</span></a>`:""}</nav>
     </div></article>
     <aside class="side"><div class="side-in">
       <div class="video"><iframe id="player" title="${esc(it.t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
@@ -484,7 +528,7 @@ const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const plain=s=>s.replace(/\\[a-zA-Z]+/g," ").replace(/[{}\\^_$]/g," ");
 const index=()=>ixp||(ixp=fetch("notas/indice.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
   D.n=D.bloques.map(b=>norm(plain(b[4])));D.byNum={};D.enunciados.forEach(e=>D.byNum[e.num]=e);
-  D.tn=D.temas.map(t=>norm(t.t));return D}).catch(e=>{ixp=null;throw e}));
+  D.tn=D.temas.map(t=>norm(t.t));D.ejercicios=D.ejercicios||[];D.ejn=D.ejercicios.map(e=>norm(plain(e[2])));return D}).catch(e=>{ixp=null;throw e}));
 
 // Buscador
 const q=document.getElementById("q"),sr=document.getElementById("sr");let hits=[],sel=-1,timer;
@@ -519,13 +563,16 @@ function search(D,text){
     let kind=LAB[tipo];
     if(tipo==="e"){const e=D.enunciados.find(x=>x.tema===ti&&x.v===v&&x.k===k);if(e){kind=`${e.tipo} ${e.num}`;if(toks.every(w=>norm(e.nombre).includes(w)))s+=40}}
     const t=D.temas[ti];R.push({s,tema:ti,v,k,href:`#${t.no}/${v}/b${k}`,kind,raw,toks})});
+  D.ejercicios.forEach((e,i)=>{const n=D.ejn[i];if(!toks.every(k=>n.includes(k)))return;let s=12;
+    toks.forEach(w=>{if(new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}`).test(n))s+=3});
+    R.push({s,ej:e[0],k:e[1],tema:1e4+e[0],href:`#ej-${e[0]}-${e[1]}`,kind:`Ejercicio ${e[1]}`,raw:e[2].replace(/^\([^)]*\)\s*/,""),toks})});
   R.sort((a,b)=>b.s-a.s||a.tema-b.tema||(a.v||0)-(b.v||0)||(a.k||0)-(b.k||0));
   return R.slice(0,40);
 }
 function show(D,text){
   hits=search(D,text);sel=-1;q.setAttribute("aria-activedescendant","");
   if(!text.trim()){sr.hidden=true;q.setAttribute("aria-expanded","false");return}
-  sr.innerHTML=hits.length?`<p class="sh">${hits.length===40?"Los 40 primeros resultados":hits.length+(hits.length===1?" resultado":" resultados")}</p>`+hits.map((r,i)=>{const t=D.temas[r.tema];
+  sr.innerHTML=hits.length?`<p class="sh">${hits.length===40?"Los 40 primeros resultados":hits.length+(hits.length===1?" resultado":" resultados")}</p>`+hits.map((r,i)=>{const t=r.ej?{no:`Cap. ${r.ej}`,t:"Ejercicios de práctica",nv:1}:D.temas[r.tema];
     return `<a role="option" id="sr-${i}" href="${r.href}"><span class="w"><b>${t.no}</b> ${esc(t.t)}${r.v&&t.nv>1?` · Video ${r.v}`:""}${r.kind?` <em>${esc(r.kind)}</em>`:""}</span><span class="x">${r.kind==="Tema"?"":snippet(r.raw,r.toks)}</span></a>`}).join("")
     :`<p class="sh">No hay resultados para «${esc(text.trim())}».</p>`;
   sr.hidden=false;q.setAttribute("aria-expanded","true");mathIn(sr);

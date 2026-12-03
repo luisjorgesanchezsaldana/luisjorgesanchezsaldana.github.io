@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{}
+\input{../notas/preambulo}
+\input{ejercicios}
+\unidadejercicios{3}{Espacios cubrientes}
+
+\begin{document}
+\portadaejercicios
+
+\tema{Construcción de cubrientes}
+
+\begin{ejer}[Examen general 2025-2, problema 2; 2026-1, problema 4]
+Construye un cubriente de $S^1\vee S^1$ con tres hojas para demostrar que $\pi_1(S^1\vee S^1)$ no es abeliano.
+\end{ejer}
+
+\begin{ejer}[Examen general 2024-2, problema 3]
+Demuestra que el toro es un espacio cubriente de dos hojas de la botella de Klein.
+\end{ejer}
+
+\begin{ejer}[Examen general 2023-2, problema 5]
+Considera el cubriente cuyo espacio total es el de la Figura~1 y cuyo espacio base es la figura ocho de la Figura~2. Demuestra que dicho cubriente no es normal.
+
+% <figura cubriente-ocho>
+\begin{center}
+\input{figuras/cubriente-ocho.tikz}
+
+\small Figura 1: el cubriente.
+\end{center}
+% </figura>
+
+% <figura figura-ocho>
+\begin{center}
+\input{figuras/figura-ocho.tikz}
+
+\small Figura 2: la figura ocho.
+\end{center}
+% </figura>
+\end{ejer}
+
+\tema{Cubrientes universales}
+
+\begin{ejer}[Examen general 2022-2, problema 2]
+Sean $S$ la $2$-esfera y $T$ el $2$-toro. Calcula el grupo fundamental $G$ de $X:=S\vee T$, construye el cubriente universal $\tilde X\to X$ y describe la acción por transformaciones de cubierta de $G$ en $\tilde X$.
+\end{ejer}
+
+\begin{ejer}[Examen general 2026-1, problema 1]
+Construye un cubriente simplemente conexo del espacio $X\subseteq\mathbb R^3$ que es la unión de una esfera con un diámetro. Describe además el grupo fundamental de $X$ y la acción de $\pi_1(X)$ en dicho cubriente universal.
+\end{ejer}
+
+\begin{ejer}[Examen general 2024-1, problema 3]
+Demuestra que si $X$ y $Y$ son espacios arco-conexos, localmente arco-conexos y semilocalmente simplemente conexos, entonces $X\times Y$ también tiene estas tres propiedades.
+\end{ejer}
+
+\begin{ejer}[Examen general 2022-2, problema 1]
+Considera el subespacio $X$ de $\mathbb R^2$ que consiste de la unión de las circunferencias $S_n$ con centro en $(0,1/n)$ y radio $1/n$, para cada entero $n\ge1$. Este espacio se conoce como el \emph{arete hawaiano}.
+\begin{itemize}
+  \item[(a)] Sea $\gamma_n\colon[0,1]\to X$ el lazo dado por $\gamma_n(t):=\bigl(\tfrac1n\cos(2\pi t),\tfrac1n(1+\sin(2\pi t))\bigr)$. Demuestra que $\gamma_n$ representa un elemento no trivial en $\pi_1(X,\bar0)$.
+  \item[(b)] Concluye que el arete hawaiano no admite un cubriente simplemente conexo.
+\end{itemize}
+\end{ejer}
+
+\tema{Cubrientes y teoría de grupos}
+
+\begin{ejer}[Examen general 2025-1, problema 1]
+Demuestra, usando teoría de cubrientes, que un grupo es libre si y solo si actúa de manera libre en un árbol (un árbol es una gráfica conexa sin ciclos).
+\end{ejer}
+
+\begin{ejer}[Examen general 2026-2, problema 2]
+Usa la teoría de espacios cubrientes para demostrar que si $G$ es un grupo finitamente presentado y $H\le G$ es un subgrupo de índice finito, entonces $H$ también es finitamente presentado.
+\end{ejer}
+
+\end{document}
