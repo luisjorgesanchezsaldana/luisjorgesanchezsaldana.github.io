@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{p-H0JXU39sE}
+\input{preambulo}
+\unidad{4}{65} % unidad 4; primer enunciado: 4.65
+
+\title{Homología celular: la homología singular de un complejo CW}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=p-H0JXU39sE}{\guillemotleft{}Homología celular - la homología singular de un complejo CW\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se prueba un lema sobre la homología singular de los esqueletos de un complejo CW que prepara el camino para definir la homología celular.
+\normalsize
+
+\section*{Hacia la homología celular}
+
+En este video se comienza a preparar el camino para definir la \emph{homología celular}, un tipo de homología que solo se define para complejos CW. Lo que va a resultar es que sus grupos de homología son isomorfos a los grupos de homología singular; la diferencia es que la homología celular, al menos en teoría, debería ser más fácil de calcular. En este video todavía se habla de la homología singular de un complejo CW, y se enuncia un lema que servirá para definir la homología celular. El lema es cierto con cualquier anillo de coeficientes $R$.
+
+\begin{lema}\label{lema:esqueletos}
+Sea $X$ un complejo CW. Entonces:
+\begin{enumerate}
+\item[(a)] $\displaystyle H_k(X^n,X^{n-1})=\begin{cases}0 & \text{si } k\neq n,\\ \bigoplus_{n\text{-células}}R & \text{si } k=n.\end{cases}$
+\item[(b)] $H_k(X^n)=0$ si $k>n$.
+\item[(c)] La inclusión $i\colon X^n\hookrightarrow X$ induce isomorfismos $i_*\colon H_k(X^n)\to H_k(X)$ si $k<n$.
+\end{enumerate}
+\end{lema}
+
+En (a), $H_n(X^n,X^{n-1})$ es libre, con una copia de $R$ por cada $n$-célula de $X$: si $X$ tuviera tres $n$-células, este grupo sería $R\oplus R\oplus R$.
+
+El inciso (b) dice que los grupos de homología del $n$-esqueleto se anulan en las dimensiones arriba de la dimensión del esqueleto: por ejemplo, para el $2$-esqueleto, $H_3$, $H_4$, etcétera, son $0$. Esto es súper interesante, porque ya dice que si se tiene un complejo CW de dimensión $5$, sus grupos de homología se anulan de la dimensión $6$ en adelante. Esto es completamente diferente a lo que pasa con los grupos de homotopía (que todavía no se han definido), para los que esto no es cierto; por eso los grupos de homología son bastante más manejables.
+
+El inciso (c) dice que el $k$-ésimo grupo de homología está completamente determinado por los esqueletos de dimensión $k+1$, $k+2$, etcétera. En particular, si a un complejo CW se le pegan células de dimensión grande, los grupos de homología de dimensión pequeña no se alteran: por ejemplo, si se le adjunta una célula de dimensión $5$, el $H_3$ no se ve afectado.
+
+\begin{proof}
+(a) Se deja como ejercicio, que es bastante divertido, ver que $(X^n,X^{n-1})$ es una buena pareja (Definición~4.41): $X^{n-1}$ tiene una vecindad en $X^n$ que se retrae por deformación a $X^{n-1}$. Sabiendo eso, por la homología del cociente (Teorema~4.42),
+\[
+  H_k(X^n,X^{n-1})\cong\tilde H_k(X^n/X^{n-1}).
+\]
+Para el cociente, $X^n/X^{n-1}$ es una cuña de esferas de dimensión $n$, una por cada $n$-célula:
+\[
+  X^n/X^{n-1}=\bigvee_{n\text{-células}}S^n .
+\]
+Esto es esencialmente por cómo se definen los complejos CW: para pasar de $X^{n-1}$ a $X^n$ se adjuntan células de dimensión $n$, y al colapsar $X^{n-1}$ esas células quedan como esferitas, todas pegadas en el punto que proviene de $X^{n-1}$. Como ya se calculó la homología reducida de las esferas (Proposición~4.44) y la homología reducida de una cuña es la suma de las homologías de los espacios con los que se hace la cuña (Proposición~4.46),
+\[
+  \tilde H_k\Bigl(\bigvee_{n\text{-células}}S^n\Bigr)=\begin{cases}0 & \text{si } k\neq n,\\ \bigoplus_{n\text{-células}}R & \text{si } k=n,\end{cases}
+\]
+con un sumando por cada $n$-célula.
+
+(b) De la sucesión exacta larga de la pareja $(X^n,X^{n-1})$ se obtiene el fragmento
+\[
+  H_{k+1}(X^n,X^{n-1})\longrightarrow H_k(X^{n-1})\longrightarrow H_k(X^n)\longrightarrow H_k(X^n,X^{n-1}).
+\]
+Si $k\neq n$ y $k\neq n-1$, por el inciso (a) los grupos de los extremos son $0$, así que la flecha de en medio es un isomorfismo:
+\[
+  H_k(X^{n-1})\cong H_k(X^n).
+\]
+Así que si $k>n$, por inducción,
+\[
+  H_k(X^n)\cong H_k(X^{n-1})\cong H_k(X^{n-2})\cong\cdots\cong H_k(X^0)=0,
+\]
+porque $k>n\ge0$ y $X^0$ es un complejo de dimensión $0$.
+
+(c) Se demuestra cuando $X$ es de dimensión finita. Si $k<n$, se puede usar de nuevo el isomorfismo de (b), pero ahora subiendo la dimensión del esqueleto en vez de bajarla: como $k$ no es ni $n+1$ ni $n$,
+\[
+  H_k(X^n)\cong H_k(X^{n+1}),
+\]
+y así sucesivamente:
+\[
+  H_k(X^n)\cong H_k(X^{n+1})\cong\cdots\cong H_k(X^{n+m})\qquad\forall m\ge1 .
+\]
+Si $X$ es de dimensión finita, $X$ es igual a alguno de estos esqueletos, y por lo tanto $H_k(X^n)\cong H_k(X)$. Además, todos estos isomorfismos vienen dados por inclusiones, porque provienen de la función correspondiente en la sucesión exacta larga de la pareja.
+\end{proof}
+
+En el caso en que $X$ es de dimensión infinita hay que hacer bastante más trabajo; se deja pendiente para que la demostración no quede súper larga. En los videos siguientes se usará el lema incluso cuando $X$ no sea de dimensión finita.
+
+\end{document}
