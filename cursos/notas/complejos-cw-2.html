@@ -1,0 +1,88 @@
+<!-- Fragmento de las notas de complejos-cw-2. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.57 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.57.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=4xijQTOzFIM&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>Dimensión de un complejo CW</h4>
+<p>En el video anterior se vio la definición de complejo CW (Definición 4.56). En este video se ven los primeros ejemplos; concretamente, las gráficas y las esferas.</p>
+<div class="def"><b>Definición 4.57 (dimensión).</b> Si \(X\) es un complejo CW tal que \(X=X^n\) para algún \(n\), decimos que \(X\) es <i>de dimensión finita</i>, y su <i>dimensión</i> es
+\[
+  \dim(X)=\min\{n:\ X=X^n\}.
+\]</div>
+<p>Que \(X=X^n\) quiere decir que \(X\) se va construyendo con \(0\)-células, \(1\)-células, y así hasta pegar \(n\)-células, y ahí se detiene el procedimiento. Lo que hay que remarcar es que en la definición de complejo CW se dijo que se pega alguna cantidad de células, y esa cantidad puede ser \(0\): el conjunto de células que se pegan puede ser vacío. Entonces, aunque \(X=X^n\), no necesariamente \(X\) es de dimensión \(n\), porque también podría ser igual a su \((n-1)\)-esqueleto; la dimensión es el \(n\) más pequeño para el que ocurre esta igualdad.</p>
+<h4>Gráficas</h4>
+<p><i>Ejemplo.</i> Un complejo CW de dimensión \(1\) es lo que llamamos una <i>gráfica</i>.</p>
+<p>Hay que tener cuidado, porque en varias áreas de las matemáticas la palabra gráfica significa cosas diferentes: en una clase de teoría de gráficas podría ser un objeto completamente combinatorio. En esta serie de videos de topología algebraica, usualmente (aunque no siempre) una gráfica es un complejo CW de dimensión \(1\). Esto quiere decir que el complejo CW se construye en dos etapas: primero se pone una cantidad de \(0\)-células, y luego se pegan algunas \(1\)-células, entre dos puntos distintos, o con los dos extremos en el mismo punto, o varias entre los mismos puntos.</p>
+<figure>
+<svg viewBox="0 0 630 140" role="img" aria-label="una gráfica">
+<line class="f0" x1="280" y1="30" x2="340" y2="120"/>
+<line class="f0" x1="215" y1="110" x2="340" y2="120"/>
+<path class="f0" d="M340 120 C320 40 375 40 340 120" style="fill:none"/>
+<path class="f0" d="M340 120 C400 60 430 115 340 120" style="fill:none"/>
+<circle class="endpt" cx="235" cy="55" r="3.8"/>
+<circle class="endpt" cx="280" cy="30" r="3.8"/>
+<circle class="endpt" cx="340" cy="120" r="3.8"/>
+<circle class="endpt" cx="215" cy="110" r="3.8"/>
+</svg>
+<figcaption>Una gráfica: en verde, las \(0\)-células; en negro, las \(1\)-células.</figcaption>
+</figure>
+<p>Aunque estos espacios parezcan bastante sencillos, son muy interesantes; más adelante se calcularán su grupo fundamental y sus grupos de homología, y se pueden obtener resultados bien interesantes estudiándolos.</p>
+<h4>Esferas</h4>
+<p><i>Ejemplo.</i> La esfera \(S^n\) es un complejo CW. De hecho, hay varias formas de construir una esfera como complejo CW.</p>
+<ul>
+<li>\(X=S^0\). Aquí no hay pierde: solo hay una estructura CW. Como \(S^0\) son dos puntos, \(X^0=S^0\) y ya se obtuvo la esfera de dimensión \(0\).</li>
+<li>\(X=S^1\). Hay al menos dos formas de construirla. La primera: el \(0\)-esqueleto \(X^0\) es un punto, y se le pega una única \(1\)-célula, de la única forma en la que se puede pegar: los dos extremos van a la única \(0\)-célula. Así \(X^1=S^1\), con una \(0\)-célula y una \(1\)-célula.
+<p>La segunda: \(X^0\) son dos puntos (es decir, \(X^0=S^0\)) y se pegan dos \(1\)-células, cada una del primer punto al segundo. Otra vez \(X^1=S^1\), ahora con dos \(0\)-células y dos \(1\)-células. Así se tienen dos estructuras celulares diferentes para \(S^1\).</p>
+<p>En realidad hay infinitas formas: se puede tomar una cantidad arbitraria de \(0\)-células y unirlas una tras otra con \(1\)-células, y lo que se obtiene es una circunferencia.</p></li>
+</ul>
+<figure>
+<svg viewBox="0 0 630 160" role="img" aria-label="tres estructuras celulares para la circunferencia">
+<text class="dim" x="105" y="22" text-anchor="middle">una 0-célula, una 1-célula</text>
+<text class="dim" x="315" y="22" text-anchor="middle">dos 0-células, dos 1-células</text>
+<text class="dim" x="525" y="22" text-anchor="middle">seis de cada una</text>
+<circle class="f0" cx="105" cy="100" r="45" style="fill:none"/>
+<circle class="endpt" cx="105" cy="145" r="3.8"/>
+<circle class="f0" cx="315" cy="100" r="45" style="fill:none"/>
+<circle class="endpt" cx="270" cy="100" r="3.8"/>
+<circle class="endpt" cx="360" cy="100" r="3.8"/>
+<circle class="f0" cx="525" cy="100" r="45" style="fill:none"/>
+<circle class="endpt" cx="570" cy="100" r="3.8"/>
+<circle class="endpt" cx="547.5" cy="61" r="3.8"/>
+<circle class="endpt" cx="502.5" cy="61" r="3.8"/>
+<circle class="endpt" cx="480" cy="100" r="3.8"/>
+<circle class="endpt" cx="502.5" cy="139" r="3.8"/>
+<circle class="endpt" cx="547.5" cy="139" r="3.8"/>
+</svg>
+<figcaption>Tres estructuras celulares para \(S^1\).</figcaption>
+</figure>
+<ul>
+<li>\(X=S^2\). Una forma de obtenerla, como ya se hizo con \(S^0\) y \(S^1\): se comienza con una \(0\)-célula y se le pega una célula de dimensión \(2\). Queda como un globito, o como un costalito al que se le colapsa la entrada. Esta es una estructura celular para \(S^2\).
+<p>Otra estructura celular, que es bien interesante: se comienza con dos puntos (\(S^0\)) y se pegan dos \(1\)-células, con lo que primero se forma \(S^1\). Luego se pegan dos \(2\)-células, cada una como un disquito cuya frontera se pega con la identidad en esa circunferencia: una por arriba, como un gorrito, y otra por abajo. Aunque el dibujo no lo parezca, esto también es \(S^2\): si se mira desde la dirección adecuada, primero se pegan el polo norte y el polo sur, luego se forma el ecuador, luego se pega el hemisferio norte y luego el hemisferio sur.</p></li>
+</ul>
+<figure>
+<svg viewBox="0 0 630 165" role="img" aria-label="dos estructuras celulares para la 2-esfera">
+<text class="dim" x="180" y="22" text-anchor="middle">una 0-célula, una 2-célula</text>
+<text class="dim" x="450" y="22" text-anchor="middle">dos células de cada dimensión 0, 1, 2</text>
+<circle cx="180" cy="95" r="55" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<circle class="f1" cx="180" cy="95" r="55" style="fill:none"/>
+<path d="M125 95 A55 15 0 0 0 235 95" style="fill:none;stroke:var(--accent);stroke-width:1.25"/>
+<path d="M235 95 A55 15 0 0 0 125 95" style="fill:none;stroke:var(--accent);stroke-width:1.25;stroke-dasharray:5 4"/>
+<circle class="endpt" cx="180" cy="150" r="3.8"/>
+<circle cx="450" cy="95" r="55" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<circle class="f1" cx="450" cy="95" r="55" style="fill:none"/>
+<path class="f0" d="M395 95 A55 15 0 0 0 505 95" style="fill:none"/>
+<path class="f0" d="M505 95 A55 15 0 0 0 395 95" style="fill:none;stroke-dasharray:6 5"/>
+<circle class="endpt" cx="395" cy="95" r="3.8"/>
+<circle class="endpt" cx="505" cy="95" r="3.8"/>
+</svg>
+<figcaption>Dos estructuras celulares para \(S^2\). A la derecha, el ecuador (en negro) está formado por las dos \(1\)-células, y los hemisferios norte y sur son las dos \(2\)-células.</figcaption>
+</figure>
+<p>Así se pueden seguir formando las demás esferas. En general, \(S^n\) se puede obtener con una \(0\)-célula pegándole una \(n\)-célula (el dibujo se ve igual, porque no se puede dibujar en más dimensiones). También, de manera inductiva,
+\[
+  S^n=S^{n-1}\cup e^n\cup e^n,
+\]
+es decir, \(S^n\) se obtiene de \(S^{n-1}\) pegando dos células de dimensión \(n\).</p>
+<p>Así, espacios tan familiares como las gráficas o las esferas son complejos celulares: se pueden ir formando de manera inductiva pegando células de dimensiones \(0\), \(1\), y así hasta llegar a la dimensión de la esfera.</p>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/complejos-cw-2.tex">complejos-cw-2.tex</a>.</p>

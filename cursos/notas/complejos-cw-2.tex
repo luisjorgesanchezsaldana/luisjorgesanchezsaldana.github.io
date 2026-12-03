@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{4xijQTOzFIM}
+\input{preambulo}
+\unidad{4}{57} % unidad 4; primer enunciado: 4.57
+
+\title{Complejos CW: gráficas y esferas}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=4xijQTOzFIM}{\guillemotleft{}Complejos CW - ejemplos gráficas y esferas\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se define la dimensión de un complejo CW y se ven los primeros ejemplos: las gráficas y las esferas.
+\normalsize
+
+\section*{Dimensión de un complejo CW}
+
+En el video anterior se vio la definición de complejo CW (Definición~4.56). En este video se ven los primeros ejemplos; concretamente, las gráficas y las esferas.
+
+\begin{defn}[Dimensión]\label{defn:dimension-cw}
+Si $X$ es un complejo CW tal que $X=X^n$ para algún $n$, decimos que $X$ es \emph{de dimensión finita}, y su \emph{dimensión} es
+\[
+  \dim(X)=\min\{n:\ X=X^n\}.
+\]
+\end{defn}
+
+Que $X=X^n$ quiere decir que $X$ se va construyendo con $0$-células, $1$-células, y así hasta pegar $n$-células, y ahí se detiene el procedimiento. Lo que hay que remarcar es que en la definición de complejo CW se dijo que se pega alguna cantidad de células, y esa cantidad puede ser $0$: el conjunto de células que se pegan puede ser vacío. Entonces, aunque $X=X^n$, no necesariamente $X$ es de dimensión $n$, porque también podría ser igual a su $(n-1)$-esqueleto; la dimensión es el $n$ más pequeño para el que ocurre esta igualdad.
+
+\section*{Gráficas}
+
+\emph{Ejemplo.} Un complejo CW de dimensión $1$ es lo que llamamos una \emph{gráfica}.
+
+Hay que tener cuidado, porque en varias áreas de las matemáticas la palabra gráfica significa cosas diferentes: en una clase de teoría de gráficas podría ser un objeto completamente combinatorio. En esta serie de videos de topología algebraica, usualmente (aunque no siempre) una gráfica es un complejo CW de dimensión $1$. Esto quiere decir que el complejo CW se construye en dos etapas: primero se pone una cantidad de $0$-células, y luego se pegan algunas $1$-células, entre dos puntos distintos, o con los dos extremos en el mismo punto, o varias entre los mismos puntos.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\draw[thick] (280,30) -- (340,120);
+\draw[thick] (215,110) -- (340,120);
+\draw[thick] (340,120) .. controls (320,40) and (375,40) .. (340,120);
+\draw[thick] (340,120) .. controls (400,60) and (430,115) .. (340,120);
+\fill[extremo] (235,55) circle (3.5);
+\fill[extremo] (280,30) circle (3.5);
+\fill[extremo] (340,120) circle (3.5);
+\fill[extremo] (215,110) circle (3.5);
+\end{tikzpicture}
+
+\small Una gráfica: en verde, las $0$-células; en negro, las $1$-células.
+\end{center}
+
+Aunque estos espacios parezcan bastante sencillos, son muy interesantes; más adelante se calcularán su grupo fundamental y sus grupos de homología, y se pueden obtener resultados bien interesantes estudiándolos.
+
+\section*{Esferas}
+
+\emph{Ejemplo.} La esfera $S^n$ es un complejo CW. De hecho, hay varias formas de construir una esfera como complejo CW.
+
+\begin{itemize}
+\item $X=S^0$. Aquí no hay pierde: solo hay una estructura CW. Como $S^0$ son dos puntos, $X^0=S^0$ y ya se obtuvo la esfera de dimensión $0$.
+\item $X=S^1$. Hay al menos dos formas de construirla. La primera: el $0$-esqueleto $X^0$ es un punto, y se le pega una única $1$-célula, de la única forma en la que se puede pegar: los dos extremos van a la única $0$-célula. Así $X^1=S^1$, con una $0$-célula y una $1$-célula.
+
+La segunda: $X^0$ son dos puntos (es decir, $X^0=S^0$) y se pegan dos $1$-células, cada una del primer punto al segundo. Otra vez $X^1=S^1$, ahora con dos $0$-células y dos $1$-células. Así se tienen dos estructuras celulares diferentes para $S^1$.
+
+En realidad hay infinitas formas: se puede tomar una cantidad arbitraria de $0$-células y unirlas una tras otra con $1$-células, y lo que se obtiene es una circunferencia.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\node[font=\small,gray] at (105,20) {una $0$-célula, una $1$-célula};
+\node[font=\small,gray] at (315,20) {dos $0$-células, dos $1$-células};
+\node[font=\small,gray] at (525,20) {seis de cada una};
+\draw[thick] (105,100) circle (45);
+\fill[extremo] (105,145) circle (3.5);
+\draw[thick] (315,100) circle (45);
+\fill[extremo] (270,100) circle (3.5);
+\fill[extremo] (360,100) circle (3.5);
+\draw[thick] (525,100) circle (45);
+\foreach \a in {0,60,...,300} \fill[extremo] ([shift={(\a:45)}]525,100) circle (3.5);
+\end{tikzpicture}
+
+\small Tres estructuras celulares para $S^1$.
+\end{center}
+
+\begin{itemize}
+\item $X=S^2$. Una forma de obtenerla, como ya se hizo con $S^0$ y $S^1$: se comienza con una $0$-célula y se le pega una célula de dimensión $2$. Queda como un globito, o como un costalito al que se le colapsa la entrada. Esta es una estructura celular para $S^2$.
+
+Otra estructura celular, que es bien interesante: se comienza con dos puntos ($S^0$) y se pegan dos $1$-células, con lo que primero se forma $S^1$. Luego se pegan dos $2$-células, cada una como un disquito cuya frontera se pega con la identidad en esa circunferencia: una por arriba, como un gorrito, y otra por abajo. Aunque el dibujo no lo parezca, esto también es $S^2$: si se mira desde la dirección adecuada, primero se pegan el polo norte y el polo sur, luego se forma el ecuador, luego se pega el hemisferio norte y luego el hemisferio sur.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\node[font=\small,gray] at (180,20) {una $0$-célula, una $2$-célula};
+\node[font=\small,gray] at (450,20) {dos células de cada dimensión $0,1,2$};
+% una 0-célula y una 2-célula
+\fill[azul,opacity=.18] (180,95) circle (55);
+\draw[azul,thick] (180,95) circle (55);
+\draw[azul] (125,95) arc[start angle=180,end angle=360,x radius=55,y radius=15];
+\draw[azul,dashed] (235,95) arc[start angle=0,end angle=180,x radius=55,y radius=15];
+\fill[extremo] (180,150) circle (3.5);
+% S^0, dos 1-células, dos 2-células
+\fill[azul,opacity=.18] (450,95) circle (55);
+\draw[azul,thick] (450,95) circle (55);
+\draw[thick] (395,95) arc[start angle=180,end angle=360,x radius=55,y radius=15];
+\draw[thick,dashed] (505,95) arc[start angle=0,end angle=180,x radius=55,y radius=15];
+\fill[extremo] (395,95) circle (3.5);
+\fill[extremo] (505,95) circle (3.5);
+\end{tikzpicture}
+
+\small Dos estructuras celulares para $S^2$. A la derecha, el ecuador (en negro) está formado por las dos $1$-células, y los hemisferios norte y sur son las dos $2$-células.
+\end{center}
+
+Así se pueden seguir formando las demás esferas. En general, $S^n$ se puede obtener con una $0$-célula pegándole una $n$-célula (el dibujo se ve igual, porque no se puede dibujar en más dimensiones). También, de manera inductiva,
+\[
+  S^n=S^{n-1}\cup e^n\cup e^n,
+\]
+es decir, $S^n$ se obtiene de $S^{n-1}$ pegando dos células de dimensión $n$.
+
+Así, espacios tan familiares como las gráficas o las esferas son complejos celulares: se pueden ir formando de manera inductiva pegando células de dimensiones $0$, $1$, y así hasta llegar a la dimensión de la esfera.
+
+\end{document}
