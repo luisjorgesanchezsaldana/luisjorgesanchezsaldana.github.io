@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{mwo-21FJLDE}
+\input{preambulo}
+\unidad{4}{59} % unidad 4; primer enunciado: 4.59
+
+\title{Complejos CW: funciones características y subcomplejos}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=mwo-21FJLDE}{\guillemotleft{}Complejos CW - funciones características y subcomplejos\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se definen la función característica de una célula, los subcomplejos y las parejas CW, con ejemplos en las esferas y los espacios proyectivos.
+\normalsize
+
+\section*{Funciones de pegado y funciones características}
+
+Este video es de definiciones y algunos ejemplos, muy basado en los videos anteriores: se introduce más notación sobre complejos CW que será útil más adelante.
+
+Recordemos que $X^n$ se obtiene a partir de $X^{n-1}$ pegando discos (Definición~4.56):
+\[
+  X^n=\Bigl(X^{n-1}\sqcup\coprod_\beta D^n_\beta\Bigr)\Big/\!\sim .
+\]
+Hay que tener cuidado: la célula $e^n_\alpha$ es abierta y se encaja de manera homeomorfa en $X$, mientras que el disco $D^n_\alpha$ no necesariamente, porque en el cociente se hacen identificaciones con las funciones de pegado.
+
+\begin{defn}[Función de pegado y función característica]\label{defn:caracteristica}
+Sea $e^n_\alpha$ una $n$-célula del complejo CW $X$.
+\begin{enumerate}
+\item[(a)] La función $\varphi_\alpha\colon S^{n-1}\to X^{n-1}$ con la que se pega $e^n_\alpha$ es la \emph{función de pegado} de $e^n_\alpha$.
+\item[(b)] La composición
+\[
+  \Phi_\alpha\colon D^n_\alpha\lhook\joinrel\longrightarrow X^{n-1}\sqcup\coprod_\beta D^n_\beta\longrightarrow X^n\lhook\joinrel\longrightarrow X
+\]
+de la inclusión natural, la proyección al cociente y la inclusión de $X^n$ en $X$ es la \emph{función característica} de $e^n_\alpha$.
+\end{enumerate}
+\end{defn}
+
+La función característica sale del $n$-disco y cae en $X^n$, pero se piensa con codominio el complejo CW completo. También $e^n_\alpha\subseteq D^n_\alpha$ se encaja en $X$. La función característica $\Phi_\alpha$ no es un homeomorfismo en su imagen, porque se pueden estar identificando cosas en la frontera de $D^n_\alpha$; pero su restricción a $e^n_\alpha$ sí es un homeomorfismo en su imagen, porque no se identifica nada en el interior del disco, que es justamente la célula $e^n_\alpha$.
+
+\emph{Ejemplo.} Sea $S^2$ con la estructura celular de una $0$-célula y una $2$-célula $e^2$. La célula $e^2$ es un disquito abierto, que se encaja de manera homeomorfa en $S^2$: cubre toda la esfera salvo el punto, y al quitarle el punto a la esfera lo que queda es un disco abierto. La función característica $\Phi\colon D^2\to S^2$ manda el interior de $D^2$ homeomorfamente en la célula, pero toda la frontera $\partial D^2$ va a dar al punto. Así, $\Phi$ es un homeomorfismo en el interior de $D^2$, pero no en la frontera, que se colapsa a un solo punto.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\fill[azul,opacity=.18] (200,90) circle (50);
+\draw[extremo,thick] (200,90) circle (50);
+\node at (200,165) {$D^2$};
+\draw[gray,-{Stealth}] (270,90) -- (360,90);
+\node at (315,72) {$\Phi$};
+\fill[azul,opacity=.18] (440,90) circle (50);
+\draw[azul,thick] (440,90) circle (50);
+\draw[azul] (390,90) arc[start angle=180,end angle=0,x radius=50,y radius=13];
+\draw[azul,dashed] (490,90) arc[start angle=0,end angle=-180,x radius=50,y radius=13];
+\fill[extremo] (440,140) circle (3.5);
+\node at (440,165) {$S^2$};
+\end{tikzpicture}
+
+\small La función característica de la $2$-célula de $S^2=e^0\cup e^2$: el interior de $D^2$ va homeomorfamente a la célula y toda la frontera (en verde) va al punto.
+\end{center}
+
+Vale la pena pensar en más ejemplos de funciones características, por ejemplo con las otras estructuras celulares de la esfera, o con la estructura celular de los espacios proyectivos.
+
+\section*{Subcomplejos}
+
+Aquí ya se supone que $X$ tiene fija una estructura celular, porque las estructuras celulares no son únicas.
+
+\begin{defn}[Subcomplejo]\label{defn:subcomplejo}
+Un \emph{subcomplejo} del complejo CW $X$ es un subespacio \emph{cerrado} $A\subseteq X$ que es una unión de células de $X$.
+\end{defn}
+
+Es importante que el subespacio sea cerrado.
+
+\emph{Ejemplos.}
+\begin{itemize}
+\item Sea $S^n$ con la estructura celular de una $0$-célula y una $n$-célula. Los únicos subcomplejos son el punto, y el punto junto con la otra célula: los dos son cerrados y los dos son uniones de células.
+\item Sea $S^2$ con la estructura de dos $0$-células, dos $1$-células y dos $2$-células. Aquí hay más subcomplejos: el ecuador, que es $S^1$ con su estructura de dos $0$-células y dos $1$-células, es un subcomplejo de $S^2$. Con la otra estructura celular, $S^1$ no es un subcomplejo; por eso hay que fijar desde el principio una estructura celular en $X$ para hablar de sus subcomplejos. También $S^0$ es un subcomplejo, de $S^1$ y de $S^2$, porque es cerrado y es unión de células. En general, con la estructura celular construida de manera inductiva ($S^n=S^{n-1}\cup e^n\cup e^n$),
+\[
+  S^0\subseteq S^1\subseteq S^2\subseteq\cdots\subseteq S^n
+\]
+es una cadena de subcomplejos.
+\item Con la estructura celular de los espacios proyectivos, $\mathbb RP^n=\mathbb RP^{n-1}\cup e^n$ (no es la única, pero es la que se construyó). El subespacio $\mathbb RP^{n-1}$ es cerrado en $\mathbb RP^n$, porque proviene de identificar los puntos antípodas de la frontera de un disco, y es unión de células, pues $\mathbb RP^{n-1}=e^0\cup e^1\cup\cdots\cup e^{n-1}$. Así que $\mathbb RP^{n-1}$ es un subcomplejo de $\mathbb RP^n$, y como con las esferas,
+\[
+  \mathbb RP^0\subseteq\mathbb RP^1\subseteq\cdots\subseteq\mathbb RP^n .
+\]
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\fill[extremo] (70,90) circle (3.5);
+\fill[extremo] (130,90) circle (3.5);
+\node at (100,165) {$S^0$};
+\node at (195,90) {$\subseteq$};
+\draw[thick] (300,90) circle (45);
+\fill[extremo] (255,90) circle (3.5);
+\fill[extremo] (345,90) circle (3.5);
+\node at (300,165) {$S^1$};
+\node at (405,90) {$\subseteq$};
+\fill[azul,opacity=.18] (510,90) circle (50);
+\draw[azul,thick] (510,90) circle (50);
+\draw[thick] (460,90) arc[start angle=180,end angle=0,x radius=50,y radius=13];
+\draw[thick,dashed] (560,90) arc[start angle=0,end angle=-180,x radius=50,y radius=13];
+\fill[extremo] (460,90) circle (3.5);
+\fill[extremo] (560,90) circle (3.5);
+\node at (510,165) {$S^2$};
+\end{tikzpicture}
+
+\small $S^0\subseteq S^1\subseteq S^2$ como subcomplejos: en verde, las $0$-células; en negro, las $1$-células; en azul, las $2$-células.
+\end{center}
+
+\begin{defn}[Pareja CW]\label{defn:pareja-cw}
+Si $A\subseteq X$ es un subcomplejo del complejo CW $X$, a la pareja $(X,A)$ se le llama una \emph{pareja CW}.
+\end{defn}
+
+\end{document}

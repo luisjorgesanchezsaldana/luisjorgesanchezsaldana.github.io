@@ -1,0 +1,83 @@
+<!-- Fragmento de las notas de complejos-cw-4. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.59 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.59.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=mwo-21FJLDE&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>Funciones de pegado y funciones características</h4>
+<p>Este video es de definiciones y algunos ejemplos, muy basado en los videos anteriores: se introduce más notación sobre complejos CW que será útil más adelante.</p>
+<p>Recordemos que \(X^n\) se obtiene a partir de \(X^{n-1}\) pegando discos (Definición 4.56):
+\[
+  X^n=\Bigl(X^{n-1}\sqcup\coprod_\beta D^n_\beta\Bigr)\Big/\!\sim .
+\]
+Hay que tener cuidado: la célula \(e^n_\alpha\) es abierta y se encaja de manera homeomorfa en \(X\), mientras que el disco \(D^n_\alpha\) no necesariamente, porque en el cociente se hacen identificaciones con las funciones de pegado.</p>
+<div class="def"><b>Definición 4.59 (función de pegado y función característica).</b> Sea \(e^n_\alpha\) una \(n\)-célula del complejo CW \(X\).
+<ol style="list-style:none;padding-left:1.2em">
+<li>(a) La función \(\varphi_\alpha\colon S^{n-1}\to X^{n-1}\) con la que se pega \(e^n_\alpha\) es la <i>función de pegado</i> de \(e^n_\alpha\).</li>
+<li>(b) La composición
+\[
+  \Phi_\alpha\colon D^n_\alpha\hookrightarrow X^{n-1}\sqcup\coprod_\beta D^n_\beta\longrightarrow X^n\hookrightarrow X
+\]
+de la inclusión natural, la proyección al cociente y la inclusión de \(X^n\) en \(X\) es la <i>función característica</i> de \(e^n_\alpha\).</li>
+</ol></div>
+<p>La función característica sale del \(n\)-disco y cae en \(X^n\), pero se piensa con codominio el complejo CW completo. También \(e^n_\alpha\subseteq D^n_\alpha\) se encaja en \(X\). La función característica \(\Phi_\alpha\) no es un homeomorfismo en su imagen, porque se pueden estar identificando cosas en la frontera de \(D^n_\alpha\); pero su restricción a \(e^n_\alpha\) sí es un homeomorfismo en su imagen, porque no se identifica nada en el interior del disco, que es justamente la célula \(e^n_\alpha\).</p>
+<p><i>Ejemplo.</i> Sea \(S^2\) con la estructura celular de una \(0\)-célula y una \(2\)-célula \(e^2\). La célula \(e^2\) es un disquito abierto, que se encaja de manera homeomorfa en \(S^2\): cubre toda la esfera salvo el punto, y al quitarle el punto a la esfera lo que queda es un disco abierto. La función característica \(\Phi\colon D^2\to S^2\) manda el interior de \(D^2\) homeomorfamente en la célula, pero toda la frontera \(\partial D^2\) va a dar al punto. Así, \(\Phi\) es un homeomorfismo en el interior de \(D^2\), pero no en la frontera, que se colapsa a un solo punto.</p>
+<figure>
+<svg viewBox="0 0 630 180" role="img" aria-label="función característica de la 2-célula de la esfera">
+<defs><marker id="nbm-cw4" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+<circle cx="200" cy="90" r="50" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<circle class="end" cx="200" cy="90" r="50" style="fill:none"/>
+<text x="200" y="170" text-anchor="middle">D<tspan dy="-7" font-size="11">2</tspan></text>
+<line class="arr" x1="270" y1="90" x2="360" y2="90" marker-end="url(#nbm-cw4)"/>
+<text x="315" y="76" text-anchor="middle">Φ</text>
+<circle cx="440" cy="90" r="50" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<circle class="f1" cx="440" cy="90" r="50" style="fill:none"/>
+<path d="M390 90 A50 13 0 0 0 490 90" style="fill:none;stroke:var(--accent);stroke-width:1.25"/>
+<path d="M490 90 A50 13 0 0 0 390 90" style="fill:none;stroke:var(--accent);stroke-width:1.25;stroke-dasharray:5 4"/>
+<circle class="endpt" cx="440" cy="140" r="3.8"/>
+<text x="440" y="170" text-anchor="middle">S<tspan dy="-7" font-size="11">2</tspan></text>
+</svg>
+<figcaption>La función característica de la \(2\)-célula de \(S^2=e^0\cup e^2\): el interior de \(D^2\) va homeomorfamente a la célula y toda la frontera (en verde) va al punto.</figcaption>
+</figure>
+<p>Vale la pena pensar en más ejemplos de funciones características, por ejemplo con las otras estructuras celulares de la esfera, o con la estructura celular de los espacios proyectivos.</p>
+<h4>Subcomplejos</h4>
+<p>Aquí ya se supone que \(X\) tiene fija una estructura celular, porque las estructuras celulares no son únicas.</p>
+<div class="def"><b>Definición 4.60 (subcomplejo).</b> Un <i>subcomplejo</i> del complejo CW \(X\) es un subespacio <i>cerrado</i> \(A\subseteq X\) que es una unión de células de \(X\).</div>
+<p>Es importante que el subespacio sea cerrado.</p>
+<p><i>Ejemplos.</i></p>
+<ul>
+<li>Sea \(S^n\) con la estructura celular de una \(0\)-célula y una \(n\)-célula. Los únicos subcomplejos son el punto, y el punto junto con la otra célula: los dos son cerrados y los dos son uniones de células.</li>
+<li>Sea \(S^2\) con la estructura de dos \(0\)-células, dos \(1\)-células y dos \(2\)-células. Aquí hay más subcomplejos: el ecuador, que es \(S^1\) con su estructura de dos \(0\)-células y dos \(1\)-células, es un subcomplejo de \(S^2\). Con la otra estructura celular, \(S^1\) no es un subcomplejo; por eso hay que fijar desde el principio una estructura celular en \(X\) para hablar de sus subcomplejos. También \(S^0\) es un subcomplejo, de \(S^1\) y de \(S^2\), porque es cerrado y es unión de células. En general, con la estructura celular construida de manera inductiva (\(S^n=S^{n-1}\cup e^n\cup e^n\)),
+\[
+  S^0\subseteq S^1\subseteq S^2\subseteq\cdots\subseteq S^n
+\]
+es una cadena de subcomplejos.</li>
+<li>Con la estructura celular de los espacios proyectivos, \(\mathbb RP^n=\mathbb RP^{n-1}\cup e^n\) (no es la única, pero es la que se construyó). El subespacio \(\mathbb RP^{n-1}\) es cerrado en \(\mathbb RP^n\), porque proviene de identificar los puntos antípodas de la frontera de un disco, y es unión de células, pues \(\mathbb RP^{n-1}=e^0\cup e^1\cup\cdots\cup e^{n-1}\). Así que \(\mathbb RP^{n-1}\) es un subcomplejo de \(\mathbb RP^n\), y como con las esferas,
+\[
+  \mathbb RP^0\subseteq\mathbb RP^1\subseteq\cdots\subseteq\mathbb RP^n .
+\]</li>
+</ul>
+<figure>
+<svg viewBox="0 0 630 180" role="img" aria-label="S0 contenida en S1 contenida en S2 como subcomplejos">
+<circle class="endpt" cx="70" cy="90" r="3.8"/>
+<circle class="endpt" cx="130" cy="90" r="3.8"/>
+<text x="100" y="170" text-anchor="middle">S<tspan dy="-7" font-size="11">0</tspan></text>
+<text x="195" y="96" text-anchor="middle" style="font-style:normal">⊆</text>
+<circle class="f0" cx="300" cy="90" r="45" style="fill:none"/>
+<circle class="endpt" cx="255" cy="90" r="3.8"/>
+<circle class="endpt" cx="345" cy="90" r="3.8"/>
+<text x="300" y="170" text-anchor="middle">S<tspan dy="-7" font-size="11">1</tspan></text>
+<text x="405" y="96" text-anchor="middle" style="font-style:normal">⊆</text>
+<circle cx="510" cy="90" r="50" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<circle class="f1" cx="510" cy="90" r="50" style="fill:none"/>
+<path class="f0" d="M460 90 A50 13 0 0 0 560 90" style="fill:none"/>
+<path class="f0" d="M560 90 A50 13 0 0 0 460 90" style="fill:none;stroke-dasharray:6 5"/>
+<circle class="endpt" cx="460" cy="90" r="3.8"/>
+<circle class="endpt" cx="560" cy="90" r="3.8"/>
+<text x="510" y="170" text-anchor="middle">S<tspan dy="-7" font-size="11">2</tspan></text>
+</svg>
+<figcaption>\(S^0\subseteq S^1\subseteq S^2\) como subcomplejos: en verde, las \(0\)-células; en negro, las \(1\)-células; en azul, las \(2\)-células.</figcaption>
+</figure>
+<div class="def"><b>Definición 4.61 (pareja CW).</b> Si \(A\subseteq X\) es un subcomplejo del complejo CW \(X\), a la pareja \((X,A)\) se le llama una <i>pareja CW</i>.</div>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/complejos-cw-4.tex">complejos-cw-4.tex</a>.</p>
