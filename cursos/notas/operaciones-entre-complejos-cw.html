@@ -1,0 +1,71 @@
+<!-- Fragmento de las notas de operaciones-entre-complejos-cw. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.62 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.62.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=5EsGUgf5wVY&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>Productos de complejos CW</h4>
+<p>En este video se ilustra, sin dar una prueba completamente rigurosa, que el producto de complejos CW es un complejo CW, al menos cuando los factores tienen a lo más una cantidad numerable de células. Si tienen más que una cantidad numerable de células, el producto sigue siendo un espacio topológico, pero su topología podría diferir de la de complejo CW; ese caso se va a ignorar, porque prácticamente no habrá ejemplos de ese estilo.</p>
+<div class="thm"><b>Proposición 4.62.</b> <i>Si \(X\) y \(Y\) son complejos CW con a lo más una cantidad numerable de células, entonces \(X\times Y\) es un complejo CW.</i></div>
+<p>No se dan todos los detalles; solo se dice quiénes son las células del producto. La primera observación es que
+\[
+  D^n\times D^m\cong D^{n+m},
+\]
+y en consecuencia lo mismo pasa con los discos abiertos:
+\[
+  e^n\times e^m\cong e^{n+m}.
+\]
+Las células de \(X\times Y\) son los productos
+\[
+  e^n_\alpha\times e^m_\beta,
+\]
+donde \(e^n_\alpha\) es una célula de \(X\) y \(e^m_\beta\) es una célula de \(Y\); no es difícil verificar que esto da una estructura celular. Por ejemplo:</p>
+<ul>
+<li>las \(0\)-células del producto son de la forma \(e^0_\alpha\times e^0_\beta\), porque la única forma en que el producto de dos células tenga dimensión \(0\) es que las dos sean \(0\)-células;</li>
+<li>las \(1\)-células son de la forma \(e^0_\alpha\times e^1_\beta\) o \(e^1_\alpha\times e^0_\beta\);</li>
+<li>para las \(2\)-células hay tres opciones: \(e^2_\alpha\times e^0_\beta\), \(e^1_\alpha\times e^1_\beta\) y \(e^0_\alpha\times e^2_\beta\).</li>
+</ul>
+<p>El asunto es jugar con las dimensiones para que sumen la dimensión que se busca; así se van formando las células del producto.</p>
+<h4>Ejemplo: el toro</h4>
+<p>Consideremos \(S^1\) con la estructura celular que solo tiene dos células, una \(0\)-célula y una \(1\)-célula, y el \(2\)-toro
+\[
+  T=S^1_a\times S^1_b,
+\]
+que gráficamente es la superficie de una dona. Como es el producto de dos complejos CW, el toro es un complejo CW, y la estructura celular de los factores da origen a una en el toro. Llamemos \(e^0_a\) y \(e^1_a\) a las células del círculo \(a\), y \(e^0_b\) y \(e^1_b\) a las del círculo \(b\). Entonces las células de \(T\) son:</p>
+<ul>
+<li>\(0\)-células: \(e^0_a\times e^0_b\);</li>
+<li>\(1\)-células: \(e^0_a\times e^1_b\) y \(e^1_a\times e^0_b\);</li>
+<li>\(2\)-células: \(e^1_a\times e^1_b\), que es la única forma de obtener una célula de dimensión \(2\), porque los factores tienen a lo más \(1\)-células.</li>
+</ul>
+<p>Así se tiene una estructura celular para el toro con una \(0\)-célula, dos \(1\)-células y una \(2\)-célula. En el toro se ve así: la \(0\)-célula es un punto, una \(1\)-célula es un círculo que rodea el brazo del toro y la otra es un círculo que le da la vuelta al toro; la \(2\)-célula termina de pegarse sobre eso.</p>
+<p>También se puede dibujar el toro como ya se sabe: como el cociente de un cuadrado identificando los lados opuestos. Los dos lados horizontales se identifican y forman una \(1\)-célula; los dos verticales se identifican y forman la otra; la única \(2\)-célula es el cuadradito de en medio, y después de hacer el cociente todos los vértices, que son las \(0\)-células, se identifican en uno solo. Esta estructura celular es precisamente la del producto.</p>
+<figure>
+<svg viewBox="0 0 630 185" role="img" aria-label="estructura celular del toro y el toro como cuadrado con lados opuestos identificados">
+<defs><marker id="nbm-prod" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--fg)"/></marker></defs>
+<path d="M20 90 A110 55 0 1 0 240 90 A110 55 0 1 0 20 90 Z M95 90 Q130 70 165 90 Q130 104.3 95 90 Z" style="fill:var(--accent);opacity:.18;stroke:none;fill-rule:evenodd"/>
+<ellipse class="f1" cx="130" cy="90" rx="110" ry="55" style="fill:none"/>
+<path class="f1" d="M80 82 Q130 112 180 82" style="fill:none;stroke-width:1.5"/>
+<path class="f1" d="M95 90 Q130 70 165 90" style="fill:none;stroke-width:1.5"/>
+<ellipse class="f0" cx="130" cy="90" rx="80" ry="32" style="fill:none"/>
+<ellipse class="f0" cx="130" cy="122" rx="10" ry="23" style="fill:none"/>
+<circle class="endpt" cx="140" cy="122" r="3.8"/>
+<rect x="390" y="30" width="120" height="120" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<line class="f0" x1="390" y1="150" x2="510" y2="150"/>
+<line class="f0" x1="390" y1="30" x2="510" y2="30"/>
+<line class="f0" x1="390" y1="150" x2="390" y2="30"/>
+<line class="f0" x1="510" y1="150" x2="510" y2="30"/>
+<line x1="440" y1="150" x2="456" y2="150" style="stroke:none" marker-end="url(#nbm-prod)"/>
+<line x1="440" y1="30" x2="456" y2="30" style="stroke:none" marker-end="url(#nbm-prod)"/>
+<line x1="390" y1="100" x2="390" y2="84" style="stroke:none" marker-end="url(#nbm-prod)"/>
+<line x1="510" y1="100" x2="510" y2="84" style="stroke:none" marker-end="url(#nbm-prod)"/>
+<circle class="endpt" cx="390" cy="30" r="3.8"/><circle class="endpt" cx="510" cy="30" r="3.8"/>
+<circle class="endpt" cx="390" cy="150" r="3.8"/><circle class="endpt" cx="510" cy="150" r="3.8"/>
+<text x="450" y="175" text-anchor="middle">a</text>
+<text x="450" y="18" text-anchor="middle">a</text>
+<text x="372" y="95" text-anchor="middle">b</text>
+<text x="528" y="95" text-anchor="middle">b</text>
+</svg>
+<figcaption>La estructura celular de \(T=S^1\times S^1\): en verde, la \(0\)-célula; en negro, las dos \(1\)-células; en azul, la \(2\)-célula. A la derecha, el toro como cuadrado con los lados opuestos identificados.</figcaption>
+</figure>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/operaciones-entre-complejos-cw.tex">operaciones-entre-complejos-cw.tex</a>.</p>

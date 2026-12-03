@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{5EsGUgf5wVY}
+\input{preambulo}
+\unidad{4}{62} % unidad 4; primer enunciado: 4.62
+
+\title{Operaciones entre complejos CW: productos}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=5EsGUgf5wVY}{\guillemotleft{}Complejos CW - productos\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se ilustra que el producto de dos complejos CW con a lo más una cantidad numerable de células es un complejo CW, y se describe la estructura celular del toro.
+\normalsize
+
+\section*{Productos de complejos CW}
+
+En este video se ilustra, sin dar una prueba completamente rigurosa, que el producto de complejos CW es un complejo CW, al menos cuando los factores tienen a lo más una cantidad numerable de células. Si tienen más que una cantidad numerable de células, el producto sigue siendo un espacio topológico, pero su topología podría diferir de la de complejo CW; ese caso se va a ignorar, porque prácticamente no habrá ejemplos de ese estilo.
+
+\begin{prop}\label{prop:producto-cw}
+Si $X$ y $Y$ son complejos CW con a lo más una cantidad numerable de células, entonces $X\times Y$ es un complejo CW.
+\end{prop}
+
+No se dan todos los detalles; solo se dice quiénes son las células del producto. La primera observación es que
+\[
+  D^n\times D^m\cong D^{n+m},
+\]
+y en consecuencia lo mismo pasa con los discos abiertos:
+\[
+  e^n\times e^m\cong e^{n+m}.
+\]
+Las células de $X\times Y$ son los productos
+\[
+  e^n_\alpha\times e^m_\beta,
+\]
+donde $e^n_\alpha$ es una célula de $X$ y $e^m_\beta$ es una célula de $Y$; no es difícil verificar que esto da una estructura celular. Por ejemplo:
+\begin{itemize}
+\item las $0$-células del producto son de la forma $e^0_\alpha\times e^0_\beta$, porque la única forma en que el producto de dos células tenga dimensión $0$ es que las dos sean $0$-células;
+\item las $1$-células son de la forma $e^0_\alpha\times e^1_\beta$ o $e^1_\alpha\times e^0_\beta$;
+\item para las $2$-células hay tres opciones: $e^2_\alpha\times e^0_\beta$, $e^1_\alpha\times e^1_\beta$ y $e^0_\alpha\times e^2_\beta$.
+\end{itemize}
+El asunto es jugar con las dimensiones para que sumen la dimensión que se busca; así se van formando las células del producto.
+
+\section*{Ejemplo: el toro}
+
+Consideremos $S^1$ con la estructura celular que solo tiene dos células, una $0$-célula y una $1$-célula, y el $2$-toro
+\[
+  T=S^1_a\times S^1_b,
+\]
+que gráficamente es la superficie de una dona. Como es el producto de dos complejos CW, el toro es un complejo CW, y la estructura celular de los factores da origen a una en el toro. Llamemos $e^0_a$ y $e^1_a$ a las células del círculo $a$, y $e^0_b$ y $e^1_b$ a las del círculo $b$. Entonces las células de $T$ son:
+\begin{itemize}
+\item $0$-células: $e^0_a\times e^0_b$;
+\item $1$-células: $e^0_a\times e^1_b$ y $e^1_a\times e^0_b$;
+\item $2$-células: $e^1_a\times e^1_b$, que es la única forma de obtener una célula de dimensión $2$, porque los factores tienen a lo más $1$-células.
+\end{itemize}
+Así se tiene una estructura celular para el toro con una $0$-célula, dos $1$-células y una $2$-célula. En el toro se ve así: la $0$-célula es un punto, una $1$-célula es un círculo que rodea el brazo del toro y la otra es un círculo que le da la vuelta al toro; la $2$-célula termina de pegarse sobre eso.
+
+También se puede dibujar el toro como ya se sabe: como el cociente de un cuadrado identificando los lados opuestos. Los dos lados horizontales se identifican y forman una $1$-célula; los dos verticales se identifican y forman la otra; la única $2$-célula es el cuadradito de en medio, y después de hacer el cociente todos los vértices, que son las $0$-células, se identifican en uno solo. Esta estructura celular es precisamente la del producto.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+% toro
+\fill[azul,opacity=.18] (130,90) ellipse (110 and 55);
+\draw[azul,thick] (130,90) ellipse (110 and 55);
+\fill[white] (95,90) .. controls (118.3,76.7) and (141.7,76.7) .. (165,90) .. controls (141.7,99.5) and (118.3,99.5) .. (95,90);
+\draw[azul,thick] (80,82) .. controls (113.3,102) and (146.7,102) .. (180,82);
+\draw[azul,thick] (95,90) .. controls (118.3,76.7) and (141.7,76.7) .. (165,90);
+\draw[thick] (130,90) ellipse (80 and 32);
+\draw[thick] (130,122) ellipse (10 and 23);
+\fill[extremo] (140,122) circle (3.5);
+% cuadrado
+\fill[azul,opacity=.18] (390,30) rectangle (510,150);
+\draw[thick,-{Stealth}] (390,150) -- (455,150);
+\draw[thick] (450,150) -- (510,150);
+\draw[thick,-{Stealth}] (390,30) -- (455,30);
+\draw[thick] (450,30) -- (510,30);
+\draw[thick,-{Stealth}] (390,150) -- (390,85);
+\draw[thick] (390,90) -- (390,30);
+\draw[thick,-{Stealth}] (510,150) -- (510,85);
+\draw[thick] (510,90) -- (510,30);
+\foreach \p in {(390,30),(510,30),(390,150),(510,150)} \fill[extremo] \p circle (3.5);
+\node at (450,170) {$a$};
+\node at (450,12) {$a$};
+\node at (372,90) {$b$};
+\node at (528,90) {$b$};
+\end{tikzpicture}
+
+\small La estructura celular de $T=S^1\times S^1$: en verde, la $0$-célula; en negro, las dos $1$-células; en azul, la $2$-célula. A la derecha, el toro como cuadrado con los lados opuestos identificados.
+\end{center}
+
+\end{document}
