@@ -1,0 +1,65 @@
+<!-- Fragmento de las notas de caracteristica-de-euler. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.73 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.73.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=iAXbPUpurPg&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>La característica de Euler</h4>
+<p>En este video se continúa estudiando la homología celular, ahora para hablar de la característica de Euler. Tal vez hayan escuchado de la característica de Euler por la famosa fórmula de vértices menos aristas más caras; aquí se hace exactamente lo mismo, pero con complejos CW, sumando y restando de manera alternada el número de células de cada dimensión.</p>
+<p>Sea \(Y\) un complejo CW finito, es decir, con un número finito de células (el número total de células es finito). En particular, \(Y\) es un espacio compacto. A lo largo de todo el video se toman coeficientes en los enteros, \(R=\mathbb Z\). (Se usa la letra \(Y\) para el complejo CW porque la letra griega \(\chi\) es difícil de distinguir de la \(X\).)</p>
+<div class="def"><b>Definición 4.73 (característica de Euler).</b>
+Sea \(Y\) un complejo CW finito. La <i>característica de Euler</i> de \(Y\) es
+\[
+  \chi(Y)=(\#\,0\text{-células})-(\#\,1\text{-células})+(\#\,2\text{-células})-\cdots
+\]
+</div>
+<p>Como \(Y\) tiene un número finito de células, esta suma alternada termina en algún momento: es una suma finita.</p>
+<div class="thm"><b>Teorema 4.74.</b> <i>Si \(Y'\simeq Y\) y \(Y'\) también es un complejo CW finito, entonces \(\chi(Y')=\chi(Y)\).</i></div>
+<p>Este es un teorema altamente no trivial, y se demuestra usando homología celular. Una de sus implicaciones es que la característica de Euler no depende de la estructura CW que uno tome en \(Y\): si se toman dos estructuras celulares distintas en \(Y\), la identidad es una equivalencia homotópica entre ellas, así que tienen la misma característica de Euler, a pesar de que pueden tener un número diferente de células. De alguna manera, la suma alternada elimina todas las diferencias posibles.</p>
+<p>Para demostrar este teorema se demuestra otro. Como \(Y\) es finito, el grupo de homología \(H_n(Y)\) (con coeficientes enteros) es finitamente generado para toda \(n\), como se observó después de definir la homología celular (Corolario 4.69). Además es abeliano, así que por el teorema de clasificación de grupos abelianos finitamente generados,
+\[
+  H_n(Y)\cong\mathbb Z^r\oplus(\text{finito}),
+\]</p>
+<p>es decir, \(\mathbb Z^r\) más un grupo abeliano finito. Al exponente \(r\) se le llama el <i>rango</i> del grupo de homología, \(\operatorname{ran}H_n(Y)=r\). En general, el rango de un grupo abeliano finitamente generado es el número de sumandos \(\mathbb Z\) que aparecen en su descomposición.</p>
+<h4>La característica de Euler y la homología</h4>
+<div class="thm"><b>Teorema 4.75.</b> <i>Si \(Y\) es un complejo CW finito,
+\[
+  \chi(Y)=\sum_n(-1)^n\operatorname{ran}H_n(Y).
+\]</i></div>
+<p>Una vez demostrado esto, el Teorema 4.74 es una consecuencia inmediata: la característica de Euler se puede calcular directamente de los grupos de homología, y si \(Y'\) es homotópicamente equivalente a \(Y\), sus grupos de homología son isomorfos, así que la suma alternada coincide para ambos espacios.</p>
+<p><i>Demostración.</i> La demostración es un asunto puramente algebraico: solo tiene que ver con complejos de cadenas, nada de topología. Sea
+\[
+  0\longrightarrow C_k\xrightarrow{\ d_k\ }C_{k-1}\xrightarrow{\ d_{k-1}\ }\cdots\longrightarrow C_1\xrightarrow{\ d_1\ }C_0\longrightarrow0
+\]</p>
+<p>el complejo de cadenas celular de \(Y\), y como es usual, sean \(Z_n=\ker d_n\) los ciclos, \(B_n=\operatorname{Im}d_{n+1}\) las fronteras y \(H_n=Z_n/B_n\) los grupos de homología (se denotan simplemente \(H_n\) para ahorrar un poquito de tinta y espacio). Se tienen las sucesiones exactas cortas
+\[
+  \begin{array}{l}
+  0\longrightarrow Z_n\longrightarrow C_n\longrightarrow B_{n-1}\longrightarrow0,\\[2pt]
+  0\longrightarrow B_n\longrightarrow Z_n\longrightarrow H_n\longrightarrow0 .
+\end{array}
+\]</p>
+<p>En la primera, el cociente de \(C_n\) entre el kernel de \(d_n\) es la imagen de \(d_n\), que es \(B_{n-1}\); en la segunda, el cociente de los ciclos entre las fronteras es, por definición, \(H_n\). Siempre que se tiene una sucesión exacta corta de grupos abelianos, el rango del de en medio es la suma de los rangos de los de los extremos; ese es un ejercicio sencillito que se deja al lector. Entonces
+\[
+  \operatorname{ran}C_n=\operatorname{ran}Z_n+\operatorname{ran}B_{n-1},\qquad\operatorname{ran}Z_n=\operatorname{ran}B_n+\operatorname{ran}H_n .
+\]</p>
+<p>Sustituyendo la segunda igualdad en la primera y multiplicando por \((-1)^n\) ambos lados,
+\[
+  (-1)^n\operatorname{ran}C_n=(-1)^n\bigl(\operatorname{ran}B_n+\operatorname{ran}H_n+\operatorname{ran}B_{n-1}\bigr).
+\]</p>
+<p>Al sumar sobre todas las \(n\), los términos con los rangos de las fronteras se cancelan, y se obtiene
+\[
+  \sum_n(-1)^n\operatorname{ran}C_n=\sum_n(-1)^n\operatorname{ran}H_n .
+\]</p>
+<p>Lo último que hay que observar es que \(C_n\), el \(n\)-ésimo grupo del complejo de cadenas celular, es una suma de copias de \(\mathbb Z\), tantas como \(n\)-células tiene \(Y\); es decir, \(\operatorname{ran}C_n\) es el número de \(n\)-células de \(Y\). Con esto termina la demostración.</p>
+<h4>Superficies</h4>
+<p>Así, la característica de Euler es un invariante homotópico de los complejos CW finitos (o compactos). Por ejemplo, la característica de Euler de una superficie se puede calcular muy fácilmente, ya sea con la homología o con la estructura celular dada por un polígono. Si \(S_g=T\#\cdots\#T\) es la superficie de género \(g\), la suma conexa de \(g\) toros, entonces
+\[
+  \chi(S_g)=2-2g .
+\]</p>
+<p>De una manera un tanto artificial, un poco forzada, con esto se puede mostrar que dos superficies de género distinto no son ni siquiera homotópicamente equivalentes. Eso se pudo haber demostrado de otras formas, pero también se puede con la característica de Euler.</p>
+
+<div class="erratas"><h4>Observaciones y erratas del video</h4><ul>
+  <li><a href="https://www.youtube.com/watch?v=iAXbPUpurPg&amp;t=353" target="_blank" rel="noopener">5:53</a> Al sumar sobre todas las \(n\) se pasa directamente a \(\sum_n(-1)^n\operatorname{ran}C_n=\sum_n(-1)^n\operatorname{ran}H_n\); falta decir que los términos con los rangos de las fronteras \(B_n\) se cancelan entre sí al sumar.</li>
+  <li><a href="https://www.youtube.com/watch?v=iAXbPUpurPg&amp;t=426" target="_blank" rel="noopener">7:06</a> En el pizarrón se escribe \(T=T\#\cdots\#T\), pero debe decir \(S_g=T\#\cdots\#T\) (la suma conexa de \(g\) toros).</li>
+</ul></div>
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/caracteristica-de-euler.tex">caracteristica-de-euler.tex</a>.</p>
