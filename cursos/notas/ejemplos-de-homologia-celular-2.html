@@ -1,0 +1,120 @@
+<!-- Fragmento de las notas de ejemplos-de-homologia-celular-2. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.73 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.73.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=c0MDI5Woj_E&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>Superficies orientables</h4>
+<p>En este video se continúa con ejemplos de cálculos con homología celular; en esta ocasión, de superficies.</p>
+<p>Recordemos rápidamente que cualquier superficie orientable, compacta y sin frontera es una de las siguientes: la esfera, el toro (la superficie de una dona) o una suma conexa de toros. Para hacer la suma conexa de dos toros, esencialmente se toma un toro y se le quita un disquito, se toma otro toro y también se le quita un disquito, y luego se pegan a través de los círculos frontera. Así se sigue: después viene el \(3\)-toro, y así sucesivamente.</p>
+<p>La homología de la esfera ya se conoce, y calcularla con el complejo de cadenas celular también es muy sencillo, aunque es algo tramposo, porque para definir el complejo de cadenas celular tuvimos que haber calculado la homología de la esfera.</p>
+<p>El toro \(T\) se obtiene de un cuadrado, con todo y su relleno, pegando cada lado con su lado paralelo siguiendo la misma orientación. Al pegar los lados verticales se obtiene un cilindro, y al pegar después los círculos de los extremos del cilindro se obtiene el toro.</p>
+<p>La suma conexa de dos toros también se puede obtener como cociente de un polígono. Se toman dos toros, cada uno como un cuadrado con sus lados identificados; a cada uno se le quita el interior de un disquito en una esquina (los discos no tienen que ser redondos, porque somos topólogos) y se recortan esas esquinas. Al pegar los dos cuadrados recortados a lo largo de los lados que quedaron en las esquinas se obtiene un octágono. Los lados del octágono que vienen de un toro se pegan entre sí, y los que vienen del otro toro, entre sí; es súper importante fijarse en qué dirección se pega cada lado, siguiendo cómo se pegaban en los cuadrados. Además, si uno hace el ejercicio mental de pegar el octágono así, todos los vértices se convierten en uno solo. Recordemos que el octágono está todo relleno.</p>
+<p>Así se obtiene una estructura celular para la suma conexa de dos toros con una \(0\)-célula (el vértice, al que se pegan todos los vértices del octágono), cuatro \(1\)-células (una por cada par de lados que se identifican) y una \(2\)-célula (el interior del octágono). Uno puede seguir jugando este juego: en general, la suma conexa de \(n\) toros se puede obtener como cociente de un polígono; esto queda como ejercicio.</p>
+<figure>
+<svg viewBox="0 0 630 200" role="img" aria-label="el toro como cociente de un cuadrado y la suma conexa de dos toros como cociente de un octágono">
+<defs><marker id="nbm-superficies" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+<rect x="40" y="30" width="110" height="110" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<polygon points="354,22.2 406,22.2 442.8,59 442.8,111 406,147.8 354,147.8 317.2,111 317.2,59" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<line class="f0" x1="40" y1="140" x2="101.6" y2="140" marker-end="url(#nbm-superficies)"/>
+<line class="f0" x1="101.6" y1="140" x2="150" y2="140"/>
+<text x="95" y="158" text-anchor="middle" font-style="italic">a</text>
+<line class="f0" x1="40" y1="30" x2="101.6" y2="30" marker-end="url(#nbm-superficies)"/>
+<line class="f0" x1="101.6" y1="30" x2="150" y2="30"/>
+<text x="95" y="18" text-anchor="middle" font-style="italic">a</text>
+<line class="f0" x1="40" y1="140" x2="40" y2="78.4" marker-end="url(#nbm-superficies)"/>
+<line class="f0" x1="40" y1="78.4" x2="40" y2="30"/>
+<text x="26" y="85" text-anchor="middle" font-style="italic">b</text>
+<line class="f0" x1="150" y1="140" x2="150" y2="78.4" marker-end="url(#nbm-superficies)"/>
+<line class="f0" x1="150" y1="78.4" x2="150" y2="30"/>
+<text x="164" y="85" text-anchor="middle" font-style="italic">b</text>
+<line class="f0" x1="354" y1="22.2" x2="383.1" y2="22.2" marker-end="url(#nbm-superficies)"/>
+<line class="f0" x1="383.1" y1="22.2" x2="406" y2="22.2"/>
+<text x="380" y="11.2" text-anchor="middle" font-style="italic">a<tspan dy="4" font-size="11">1</tspan></text>
+<line class="f0" x1="406" y1="22.2" x2="426.6" y2="42.8" marker-end="url(#nbm-superficies)"/>
+<line class="f0" x1="426.6" y1="42.8" x2="442.8" y2="59"/>
+<text x="435" y="34" text-anchor="middle" font-style="italic">b<tspan dy="4" font-size="11">1</tspan></text>
+<line class="f0" x1="442.8" y1="111" x2="442.8" y2="81.9" marker-end="url(#nbm-superficies)"/>
+<line class="f0" x1="442.8" y1="81.9" x2="442.8" y2="59"/>
+<text x="457.8" y="89" text-anchor="middle" font-style="italic">a<tspan dy="4" font-size="11">1</tspan></text>
+<line class="f0" x1="406" y1="147.8" x2="426.6" y2="127.2" marker-end="url(#nbm-superficies)"/>
+<line class="f0" x1="426.6" y1="127.2" x2="442.8" y2="111"/>
+<text x="435" y="144" text-anchor="middle" font-style="italic">b<tspan dy="4" font-size="11">1</tspan></text>
+<line class="f0" x1="406" y1="147.8" x2="376.9" y2="147.8" marker-end="url(#nbm-superficies)"/>
+<line class="f0" x1="376.9" y1="147.8" x2="354" y2="147.8"/>
+<text x="380" y="166.8" text-anchor="middle" font-style="italic">a<tspan dy="4" font-size="11">2</tspan></text>
+<line class="f0" x1="354" y1="147.8" x2="333.4" y2="127.2" marker-end="url(#nbm-superficies)"/>
+<line class="f0" x1="333.4" y1="127.2" x2="317.2" y2="111"/>
+<text x="325" y="144" text-anchor="middle" font-style="italic">b<tspan dy="4" font-size="11">2</tspan></text>
+<line class="f0" x1="317.2" y1="59" x2="317.2" y2="88.1" marker-end="url(#nbm-superficies)"/>
+<line class="f0" x1="317.2" y1="88.1" x2="317.2" y2="111"/>
+<text x="302.2" y="89" text-anchor="middle" font-style="italic">a<tspan dy="4" font-size="11">2</tspan></text>
+<line class="f0" x1="354" y1="22.2" x2="333.4" y2="42.8" marker-end="url(#nbm-superficies)"/>
+<line class="f0" x1="333.4" y1="42.8" x2="317.2" y2="59"/>
+<text x="325" y="34" text-anchor="middle" font-style="italic">b<tspan dy="4" font-size="11">2</tspan></text>
+<circle class="endpt" cx="40" cy="30" r="3.8"/>
+<circle class="endpt" cx="150" cy="30" r="3.8"/>
+<circle class="endpt" cx="150" cy="140" r="3.8"/>
+<circle class="endpt" cx="40" cy="140" r="3.8"/>
+<circle class="endpt" cx="354" cy="22.2" r="3.8"/>
+<circle class="endpt" cx="406" cy="22.2" r="3.8"/>
+<circle class="endpt" cx="442.8" cy="59" r="3.8"/>
+<circle class="endpt" cx="442.8" cy="111" r="3.8"/>
+<circle class="endpt" cx="406" cy="147.8" r="3.8"/>
+<circle class="endpt" cx="354" cy="147.8" r="3.8"/>
+<circle class="endpt" cx="317.2" cy="111" r="3.8"/>
+<circle class="endpt" cx="317.2" cy="59" r="3.8"/>
+<text x="95" y="190" text-anchor="middle" font-style="italic">T</text>
+<text x="380" y="190" text-anchor="middle"><tspan font-style="italic">T</tspan> # <tspan font-style="italic">T</tspan></text>
+</svg>
+<figcaption>Izquierda: el toro \(T\) como cociente de un cuadrado. Derecha: la suma conexa \(T\#T\) como cociente de un octágono. Se pegan los lados con la misma letra siguiendo las flechas; todos los vértices (en verde) se identifican en una sola \(0\)-célula y el interior (en azul) es la única \(2\)-célula.</figcaption>
+</figure>
+<h4>La homología del toro</h4>
+<p>Con la estructura celular del cuadrado, el toro tiene una \(0\)-célula, dos \(1\)-células y una \(2\)-célula, y no tiene células de dimensión más grande. Su complejo de cadenas celular es
+\[
+  0\longrightarrow\mathbb Z\xrightarrow{\ d_2\ }\mathbb Z\oplus\mathbb Z\xrightarrow{\ d_1\ }\mathbb Z\longrightarrow0.
+\]</p>
+<p>Se tiene \(d_1=0\) por el mismo argumento que en el ejemplo de la cuña de círculos, pues hay una sola \(0\)-célula. La pregunta es qué pasa con \(d_2\). El \(1\)-esqueleto del toro es una cuña de dos círculos, uno por cada par de lados (llamémoslos \(e^1_1\) y \(e^1_2\), los que vienen de los lados \(a\) y \(b\) del cuadrado), y a esa cuña se le pega una \(2\)-célula \(e^2\). Por la fórmula para la frontera del complejo de cadenas celular (Teorema 4.72), lo que hay que ver es cómo se enrolla la función de pegado de \(e^2\) en cada uno de estos dos círculos, y la función de pegado está dada por las letras y las flechas dibujadas en la frontera del cuadrado. Lo que sigue es muy parecido a lo que se hacía al aplicar el teorema de van Kampen para calcular el grupo fundamental.</p>
+<p>Primero se toma un generador de la frontera de la única \(2\)-célula, es decir, se orienta la frontera completa en una dirección. Al recorrerla, uno de los lados correspondientes a \(e^1_1\) le da una vuelta al círculo \(e^1_1\) en una dirección; el lado siguiente corresponde a \(e^1_2\) y no se enrolla en el círculo \(e^1_1\), así que se ignora; el siguiente lado le da una vuelta a \(e^1_1\), pero ahora en sentido contrario; y el último lado tampoco se enrolla en \(e^1_1\). En resumidas cuentas, la frontera de la \(2\)-célula se enrolla en \(e^1_1\) una vez en una dirección y una vez en la otra, y eso se cancela. Con una cuenta completamente análoga, en el círculo \(e^1_2\) también se da una vuelta en una dirección y otra en la otra. Así,
+\[
+  d_2\bigl(e^2\bigr)=0\,e^1_1+0\,e^1_2=0,
+\]</p>
+<p>es decir, \(d_2\) también es la función cero. Esto da el cálculo completo de la homología del toro:
+\[
+  H_i(T)\cong
+  \begin{cases}
+    \mathbb Z & \text{si } i=0,\\
+    \mathbb Z^2 & \text{si } i=1,\\
+    \mathbb Z & \text{si } i=2,\\
+    0 & \text{en otro caso,}
+  \end{cases}
+\]</p>
+<p>donde \(H_0(T)\cong\mathbb Z\) porque \(T\) es conexo y los grupos son \(0\) en dimensiones mayores que \(2\) porque el complejo es de dimensión \(2\). Las cuentas de homología, al final, no son tan complicadas, obviamente después de digerir bien todas las propiedades y de calcular la diferencial del complejo de cadenas celular.</p>
+<h4>La suma conexa de toros</h4>
+<p>Sea ahora \(X=T\#T\) la suma conexa de dos toros. Con la estructura celular del octágono hay una \(0\)-célula, cuatro \(1\)-células y una \(2\)-célula, y el complejo de cadenas celular es
+\[
+  0\longrightarrow\mathbb Z\xrightarrow{\ d_2\ }\mathbb Z^4\xrightarrow{\ d_1\ }\mathbb Z\longrightarrow0.
+\]</p>
+<p>Nuevamente \(d_1=0\) por lo mismo de antes, y \(d_2\) también es \(0\): si se orienta la frontera de la única \(2\)-célula, cada uno de los cuatro círculos del \(1\)-esqueleto se recorre una vez en una dirección y otra vez en la dirección opuesta, así que todo se cancela, como en la cuenta del toro. Por lo tanto
+\[
+  H_i(T\#T)\cong
+  \begin{cases}
+    \mathbb Z & \text{si } i=0,\\
+    \mathbb Z^4 & \text{si } i=1,\\
+    \mathbb Z & \text{si } i=2,\\
+    0 & \text{en otro caso.}
+  \end{cases}
+\]</p>
+<p>En general, si \(X=T\#\cdots\#T\) es la suma conexa de \(n\) toros, se puede calcular una estructura celular, hacer toda la cuenta y obtener
+\[
+  H_i(X)\cong
+  \begin{cases}
+    \mathbb Z & \text{si } i=0,\\
+    \mathbb Z^{2n} & \text{si } i=1,\\
+    \mathbb Z & \text{si } i=2,\\
+    0 & \text{en otro caso;}
+  \end{cases}
+\]</p>
+<p>de nuevo, \(H_0(X)\cong\mathbb Z\) porque \(X\) es conexo. Esta cuenta queda de ejercicio.</p>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/ejemplos-de-homologia-celular-2.tex">ejemplos-de-homologia-celular-2.tex</a>.</p>

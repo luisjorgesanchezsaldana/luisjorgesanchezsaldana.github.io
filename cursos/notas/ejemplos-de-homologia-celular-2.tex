@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{c0MDI5Woj_E}
+\input{preambulo}
+\unidad{4}{73} % unidad 4; primer enunciado: 4.73
+
+\title{Ejemplos de homología celular: superficies}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=c0MDI5Woj_E}{\guillemotleft{}Homología celular - ejemplo - superficies\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se calcula la homología del toro y de la suma conexa de dos toros a partir de estructuras celulares que vienen de cocientes de polígonos.
+\normalsize
+
+\section*{Superficies orientables}
+
+En este video se continúa con ejemplos de cálculos con homología celular; en esta ocasión, de superficies.
+
+Recordemos rápidamente que cualquier superficie orientable, compacta y sin frontera es una de las siguientes: la esfera, el toro (la superficie de una dona) o una suma conexa de toros. Para hacer la suma conexa de dos toros, esencialmente se toma un toro y se le quita un disquito, se toma otro toro y también se le quita un disquito, y luego se pegan a través de los círculos frontera. Así se sigue: después viene el $3$-toro, y así sucesivamente.
+
+La homología de la esfera ya se conoce, y calcularla con el complejo de cadenas celular también es muy sencillo, aunque es algo tramposo, porque para definir el complejo de cadenas celular tuvimos que haber calculado la homología de la esfera.
+
+El toro $T$ se obtiene de un cuadrado, con todo y su relleno, pegando cada lado con su lado paralelo siguiendo la misma orientación. Al pegar los lados verticales se obtiene un cilindro, y al pegar después los círculos de los extremos del cilindro se obtiene el toro.
+
+La suma conexa de dos toros también se puede obtener como cociente de un polígono. Se toman dos toros, cada uno como un cuadrado con sus lados identificados; a cada uno se le quita el interior de un disquito en una esquina (los discos no tienen que ser redondos, porque somos topólogos) y se recortan esas esquinas. Al pegar los dos cuadrados recortados a lo largo de los lados que quedaron en las esquinas se obtiene un octágono. Los lados del octágono que vienen de un toro se pegan entre sí, y los que vienen del otro toro, entre sí; es súper importante fijarse en qué dirección se pega cada lado, siguiendo cómo se pegaban en los cuadrados. Además, si uno hace el ejercicio mental de pegar el octágono así, todos los vértices se convierten en uno solo. Recordemos que el octágono está todo relleno.
+
+Así se obtiene una estructura celular para la suma conexa de dos toros con una $0$-célula (el vértice, al que se pegan todos los vértices del octágono), cuatro $1$-células (una por cada par de lados que se identifican) y una $2$-célula (el interior del octágono). Uno puede seguir jugando este juego: en general, la suma conexa de $n$ toros se puede obtener como cociente de un polígono; esto queda como ejercicio.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\fill[azul,opacity=.18] (40,30) rectangle (150,140);
+\fill[azul,opacity=.18] (354,22.2) -- (406,22.2) -- (442.8,59) -- (442.8,111) -- (406,147.8) -- (354,147.8) -- (317.2,111) -- (317.2,59) -- cycle;
+\draw[thick,-{Stealth[length=6pt]}] (40,140) -- (101.6,140);
+\draw[thick] (101.6,140) -- (150,140);
+\node at (95,154) {$a$};
+\draw[thick,-{Stealth[length=6pt]}] (40,30) -- (101.6,30);
+\draw[thick] (101.6,30) -- (150,30);
+\node at (95,14) {$a$};
+\draw[thick,-{Stealth[length=6pt]}] (40,140) -- (40,78.4);
+\draw[thick] (40,78.4) -- (40,30);
+\node at (26,81) {$b$};
+\draw[thick,-{Stealth[length=6pt]}] (150,140) -- (150,78.4);
+\draw[thick] (150,78.4) -- (150,30);
+\node at (164,81) {$b$};
+\draw[thick,-{Stealth[length=6pt]}] (354,22.2) -- (383.1,22.2);
+\draw[thick] (383.1,22.2) -- (406,22.2);
+\node at (380,7.2) {$a_1$};
+\draw[thick,-{Stealth[length=6pt]}] (406,22.2) -- (426.6,42.8);
+\draw[thick] (426.6,42.8) -- (442.8,59);
+\node at (435,30) {$b_1$};
+\draw[thick,-{Stealth[length=6pt]}] (442.8,111) -- (442.8,81.9);
+\draw[thick] (442.8,81.9) -- (442.8,59);
+\node at (457.8,85) {$a_1$};
+\draw[thick,-{Stealth[length=6pt]}] (406,147.8) -- (426.6,127.2);
+\draw[thick] (426.6,127.2) -- (442.8,111);
+\node at (435,140) {$b_1$};
+\draw[thick,-{Stealth[length=6pt]}] (406,147.8) -- (376.9,147.8);
+\draw[thick] (376.9,147.8) -- (354,147.8);
+\node at (380,162.8) {$a_2$};
+\draw[thick,-{Stealth[length=6pt]}] (354,147.8) -- (333.4,127.2);
+\draw[thick] (333.4,127.2) -- (317.2,111);
+\node at (325,140) {$b_2$};
+\draw[thick,-{Stealth[length=6pt]}] (317.2,59) -- (317.2,88.1);
+\draw[thick] (317.2,88.1) -- (317.2,111);
+\node at (302.2,85) {$a_2$};
+\draw[thick,-{Stealth[length=6pt]}] (354,22.2) -- (333.4,42.8);
+\draw[thick] (333.4,42.8) -- (317.2,59);
+\node at (325,30) {$b_2$};
+\fill[extremo] (40,30) circle (3.5);
+\fill[extremo] (150,30) circle (3.5);
+\fill[extremo] (150,140) circle (3.5);
+\fill[extremo] (40,140) circle (3.5);
+\fill[extremo] (354,22.2) circle (3.5);
+\fill[extremo] (406,22.2) circle (3.5);
+\fill[extremo] (442.8,59) circle (3.5);
+\fill[extremo] (442.8,111) circle (3.5);
+\fill[extremo] (406,147.8) circle (3.5);
+\fill[extremo] (354,147.8) circle (3.5);
+\fill[extremo] (317.2,111) circle (3.5);
+\fill[extremo] (317.2,59) circle (3.5);
+\node at (95,185) {$T$};
+\node at (380,185) {$T\#T$};
+\end{tikzpicture}
+
+\small Izquierda: el toro $T$ como cociente de un cuadrado. Derecha: la suma conexa $T\#T$ como cociente de un octágono. Se pegan los lados con la misma letra siguiendo las flechas; todos los vértices (en verde) se identifican en una sola $0$-célula y el interior (en azul) es la única $2$-célula.
+\end{center}
+
+\section*{La homología del toro}
+
+Con la estructura celular del cuadrado, el toro tiene una $0$-célula, dos $1$-células y una $2$-célula, y no tiene células de dimensión más grande. Su complejo de cadenas celular es
+\[
+  0\longrightarrow\mathbb Z\xrightarrow{\ d_2\ }\mathbb Z\oplus\mathbb Z\xrightarrow{\ d_1\ }\mathbb Z\longrightarrow0.
+\]
+
+Se tiene $d_1=0$ por el mismo argumento que en el ejemplo de la cuña de círculos, pues hay una sola $0$-célula. La pregunta es qué pasa con $d_2$. El $1$-esqueleto del toro es una cuña de dos círculos, uno por cada par de lados (llamémoslos $e^1_1$ y $e^1_2$, los que vienen de los lados $a$ y $b$ del cuadrado), y a esa cuña se le pega una $2$-célula $e^2$. Por la fórmula para la frontera del complejo de cadenas celular (Teorema~4.72), lo que hay que ver es cómo se enrolla la función de pegado de $e^2$ en cada uno de estos dos círculos, y la función de pegado está dada por las letras y las flechas dibujadas en la frontera del cuadrado. Lo que sigue es muy parecido a lo que se hacía al aplicar el teorema de van Kampen para calcular el grupo fundamental.
+
+Primero se toma un generador de la frontera de la única $2$-célula, es decir, se orienta la frontera completa en una dirección. Al recorrerla, uno de los lados correspondientes a $e^1_1$ le da una vuelta al círculo $e^1_1$ en una dirección; el lado siguiente corresponde a $e^1_2$ y no se enrolla en el círculo $e^1_1$, así que se ignora; el siguiente lado le da una vuelta a $e^1_1$, pero ahora en sentido contrario; y el último lado tampoco se enrolla en $e^1_1$. En resumidas cuentas, la frontera de la $2$-célula se enrolla en $e^1_1$ una vez en una dirección y una vez en la otra, y eso se cancela. Con una cuenta completamente análoga, en el círculo $e^1_2$ también se da una vuelta en una dirección y otra en la otra. Así,
+\[
+  d_2\bigl(e^2\bigr)=0\,e^1_1+0\,e^1_2=0,
+\]
+es decir, $d_2$ también es la función cero. Esto da el cálculo completo de la homología del toro:
+\[
+  H_i(T)\cong
+  \begin{cases}
+    \mathbb Z & \text{si } i=0,\\
+    \mathbb Z^2 & \text{si } i=1,\\
+    \mathbb Z & \text{si } i=2,\\
+    0 & \text{en otro caso,}
+  \end{cases}
+\]
+donde $H_0(T)\cong\mathbb Z$ porque $T$ es conexo y los grupos son $0$ en dimensiones mayores que $2$ porque el complejo es de dimensión $2$. Las cuentas de homología, al final, no son tan complicadas, obviamente después de digerir bien todas las propiedades y de calcular la diferencial del complejo de cadenas celular.
+
+\section*{La suma conexa de toros}
+
+Sea ahora $X=T\#T$ la suma conexa de dos toros. Con la estructura celular del octágono hay una $0$-célula, cuatro $1$-células y una $2$-célula, y el complejo de cadenas celular es
+\[
+  0\longrightarrow\mathbb Z\xrightarrow{\ d_2\ }\mathbb Z^4\xrightarrow{\ d_1\ }\mathbb Z\longrightarrow0.
+\]
+Nuevamente $d_1=0$ por lo mismo de antes, y $d_2$ también es $0$: si se orienta la frontera de la única $2$-célula, cada uno de los cuatro círculos del $1$-esqueleto se recorre una vez en una dirección y otra vez en la dirección opuesta, así que todo se cancela, como en la cuenta del toro. Por lo tanto
+\[
+  H_i(T\#T)\cong
+  \begin{cases}
+    \mathbb Z & \text{si } i=0,\\
+    \mathbb Z^4 & \text{si } i=1,\\
+    \mathbb Z & \text{si } i=2,\\
+    0 & \text{en otro caso.}
+  \end{cases}
+\]
+
+En general, si $X=T\#\cdots\#T$ es la suma conexa de $n$ toros, se puede calcular una estructura celular, hacer toda la cuenta y obtener
+\[
+  H_i(X)\cong
+  \begin{cases}
+    \mathbb Z & \text{si } i=0,\\
+    \mathbb Z^{2n} & \text{si } i=1,\\
+    \mathbb Z & \text{si } i=2,\\
+    0 & \text{en otro caso;}
+  \end{cases}
+\]
+de nuevo, $H_0(X)\cong\mathbb Z$ porque $X$ es conexo. Esta cuenta queda de ejercicio.
+
+% Solo si hay errores CONFIRMADOS por el autor (ver CONVENCIONES.md):
+% \begin{erratas}
+%   \errata{203}{3:23}{Se dice ..., pero debe decir ...}
+% \end{erratas}
+
+\end{document}
