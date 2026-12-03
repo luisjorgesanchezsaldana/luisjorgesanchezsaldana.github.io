@@ -167,6 +167,71 @@ button{font:inherit;color:inherit}
 .bib i{font-family:var(--display);font-size:17px}
 .bib small{color:var(--muted)}
 
+
+/* Buscador */
+.top .srch{position:relative;flex:1 1 280px;max-width:460px;margin-left:auto}
+.srch input{width:100%;font:14px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 30px 6px 32px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23636a74' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:10px 50%}
+.srch input:focus{outline:2px solid var(--accent);outline-offset:-1px;background-color:var(--paper)}
+.srch kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font:11px/1 var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;pointer-events:none}
+.srch input:focus~kbd,.srch input:not(:placeholder-shown)~kbd{display:none}
+.sres{position:absolute;right:0;top:calc(100% + 8px);width:min(600px,calc(100vw - 24px));max-height:min(72vh,580px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:9px;box-shadow:0 14px 36px rgba(15,20,27,.18);padding:6px;z-index:40}
+.sres .sh{margin:4px 8px 6px;font:12px var(--mono);color:var(--muted)}
+.sres a{display:block;padding:8px 10px;border-radius:6px;color:var(--fg);text-decoration:none;font:400 14px/1.45 var(--body)}
+.sres a:hover,.sres a[aria-selected="true"]{background:var(--accent-soft)}
+.sres .w{display:block;font-size:13.5px;font-weight:500;line-height:1.35}
+.sres .w b{font:500 12px var(--mono);color:var(--muted);margin-right:2px}
+.sres .w em{font:normal 500 11.5px var(--mono);color:var(--accent);margin-left:6px;white-space:nowrap}
+.sres .x{display:block;font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.sres .x:empty{display:none}
+.sres mark{background:color-mix(in srgb,var(--accent) 22%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+.sres .katex{font-size:1em}
+/* Enlaces directos y referencias */
+.notes [data-k],.notes .def,.notes .thm{scroll-margin-top:calc(var(--top) + 18px)}
+.hl{animation:hl 2.4s ease-out}
+@keyframes hl{0%,35%{background:color-mix(in srgb,var(--accent) 16%,transparent)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.hl{animation:none;outline:2px solid var(--accent);outline-offset:4px}}
+.notes .def.hl,.notes .thm.hl{animation:hlb 2.4s ease-out}
+@keyframes hlb{0%,35%{background:color-mix(in srgb,var(--accent) 18%,var(--bg))}100%{background:var(--bg)}}
+.notes .perma{color:inherit;text-decoration:none}
+.notes .perma:hover{color:var(--accent);text-decoration:underline}
+.notes a.xref{text-decoration-style:dotted}
+/* Portada: continuar, definiciones y resultados */
+.cover .cont{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:26px 0 0;padding:13px 16px;border-radius:9px;background:var(--ok-soft);color:var(--fg);text-decoration:none;border:1px solid transparent}
+.cover .cont:hover{border-color:var(--ok)}
+.cover .cont .k{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
+.cover .cont .tt{font-weight:500}
+.enuns{display:grid;gap:6px;margin-top:10px}
+.enun summary{cursor:pointer;font:600 17px/1.3 var(--display);padding:6px 0}
+.enun .enl{margin:4px 0 12px;padding:6px 16px 10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;max-height:440px;overflow:auto}
+.enun h5{font:600 14px var(--display);margin:12px 0 4px}
+.enun ul{list-style:none;margin:0;padding:0}
+.enun li a{display:block;padding:3px 0;color:var(--fg);text-decoration:none;font-size:14.5px}
+.enun li a:hover b{color:var(--accent)}
+.enun li b{font-weight:500}
+.enun li span,.muted{color:var(--muted)}
+.lnk{margin:8px 0 0}
+.ch>h3 .upd{display:inline-block;width:auto;margin-left:auto;align-self:center;line-height:1.4;font:500 11px var(--mono);letter-spacing:.06em;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+.ch>h3 .upd:hover{border-color:var(--accent)}
+.ch a .st.part{border:1.5px solid var(--ok);background:linear-gradient(90deg,var(--ok) 50%,transparent 50%)}
+/* Fórmulas y figuras que no caben: sombra en el borde que indica que se pueden desplazar */
+.notes .katex-display,.notes figure{background:
+  linear-gradient(to right,var(--paper) 30%,transparent) left center/40px 100% no-repeat local,
+  linear-gradient(to left,var(--paper) 30%,transparent) right center/40px 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%,rgba(110,120,135,.38),transparent) left center/12px 100% no-repeat scroll,
+  radial-gradient(farthest-side at 100% 50%,rgba(110,120,135,.38),transparent) right center/12px 100% no-repeat scroll}
+.notes .def .katex-display,.notes .thm .katex-display{background:
+  linear-gradient(to right,var(--bg) 30%,transparent) left center/40px 100% no-repeat local,
+  linear-gradient(to left,var(--bg) 30%,transparent) right center/40px 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%,rgba(110,120,135,.38),transparent) left center/12px 100% no-repeat scroll,
+  radial-gradient(farthest-side at 100% 50%,rgba(110,120,135,.38),transparent) right center/12px 100% no-repeat scroll}
+@media (max-width:760px){
+  .top{height:auto;min-height:var(--top);flex-wrap:wrap;padding-block:8px;gap:8px 12px}
+  .top .bt{flex:1 1 0}
+  .top .srch{order:5;flex-basis:100%;max-width:none;margin-left:0}
+  .srch kbd{display:none}
+  .sres{left:0;right:0;width:auto}
+}
 @media (max-width:980px){
   .page{grid-template-columns:minmax(0,1fr)}
   .side{order:-1;position:sticky;top:var(--top);z-index:10;background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -190,7 +255,8 @@ button{font:inherit;color:inherit}
   <button class="idx" id="open" type="button" aria-controls="drawer" aria-expanded="false"><i aria-hidden="true"></i>Índice</button>
   <a class="bt" href="#">Topología algebraica</a>
   <span class="where" id="where"></span>
-  <span class="sp"></span>
+  <div class="srch" role="search"><input id="q" type="search" placeholder="Buscar en el curso" aria-label="Buscar en los temas y las notas del curso" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sr"><kbd aria-hidden="true">/</kbd>
+    <div id="sr" class="sres" role="listbox" aria-label="Resultados de la búsqueda" hidden></div></div>
   <span class="prog" id="prog"></span>
   <a class="back" href="topologia-algebraica.html">Vista de lista</a>
 </div>
@@ -208,15 +274,48 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const vid=u=>(String(u).match(/[?&]v=([\w-]+)/)||[])[1];
 let C,FLAT=[],done={},KEY;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+// Avance por video (compartido con la vista de lista): done[c-u-i] = tema completo;
+// done[c-u-i-vN] = video N visto, solo en temas con varios videos.
+const nvOf=f=>f.it.videos.length,vk=(f,n)=>`${f.id}-v${n}`;
+const vseen=(f,n)=>nvOf(f)<2?!!done[f.id]:!!done[vk(f,n)];
+const partial=f=>nvOf(f)>1&&!done[f.id]&&f.it.videos.some((_,i)=>done[vk(f,i+1)]);
+function normDone(){FLAT.forEach(f=>{if(nvOf(f)<2)return;const ks=f.it.videos.map((_,i)=>vk(f,i+1)),all=ks.every(k=>done[k]);
+  if(done[f.id]&&!all)ks.forEach(k=>done[k]=1);else if(!done[f.id]&&all)ks.forEach(k=>delete done[k])})}
+function setVideo(f,n,on){if(nvOf(f)<2){on?done[f.id]=1:delete done[f.id];return}
+  on?done[vk(f,n)]=1:delete done[vk(f,n)];
+  if(f.it.videos.every((_,i)=>done[vk(f,i+1)]))done[f.id]=1;else delete done[f.id]}
+let KLAST,last=null;
+function remember(f,v){last={no:f.no,v};try{localStorage.setItem(KLAST,JSON.stringify(last))}catch(e){}}
 
 // KaTeX bajo demanda (igual que en la vista de lista)
 const KX="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";let kxp;
 const katex=()=>kxp||(kxp=new Promise((ok,no)=>{const l=document.createElement("link");l.rel="stylesheet";l.href=KX+"katex.min.css";const css=new Promise(r=>{l.onload=l.onerror=r});document.head.appendChild(l);
   const a=document.createElement("script");a.src=KX+"katex.min.js";a.onload=()=>{const b=document.createElement("script");b.src=KX+"contrib/auto-render.min.js";b.onload=()=>css.then(ok);b.onerror=no;document.head.appendChild(b)};a.onerror=no;document.head.appendChild(a)}));
 const cache={};
+// Bloques de las notas: los mismos elementos y en el mismo orden que indexa tools/indice-curso.py
+const SELB="p,li,h4,figcaption,div.def,div.thm";
+const KIND={"Definición":"defn","Proposición":"prop","Teorema":"teo","Lema":"lema","Corolario":"cor"};
+const KINDS="Definiciones|Definición|Proposiciones|Proposición|Teoremas|Teorema|Lemas|Lema|Corolarios|Corolario";
+const sing=w=>w.replace(/es$/,"").replace(/s$/,"").replace(/^Definicion$/,"Definición").replace(/^Proposicion$/,"Proposición");
+function prepare(d){
+  [...d.querySelectorAll(SELB)].filter(e=>!e.parentElement.closest(SELB)).forEach((e,k)=>e.dataset.k=k);
+  d.querySelectorAll("div.def>b:first-child,div.thm>b:first-child").forEach(b=>{const m=b.textContent.match(/^(Definición|Proposición|Teorema|Lema|Corolario) (\d+)\.(\d+)/);if(!m)return;
+    const id=`${KIND[m[1]]}-${m[2]}-${m[3]}`;b.parentElement.id=id;
+    const a=document.createElement("a");a.href="#"+id;a.className="perma";a.title="Enlace a este enunciado";a.append(...b.childNodes);b.append(a)});
+  const re=new RegExp(`(${KINDS})([\\s\\u00a0~]+)(\\d+\\.\\d+(?:\\s*(?:,|y|a|e)\\s*\\d+\\.\\d+)*)`,"g");
+  const w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT),nodes=[];
+  while(w.nextNode()){const n=w.currentNode;if(n.parentElement.closest("a,b,svg"))continue;re.lastIndex=0;if(re.test(n.data))nodes.push(n)}
+  nodes.forEach(n=>{const frag=document.createDocumentFragment();let i=0,m;re.lastIndex=0;
+    while((m=re.exec(n.data))){const kind=KIND[sing(m[1])]||"teo";frag.append(n.data.slice(i,m.index)+m[1]+m[2]);
+      m[3].split(/(\d+\.\d+)/).forEach(p=>{if(/^\d+\.\d+$/.test(p)){const a=document.createElement("a");a.className="xref";a.href=`#${kind}-${p.replace(".","-")}`;a.textContent=p;frag.append(a)}else if(p)frag.append(p)});
+      i=m.index+m[0].length}
+    frag.append(n.data.slice(i));n.replaceWith(frag)});
+}
+function flash(el){el.classList.remove("hl");void el.offsetWidth;el.classList.add("hl");setTimeout(()=>el.classList.remove("hl"),2400)}
 async function loadNotes(src){
   if(cache[src])return cache[src].cloneNode(true);
   const r=await fetch(src);if(!r.ok)throw 0;const d=document.createElement("div");d.innerHTML=await r.text();
+  prepare(d);
   try{await katex();renderMathInElement(d,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(_){}
   cache[src]=d;return d.cloneNode(true);
 }
@@ -225,20 +324,23 @@ async function init(){
   // Una sola fuente de datos: el objeto C de la vista de lista
   const html=await (await fetch("topologia-algebraica.html")).text();
   C=JSON.parse(html.match(/const C=(\{.*?\});\s*\n/s)[1]);
-  KEY="ljss-course-"+C.key;try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+  KEY="ljss-course-"+C.key;KLAST=KEY+"-ultimo";try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+  try{last=JSON.parse(localStorage.getItem(KLAST)||"null")}catch(e){}
   C.units.forEach((u,ui)=>u.items.forEach((it,ii)=>FLAT.push({u,ui,ii,it,no:`${ui+1}.${ii+1}`,id:`c-${ui+1}-${ii+1}`})));
+  normDone();
   renderContents();route();
 }
 const nbFor=(it,v)=>[].concat(it.nb||[]).find(n=>(n.video||1)===v);
 const hasNb=it=>[].concat(it.nb||[]).length>0;
 
 function contentsHTML(cur){
-  return C.units.map((u,ui)=>`<section class="ch"><h3><span>Cap. ${ui+1}</span>${esc(u.name)}</h3><ol>${u.items.map((it,ii)=>{const no=`${ui+1}.${ii+1}`,id=`c-${ui+1}-${ii+1}`;
-    return `<li><a href="#${no}"${cur===no?' aria-current="page"':""}><span class="n">${no}</span><span>${esc(it.t)}</span><span class="st ${done[id]?"seen":hasNb(it)?"nb":""}" title="${done[id]?"Visto":hasNb(it)?"Con notas":""}"></span></a></li>`}).join("")}</ol></section>`).join("")
-   +`<div class="legend"><span><i style="border:1.5px solid var(--accent)"></i>con notas</span><span><i style="background:var(--ok)"></i>visto</span></div>`;
+  return C.units.map((u,ui)=>`<section class="ch"><h3><span>Cap. ${ui+1}</span>${esc(u.name)}<a class="upd" href="notas/unidades/unidad-${ui+1}.pdf" download title="Todas las notas del capítulo en un PDF">PDF</a></h3><ol>${u.items.map((it,ii)=>{const no=`${ui+1}.${ii+1}`,id=`c-${ui+1}-${ii+1}`;
+    return `<li><a href="#${no}"${cur===no?' aria-current="page"':""}><span class="n">${no}</span><span>${esc(it.t)}</span><span class="st ${done[id]?"seen":partial(FLAT.find(x=>x.id===id))?"part":hasNb(it)?"nb":""}" title="${done[id]?"Visto":partial(FLAT.find(x=>x.id===id))?"Visto en parte":hasNb(it)?"Con notas":""}"></span></a></li>`}).join("")}</ol></section>`).join("")
+   +`<div class="legend"><span><i style="border:1.5px solid var(--accent)"></i>con notas</span><span><i style="background:linear-gradient(90deg,var(--ok) 50%,transparent 50%);border:1.5px solid var(--ok)"></i>visto en parte</span><span><i style="background:var(--ok)"></i>visto</span></div>`;
 }
 function renderContents(cur){document.getElementById("contents").innerHTML=contentsHTML(cur);
-  const all=FLAT.length,seen=FLAT.filter(f=>done[f.id]).length;document.getElementById("prog").textContent=`${seen} de ${all} vistos`}
+  const all=FLAT.length,seen=FLAT.filter(f=>done[f.id]).length;let va=0,vs=0;FLAT.forEach(f=>{va+=nvOf(f);for(let n=1;n<=nvOf(f);n++)vs+=vseen(f,n)?1:0});
+  document.getElementById("prog").textContent=`${seen}/${all} temas · ${vs}/${va} videos`}
 
 // Cajón del índice
 const dr=document.getElementById("drawer"),sc=document.getElementById("scrim"),ob=document.getElementById("open");
@@ -250,12 +352,20 @@ addEventListener("keydown",e=>{if(e.key==="Escape")drawer(false);
   const a=document.querySelector(e.key==="ArrowLeft"?".pn .pv":e.key==="ArrowRight"?".pn .nx":null);if(a)location.hash=a.getAttribute("href")});
 
 addEventListener("hashchange",route);
-function route(){
-  const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^(\d+\.\d+)(?:\/(\d+))?$/);
-  const k=m?FLAT.findIndex(f=>f.no===m[1]):-1;
-  if(k<0){cover();return}
-  section(k,m[2]?+m[2]:1);
+let curK=-1;
+async function route(){
+  const h=decodeURIComponent(location.hash.slice(1));let m,k=-1,v=1,target=null;
+  if((m=h.match(/^(defn|prop|teo|lema|cor)-(\d+)-(\d+)$/))){let D;try{D=await index()}catch(_){cover();return}
+    const e=D.byNum[`${m[2]}.${m[3]}`];if(!e){cover();return}
+    k=FLAT.findIndex(f=>f.no===D.temas[e.tema].no);v=e.v;target={v,k:e.k,hash:h}}
+  else if((m=h.match(/^(\d+\.\d+)(?:\/(\d+))?(?:\/b(\d+))?$/))){k=FLAT.findIndex(f=>f.no===m[1]);v=m[2]?+m[2]:1;if(m[3]!=null)target={v,k:+m[3],hash:h}}
+  if(k<0){curK=-1;cover();return}
+  // Dentro de la misma sección (p. ej. una referencia cruzada) solo se desplaza
+  if(k===curK&&target&&jump(target))return;
+  curK=k;section(k,v,target);
 }
+function jump(t){const el=document.querySelector(`#video-${t.v} [data-k="${t.k}"]`);if(!el)return false;
+  el.scrollIntoView({behavior:"instant",block:"start"});flash(el);return true}
 
 function cover(){
   document.getElementById("where").textContent="";renderContents();
@@ -264,14 +374,25 @@ function cover(){
     <div class="ttl"><div><div class="kicker">Notas y videos del curso · Facultad de Ciencias, UNAM</div>
       <h1>${esc(C.title)}</h1><div class="au">Luis Jorge Sánchez Saldaña</div><div class="af">Departamento de Matemáticas, Facultad de Ciencias, UNAM</div></div>
       <div><p class="lead">${esc(C.intro)}</p><a class="go" href="#${first.no}">Empezar a leer →</a></div></div>
+    ${contHTML()}
     <h2>Contenido</h2><div class="toc-full">${contentsHTML()}</div>
+    <h2>Definiciones y resultados</h2><div class="enuns">${C.units.map((u,ui)=>`<details class="enun" data-u="${ui+1}"><summary>Cap. ${ui+1} · ${esc(u.name)}</summary><div class="enl"><p class="muted">Cargando…</p></div></details>`).join("")}</div>
+    <h2>Observaciones y erratas</h2><p class="lnk"><a href="topologia-algebraica-erratas.html">Todas las observaciones y erratas de los videos, con el minuto exacto</a></p>
     <h2>Bibliografía</h2><ul class="bib">${C.biblio.map(b=>`<li><i>${b.url?`<a href="${b.url}">${esc(b.b)}</a>`:esc(b.b)}</i><br><small>${esc(b.a)}${b.note?" · "+esc(b.note):""}</small></li>`).join("")}</ul>
   </div>`;
   document.title=C.title;scrollTo({top:0,behavior:"instant"});
+  document.querySelectorAll("details.enun").forEach(d=>d.addEventListener("toggle",async()=>{if(!d.open||d.dataset.ok)return;
+    const box=d.querySelector(".enl");let D;try{D=await index()}catch(_){box.innerHTML='<p class="muted">No se pudo cargar el índice.</p>';return}
+    const u=+d.dataset.u,L=D.enunciados.filter(x=>D.temas[x.tema].u===u);let cur=-1,out="";
+    L.forEach(x=>{if(x.tema!==cur){if(cur>=0)out+="</ul>";cur=x.tema;out+=`<h5>${D.temas[cur].no} ${esc(D.temas[cur].t)}</h5><ul>`}
+      out+=`<li><a href="#${x.id}"><b>${x.tipo} ${x.num}</b>${x.nombre?` <span>(${esc(x.nombre)})</span>`:""}</a></li>`});
+    box.innerHTML=L.length?out+"</ul>":'<p class="muted">Este capítulo no tiene enunciados numerados.</p>';d.dataset.ok="1";mathIn(box)}));
 }
+function contHTML(){const f=last&&FLAT.find(x=>x.no===last.no);if(!f)return"";const v=Math.min(last.v||1,nvOf(f));
+  return `<a class="cont" href="#${f.no}${v>1?"/"+v:""}"><span class="k">Continuar donde te quedaste</span><span class="tt">${f.no} ${esc(f.it.t)}${nvOf(f)>1?` · Video ${v}`:""}</span><span aria-hidden="true">→</span></a>`}
 
 let token=0;
-async function section(k,v){
+async function section(k,v,target){
   const f=FLAT[k],it=f.it,nv=it.videos.length;v=Math.min(Math.max(v||1,1),nv);
   const my=++token,prev=FLAT[k-1],next=FLAT[k+1];
   // Un tema = un solo texto: las notas de todos sus videos, seguidas; el video de la derecha
@@ -294,7 +415,7 @@ async function section(k,v){
       <div class="vcap"><span class="vt" id="vt"></span>
         <a class="btn" id="vpdf" download hidden>↓ PDF</a>
         <a class="btn" id="vyt" target="_blank" rel="noopener">YouTube ↗</a>
-        <button type="button" class="btn${done[f.id]?" seen":""}" id="seen">${done[f.id]?"✓ Visto":"Marcar como visto"}</button></div>
+        <button type="button" class="btn" id="seen"></button></div>
       <div class="outline" id="outline" hidden><h3>En esta sección</h3><ol></ol></div>
     </div></aside></div>`;
   scrollTo({top:0,behavior:"instant"});
@@ -304,6 +425,7 @@ async function section(k,v){
       player.title=`${it.t}${nv>1?" · Video "+n:""}`}
     if(n===cur)return;cur=n;
     document.getElementById("vt").textContent=nv>1?`Video ${n} de ${nv}`:"Video";
+    paintSeen();remember(f,n);
     const pdf=document.getElementById("vpdf");pdf.hidden=!(P.nb&&P.nb.pdf);if(!pdf.hidden)pdf.href=P.nb.pdf;
     document.getElementById("vyt").href=P.url;
     document.querySelectorAll(".vtabs button").forEach(b=>b.setAttribute("aria-selected",String(+b.dataset.v===n)));
@@ -312,8 +434,10 @@ async function section(k,v){
   setPart(v);
   const partEl=n=>document.getElementById("video-"+n);
   document.querySelectorAll(".vtabs button").forEach(b=>b.onclick=()=>{const n=+b.dataset.v;setPart(n);partEl(n).scrollIntoView()});
-  document.getElementById("seen").onclick=e=>{if(done[f.id])delete done[f.id];else done[f.id]=1;save();
-    e.target.classList.toggle("seen",!!done[f.id]);e.target.textContent=done[f.id]?"✓ Visto":"Marcar como visto";renderContents(f.no)};
+  function paintSeen(){const b=document.getElementById("seen"),on=vseen(f,cur),w=nv>1?`Video ${cur} `:"";
+    b.classList.toggle("seen",on);b.textContent=on?`✓ ${w}visto`:`Marcar ${nv>1?"el "+w:""}como visto`.replace("  "," ");b.setAttribute("aria-pressed",String(on))}
+  paintSeen();
+  document.getElementById("seen").onclick=()=>{setVideo(f,cur,!vseen(f,cur));save();paintSeen();renderContents(f.no)};
   // Cargar las notas de cada parte
   await Promise.all(parts.map(async P=>{if(!P.nb)return;const body=partEl(P.v).querySelector(".part-body");
     let d;try{d=await loadNotes(P.nb.src)}catch(_){if(my===token)body.innerHTML='<p>No se pudieron cargar las notas; descarga el PDF.</p>';return}
@@ -326,10 +450,11 @@ async function section(k,v){
   }));
   if(my!==token)return;
   // Ir a la parte pedida cuando ya cargaron los estilos de KaTeX y las fuentes (antes, la altura del texto cambia)
-  if(v>1){try{await document.fonts.ready}catch(_){}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-    if(my!==token)return;partEl(v).scrollIntoView({behavior:"instant"})}
+  if(v>1||target){try{await document.fonts.ready}catch(_){}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    if(my!==token)return;if(!(target&&jump(target)))partEl(v).scrollIntoView({behavior:"instant"});
+    if(target)history.replaceState(null,"","#"+target.hash)}
   // Si se entró a una parte concreta, el video no cambia hasta que la persona se desplace
-  let auto=v===1;if(!auto){const go=()=>{auto=true;["wheel","touchmove","keydown"].forEach(t=>removeEventListener(t,go))};["wheel","touchmove","keydown"].forEach(t=>addEventListener(t,go,{passive:true}))}
+  let auto=v===1&&!target;if(!auto){const go=()=>{auto=true;["wheel","touchmove","keydown"].forEach(t=>removeEventListener(t,go))};["wheel","touchmove","keydown"].forEach(t=>addEventListener(t,go,{passive:true}))}
   // Esquema de la sección a partir de sus títulos, agrupado por video
   const hs=[...document.querySelectorAll("#notes .part-body h4")].filter(h=>!h.closest(".erratas"));
   const label=h=>{const c=h.cloneNode(true);c.querySelectorAll(".katex-mathml").forEach(m=>m.remove());return c.innerHTML};
@@ -351,6 +476,79 @@ async function section(k,v){
     if(auto&&n!==cur){clearTimeout(tm);tm=setTimeout(()=>{if(my===token)setPart(n)},350)}};
   onscroll=()=>{if(!raf)raf=requestAnimationFrame(mark)};mark();
 }
+const DELIM={delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false};
+const mathIn=async el=>{try{await katex();renderMathInElement(el,DELIM)}catch(_){}};
+// Índice de búsqueda (tools/indice-curso.py): se descarga la primera vez que se necesita
+let ixp;
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const plain=s=>s.replace(/\\[a-zA-Z]+/g," ").replace(/[{}\\^_$]/g," ");
+const index=()=>ixp||(ixp=fetch("notas/indice.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
+  D.n=D.bloques.map(b=>norm(plain(b[4])));D.byNum={};D.enunciados.forEach(e=>D.byNum[e.num]=e);
+  D.tn=D.temas.map(t=>norm(t.t));return D}).catch(e=>{ixp=null;throw e}));
+
+// Buscador
+const q=document.getElementById("q"),sr=document.getElementById("sr");let hits=[],sel=-1,timer;
+const LAB={h:"Sección",p:"",f:"Figura",x:"Errata",e:""};
+function snippet(raw,toks){
+  raw=raw.replace(/\\\[/g,"\\(").replace(/\\\]/g,"\\)");
+  const low=[...raw].map(c=>norm(c)[0]||c).join("");let at=-1;
+  for(const k of toks){const i=low.indexOf(k);if(i>=0&&(at<0||i<at))at=i}
+  let a=Math.max(0,at-70);
+  // no empezar dentro de una fórmula
+  const open=raw.lastIndexOf("\\(",a),close=raw.lastIndexOf("\\)",a);if(open>close)a=open;
+  let z=Math.min(raw.length,a+230);const o2=raw.lastIndexOf("\\(",z),c2=raw.lastIndexOf("\\)",z);if(o2>c2&&o2>=a){const e=raw.indexOf("\\)",z);z=e<0?raw.length:e+2}
+  let s=raw.slice(a,z);
+  // resaltar fuera de las fórmulas
+  const parts=s.split(/(\\\(.*?\\\))/s);
+  const rx=new RegExp(toks.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");
+  s=parts.map((p,i)=>{if(i%2)return esc(p);const lp=[...p].map(c=>norm(c)[0]||c).join("");let out="",j=0,m;rx.lastIndex=0;
+    while((m=rx.exec(lp))&&m[0]){out+=esc(p.slice(j,m.index))+"<mark>"+esc(p.slice(m.index,m.index+m[0].length))+"</mark>";j=m.index+m[0].length}
+    return out+esc(p.slice(j))}).join("");
+  return (a>0?"… ":"")+s+(z<raw.length?" …":"");
+}
+function search(D,text){
+  const qn=norm(text.trim());if(!qn)return[];
+  const toks=qn.split(/\s+/).filter(Boolean),R=[];
+  const num=qn.match(/^(\d+\.\d+)\.?$/);
+  if(num){const e=D.byNum[num[1]];if(e)R.push({s:1000,tema:e.tema,v:e.v,k:e.k,href:`#${e.id}`,kind:`${e.tipo} ${e.num}`,raw:e.txt,toks:[]});
+    const ti=D.temas.findIndex(t=>t.no===num[1]);if(ti>=0)R.push({s:900,tema:ti,href:`#${D.temas[ti].no}`,kind:"Tema",raw:D.temas[ti].t,toks:[]})}
+  D.temas.forEach((t,ti)=>{if(toks.every(k=>D.tn[ti].includes(k)))R.push({s:120,tema:ti,href:`#${t.no}`,kind:"Tema",raw:t.t,toks})});
+  D.bloques.forEach((b,i)=>{const n=D.n[i];if(!toks.every(k=>n.includes(k)))return;
+    const [ti,v,k,tipo,raw]=b;let s={e:40,h:30,p:10,f:8,x:8}[tipo]||5;
+    toks.forEach(w=>{if(new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}`).test(n))s+=3});
+    let kind=LAB[tipo];
+    if(tipo==="e"){const e=D.enunciados.find(x=>x.tema===ti&&x.v===v&&x.k===k);if(e){kind=`${e.tipo} ${e.num}`;if(toks.every(w=>norm(e.nombre).includes(w)))s+=40}}
+    const t=D.temas[ti];R.push({s,tema:ti,v,k,href:`#${t.no}/${v}/b${k}`,kind,raw,toks})});
+  R.sort((a,b)=>b.s-a.s||a.tema-b.tema||(a.v||0)-(b.v||0)||(a.k||0)-(b.k||0));
+  return R.slice(0,40);
+}
+function show(D,text){
+  hits=search(D,text);sel=-1;q.setAttribute("aria-activedescendant","");
+  if(!text.trim()){sr.hidden=true;q.setAttribute("aria-expanded","false");return}
+  sr.innerHTML=hits.length?`<p class="sh">${hits.length===40?"Los 40 primeros resultados":hits.length+(hits.length===1?" resultado":" resultados")}</p>`+hits.map((r,i)=>{const t=D.temas[r.tema];
+    return `<a role="option" id="sr-${i}" href="${r.href}"><span class="w"><b>${t.no}</b> ${esc(t.t)}${r.v&&t.nv>1?` · Video ${r.v}`:""}${r.kind?` <em>${esc(r.kind)}</em>`:""}</span><span class="x">${r.kind==="Tema"?"":snippet(r.raw,r.toks)}</span></a>`}).join("")
+    :`<p class="sh">No hay resultados para «${esc(text.trim())}».</p>`;
+  sr.hidden=false;q.setAttribute("aria-expanded","true");mathIn(sr);
+}
+async function run(){const text=q.value;if(!text.trim()){show({temas:[]},"");return}
+  let D;try{D=await index()}catch(_){sr.innerHTML='<p class="sh">No se pudo cargar el índice de búsqueda.</p>';sr.hidden=false;return}
+  if(q.value===text)show(D,text)}
+q.addEventListener("focus",()=>{index().catch(()=>{});if(q.value.trim())run()});
+q.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(run,120)});
+function pick(i){const a=sr.querySelectorAll("[role=option]");a.forEach((x,j)=>x.setAttribute("aria-selected",String(j===i)));sel=i;
+  if(a[i]){a[i].scrollIntoView({block:"nearest"});q.setAttribute("aria-activedescendant",a[i].id)}}
+function closeSr(){sr.hidden=true;q.setAttribute("aria-expanded","false")}
+q.addEventListener("keydown",e=>{const n=sr.querySelectorAll("[role=option]").length;
+  if(e.key==="ArrowDown"&&n){e.preventDefault();pick((sel+1)%n)}
+  else if(e.key==="ArrowUp"&&n){e.preventDefault();pick((sel-1+n)%n)}
+  else if(e.key==="Enter"){const a=sr.querySelectorAll("[role=option]")[Math.max(sel,0)];if(a){e.preventDefault();a.click()}}
+  else if(e.key==="Escape"){closeSr();q.blur()}});
+sr.addEventListener("click",e=>{if(e.target.closest("a")){closeSr();q.blur()}});
+document.addEventListener("click",e=>{if(!e.target.closest(".srch"))closeSr()});
+addEventListener("keydown",e=>{if(e.key==="/"&&!e.target.closest("input,textarea,[contenteditable]")&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();q.focus();q.select()}});
+
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash){e.preventDefault();route()}});
+const topBar=document.querySelector(".top"),setTop=()=>document.documentElement.style.setProperty("--top",topBar.offsetHeight+"px");setTop();addEventListener("resize",setTop);
 init().catch(()=>{document.getElementById("main").innerHTML='<p style="padding:40px">No se pudo cargar el curso. <a href="topologia-algebraica.html">Ir a la vista de lista</a>.</p>'});
 </script>
 </body>

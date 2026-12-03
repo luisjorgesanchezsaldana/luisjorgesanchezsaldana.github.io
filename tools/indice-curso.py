@@ -164,7 +164,7 @@ def generar_erratas(C, temas, datos):
         for x in items:
             t = temas[x["tema"]]
             vid = " · Video %d" % x["v"] if t["nv"] > 1 else ""
-            lis.append('<li><div class="w"><a href="topologia-algebraica.html#%s/%d/b%d">%s %s%s</a>'
+            lis.append('<li><div class="w"><a href="topologia-algebraica-curso.html#%s/%d/b%d">%s %s%s</a>'
                        ' <a class="tm" href="%s" target="_blank" rel="noopener">%s ↗</a></div><p>%s</p></li>'
                        % (t["no"], x["v"], x["k"], t["no"], html.escape(t["t"]), vid, html.escape(x["url"] or "", quote=True),
                           html.escape(x["t"]), html.escape(x["txt"])))
@@ -211,7 +211,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-block:22px;color
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><a href="topologia-algebraica.html">← Introducción a la topología algebraica</a></div></div>
+<div class="top"><div class="wrap"><a href="topologia-algebraica-curso.html">← Introducción a la topología algebraica</a></div></div>
 <main class="wrap">
 <h1>Observaciones y erratas de los videos</h1>
 <p class="lead">Las @N@ observaciones y erratas señaladas en las notas del curso, en el orden del temario. El minuto lleva al momento exacto del video; el tema lleva a las notas correspondientes.</p>
