@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{dCejeRZtFcQ}
+\input{preambulo}
+\unidad{4}{73} % unidad 4; primer enunciado: 4.73
+
+\title{Ejemplos de homología celular: una cuña de círculos}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=dCejeRZtFcQ}{\guillemotleft{}Homología celular - ejemplo - una cuña de círculos\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se calcula la homología de una cuña de círculos directamente a partir del complejo de cadenas celular.
+\normalsize
+
+\section*{La homología de una cuña de círculos}
+
+Este es el primer ejemplo de cálculo con homología celular: la homología de una cuña de círculos. En realidad ya se sabe cómo calcularla, porque la homología reducida de una cuña de espacios es la suma de las homologías reducidas; sin embargo, aquí se calcula directamente del complejo de cadenas celular. El ejemplo es muy sencillo, pero sirve para ver cómo funcionan los cálculos con homología celular.
+
+Sea $X=\bigvee_\alpha S^1_\alpha$ una cuña de círculos, donde cada $S^1_\alpha$ tiene la estructura celular más sencilla posible: una $0$-célula y una $1$-célula. La cuña se hace a través de la única $0$-célula de cada circunferencia, así que el espacio, con todo y su estructura celular, tiene solamente una $0$-célula y una $1$-célula por cada círculo con el que se hace la cuña.
+
+\begin{center}
+\begin{tikzpicture}[line cap=round,line join=round]
+\draw[thick,rotate=0] (0,0.75) ellipse (0.24 and 0.75);
+\draw[thick,rotate=120] (0,0.75) ellipse (0.24 and 0.75);
+\draw[thick,rotate=240] (0,0.75) ellipse (0.24 and 0.75);
+\fill[extremo] (0,0) circle (3pt);
+\end{tikzpicture}
+
+\small La cuña de círculos $X=\bigvee_\alpha S^1_\alpha$: una sola $0$-célula (en verde) y una $1$-célula por cada círculo.
+\end{center}
+
+Con coeficientes en los enteros, el complejo de cadenas celular tiene una copia de $\mathbb Z$ en dimensión $0$, por la única $0$-célula de la cuña, y una copia de $\mathbb Z$ por cada $1$-célula en dimensión $1$; las $1$-células están en correspondencia con las circunferencias. Como no hay $2$-células, ahí se acaba: todos los demás módulos, hacia la izquierda, son $0$.
+\[
+  0\longrightarrow\bigoplus_\alpha\mathbb Z\xrightarrow{\ d_1\ }\mathbb Z\longrightarrow0
+\]
+
+Se tiene que $d_1=0$. Si $d_1$ no fuera $0$, entonces $H_0(X)=\mathbb Z/\operatorname{Im}d_1$ sería distinto de $\mathbb Z$; pero ya se sabe que $H_0(X)=\mathbb Z$, porque hay una copia de $\mathbb Z$ por cada componente conexa y $X$ es conexo. Por lo tanto $d_1=0$, y esto implica en automático que
+\[
+  H_1(X)\cong\bigoplus_\alpha\mathbb Z,
+\]
+una copia de $\mathbb Z$ por cada círculo de la cuña. Junto con $H_0(X)\cong\mathbb Z$, esa es toda la homología de la cuña de círculos.
+
+Para concluir: lo único que se usó para decir que $d_1=0$ es que el complejo celular tiene una sola $0$-célula. En realidad, en cualquier complejo celular con una sola $0$-célula se puede argumentar que $d_1=0$; los detalles quedan de tarea.
+
+% Solo si hay errores CONFIRMADOS por el autor (ver CONVENCIONES.md):
+% \begin{erratas}
+%   \errata{203}{3:23}{Se dice ..., pero debe decir ...}
+% \end{erratas}
+
+\end{document}

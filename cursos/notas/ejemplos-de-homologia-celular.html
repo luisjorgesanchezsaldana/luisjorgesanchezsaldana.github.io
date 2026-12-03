@@ -1,0 +1,30 @@
+<!-- Fragmento de las notas de ejemplos-de-homologia-celular. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.73 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.73.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=dCejeRZtFcQ&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>La homología de una cuña de círculos</h4>
+<p>Este es el primer ejemplo de cálculo con homología celular: la homología de una cuña de círculos. En realidad ya se sabe cómo calcularla, porque la homología reducida de una cuña de espacios es la suma de las homologías reducidas; sin embargo, aquí se calcula directamente del complejo de cadenas celular. El ejemplo es muy sencillo, pero sirve para ver cómo funcionan los cálculos con homología celular.</p>
+<p>Sea \(X=\bigvee_\alpha S^1_\alpha\) una cuña de círculos, donde cada \(S^1_\alpha\) tiene la estructura celular más sencilla posible: una \(0\)-célula y una \(1\)-célula. La cuña se hace a través de la única \(0\)-célula de cada circunferencia, así que el espacio, con todo y su estructura celular, tiene solamente una \(0\)-célula y una \(1\)-célula por cada círculo con el que se hace la cuña.</p>
+<figure>
+<svg viewBox="0 0 600 150" role="img" aria-label="cuña de tres círculos">
+<ellipse class="f0" cx="0" cy="-34" rx="11" ry="34" transform="translate(300 78) rotate(0)" style="fill:none"/>
+<ellipse class="f0" cx="0" cy="-34" rx="11" ry="34" transform="translate(300 78) rotate(120)" style="fill:none"/>
+<ellipse class="f0" cx="0" cy="-34" rx="11" ry="34" transform="translate(300 78) rotate(240)" style="fill:none"/>
+<circle class="endpt" cx="300" cy="78" r="3.8"/>
+</svg>
+<figcaption>La cuña de círculos \(X=\bigvee_\alpha S^1_\alpha\): una sola \(0\)-célula (en verde) y una \(1\)-célula por cada círculo.</figcaption>
+</figure>
+<p>Con coeficientes en los enteros, el complejo de cadenas celular tiene una copia de \(\mathbb Z\) en dimensión \(0\), por la única \(0\)-célula de la cuña, y una copia de \(\mathbb Z\) por cada \(1\)-célula en dimensión \(1\); las \(1\)-células están en correspondencia con las circunferencias. Como no hay \(2\)-células, ahí se acaba: todos los demás módulos, hacia la izquierda, son \(0\).
+\[
+  0\longrightarrow\bigoplus_\alpha\mathbb Z\xrightarrow{\ d_1\ }\mathbb Z\longrightarrow0
+\]</p>
+<p>Se tiene que \(d_1=0\). Si \(d_1\) no fuera \(0\), entonces \(H_0(X)=\mathbb Z/\operatorname{Im}d_1\) sería distinto de \(\mathbb Z\); pero ya se sabe que \(H_0(X)=\mathbb Z\), porque hay una copia de \(\mathbb Z\) por cada componente conexa y \(X\) es conexo. Por lo tanto \(d_1=0\), y esto implica en automático que
+\[
+  H_1(X)\cong\bigoplus_\alpha\mathbb Z,
+\]
+una copia de \(\mathbb Z\) por cada círculo de la cuña. Junto con \(H_0(X)\cong\mathbb Z\), esa es toda la homología de la cuña de círculos.</p>
+<p>Para concluir: lo único que se usó para decir que \(d_1=0\) es que el complejo celular tiene una sola \(0\)-célula. En realidad, en cualquier complejo celular con una sola \(0\)-célula se puede argumentar que \(d_1=0\); los detalles quedan de tarea.</p>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/ejemplos-de-homologia-celular.tex">ejemplos-de-homologia-celular.tex</a>.</p>
