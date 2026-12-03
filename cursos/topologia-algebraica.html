@@ -143,6 +143,83 @@ header .wrap > :not(canvas){position:relative;z-index:1}
 @media (max-width:640px){.poster{grid-template-columns:1fr;aspect-ratio:auto;gap:16px}}
 .vhead{margin:0 0 14px}.vhead .k{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.vhead .pt{font:600 clamp(24px,3.4vw,34px)/1.15 var(--display);margin:8px 0 6px}.vhead .ps{color:var(--muted);margin:0}.video{aspect-ratio:16/9;max-width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;margin:0 0 30px}.video iframe{width:100%;height:100%;border:0;display:block}
 footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);font-size:13px}
+/* Buscador */
+.srch{position:relative;flex:1 1 300px;max-width:440px;margin-left:auto}
+.srch input{width:100%;font:14px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 30px 7px 32px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235b6675' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:10px 50%}
+.srch input:focus{outline:2px solid var(--accent);outline-offset:-1px;background-color:var(--surface)}
+.srch input::-webkit-search-cancel-button{cursor:pointer}
+.srch kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font:11px/1 var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;pointer-events:none}
+.srch input:focus~kbd,.srch input:not(:placeholder-shown)~kbd{display:none}
+.top .srch+.prog{margin-left:0}
+.top .sres a:hover,.top .sres a[aria-selected="true"]{color:var(--fg)}
+.sres{position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:min(70vh,560px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:9px;box-shadow:0 12px 32px rgba(15,20,27,.16);padding:6px;z-index:20;min-width:min(560px,calc(100vw - 32px))}
+.sres .sh{margin:4px 8px 6px;font:12px var(--mono);color:var(--muted)}
+.top .sres a{display:block;padding:8px 10px;border-radius:6px;color:var(--fg);text-decoration:none;font:400 14px/1.45 var(--body);white-space:normal;overflow:visible;min-width:0}
+.sres a:hover,.sres a[aria-selected="true"]{background:var(--accent-soft)}
+.top .sres .w{display:block;font-size:13.5px;font-weight:500;line-height:1.35}
+.sres .w b{font:500 12px var(--mono);color:var(--muted);margin-right:2px}
+.sres .w em{font:normal 500 11.5px var(--mono);color:var(--accent);margin-left:6px;white-space:nowrap}
+.top .sres .x{display:block;font-size:13.5px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:2px}
+.sres .x:empty{display:none}
+.sres mark{background:color-mix(in srgb,var(--accent) 22%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+.sres .katex{font-size:1em}
+/* Continuar, enlaces del encabezado */
+.hlinks{margin-top:10px;font-size:14px}
+.cont{margin:0 0 22px}
+.cont a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 16px;border-radius:9px;background:var(--ok-soft);color:var(--fg);text-decoration:none;border:1px solid transparent}
+.cont a:hover{border-color:var(--ok)}
+.cont .k{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
+.cont .tt{font-weight:500}
+/* Enlaces directos */
+.topic .no{color:var(--muted);text-decoration:none}
+.topic .no:hover{color:var(--accent);text-decoration:underline}
+.topic,.nbp [data-k],.nbp .def,.nbp .thm{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--toph,56px) + 16px)}
+.hl{animation:hl 2.4s ease-out}
+@keyframes hl{0%,35%{background:color-mix(in srgb,var(--accent) 16%,transparent)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.hl{animation:none;outline:2px solid var(--accent);outline-offset:4px}}
+.nbp .perma{color:inherit;text-decoration:none}
+.nbp .perma:hover{color:var(--accent);text-decoration:underline}
+.nbp a.xref{text-decoration-style:dotted}
+.nbnav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+.nbnav a{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border:1px solid var(--line);border-radius:7px;text-decoration:none;color:var(--fg);font-size:14px;line-height:1.35}
+.nbnav a:hover{border-color:var(--accent)}
+.nbnav small{font:12px var(--mono);color:var(--muted)}
+.nbnav .nx{text-align:right;grid-column:2}
+/* Definiciones y resultados de la unidad */
+.enun{margin:10px 0 2px;font-size:14.5px}
+.enun summary{cursor:pointer;color:var(--accent);font-weight:500;padding:4px 0;width:max-content;max-width:100%}
+.enun .enl{margin:6px 0 10px;padding:6px 16px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;max-height:420px;overflow:auto}
+.enun h5{font:600 14px var(--display);margin:12px 0 4px}
+.enun ul{list-style:none;margin:0;padding:0}
+.enun li a{display:block;padding:3px 0;color:var(--fg);text-decoration:none}
+.enun li a:hover b{color:var(--accent)}
+.enun li b{font-weight:500}
+.enun li span{color:var(--muted)}
+/* Avance por video */
+.vk{display:inline-flex;align-items:stretch}
+.vk .vtk{width:26px;border:1px solid var(--line);border-right:0;border-radius:5px 0 0 5px;background:var(--surface);cursor:pointer;padding:0;display:grid;place-items:center}
+.vk .vtk::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted)}
+.vk.on .vtk{background:var(--ok-soft);border-color:var(--ok)}
+.vk.on .vtk::before{width:5px;height:9px;border-radius:0;border:solid var(--ok);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.vk .r{border-radius:0 5px 5px 0}
+.vk.on .r{border-color:var(--ok)}
+/* Fórmulas y figuras que no caben: sombra en el borde que indica que se pueden desplazar */
+.nbp .katex-display,.nbp figure{background:
+  linear-gradient(to right,var(--surface) 30%,transparent) left center/40px 100% no-repeat local,
+  linear-gradient(to left,var(--surface) 30%,transparent) right center/40px 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%,rgba(110,120,135,.38),transparent) left center/12px 100% no-repeat scroll,
+  radial-gradient(farthest-side at 100% 50%,rgba(110,120,135,.38),transparent) right center/12px 100% no-repeat scroll}
+@media (max-width:640px){
+  .top .wrap{flex-wrap:wrap;gap:8px 12px}
+  .top>.wrap>a{flex:1 1 0;min-width:0}
+  .srch{order:3;flex-basis:100%;max-width:none;margin-left:0}
+  .srch kbd{display:none}
+  .top .prog{font-size:11px}
+  .nbnav{grid-template-columns:1fr}.nbnav .nx{grid-column:1}
+  .nbp figure>svg{min-width:540px}
+}
+
 
 @media (max-width:820px){
   .layout{grid-template-columns:1fr;gap:20px;padding-top:20px}
@@ -156,6 +233,8 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
 
 <div class="top"><div class="wrap">
   <a href="../">← Luis Jorge Sánchez Saldaña</a>
+  <div class="srch" role="search"><input id="q" type="search" placeholder="Buscar en el curso" aria-label="Buscar en los temas y las notas del curso" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sr"><kbd aria-hidden="true">/</kbd>
+    <div id="sr" class="sres" role="listbox" aria-label="Resultados de la búsqueda" hidden></div></div>
   <span class="prog" id="prog"></span>
 </div></div>
 
@@ -164,7 +243,9 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
   <h1>Introducción a la topología algebraica</h1>
   <p class="intro">Curso en video: grupo fundamental, teorema de van Kampen, espacios cubrientes y homología. Para practicar, resuelve los ejercicios de cada libro de la bibliografía.</p>
   <div class="stats">4 unidades · 49 temas · 88 videos</div>
+  <div class="hlinks"><a href="topologia-algebraica-erratas.html">Observaciones y erratas de los videos</a></div>
 </div></header>
+<div class="wrap"><div class="cont" id="cont" hidden></div></div>
 
 <div class="wrap" id="hero"></div>
 <div class="wrap"><div class="meta" id="meta"></div></div>
@@ -180,9 +261,34 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
 <script>
 const C={"key": "ta", "title": "Introducción a la topología algebraica", "short": "Topología algebraica", "intro": "Curso en video: grupo fundamental, teorema de van Kampen, espacios cubrientes y homología. Para practicar, resuelve los ejercicios de cada libro de la bibliografía.", "biblio": [{"a": "Allen Hatcher", "b": "Algebraic Topology", "url": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html", "note": "descarga libre"}, {"a": "Marvin J. Greenberg y John R. Harper", "b": "Algebraic Topology: A First Course"}, {"a": "William S. Massey", "b": "A Basic Course in Algebraic Topology"}], "credits": [], "bg": "helix", "hero": {"video": "https://www.youtube.com/watch?v=p5wiMurVEsE", "kicker": "Empieza aquí · Video 1.1", "title": "Prerrequisitos y bibliografía", "sub": "Qué necesitas saber antes de empezar el curso y qué libros vamos a usar."}, "units": [{"name": "Grupo fundamental", "items": [{"t": "Prerrequisitos y bibliografía", "videos": ["https://www.youtube.com/watch?v=p5wiMurVEsE"], "nb": {"video": 1, "src": "notas/prerrequisitos-y-bibliografia.html", "pdf": "notas/prerrequisitos-y-bibliografia.pdf"}}, {"t": "¿Qué estudiamos en topología algebraica?", "videos": ["https://www.youtube.com/watch?v=h9I4SazsV6E"], "nb": {"video": 1, "src": "notas/que-estudiamos-en-topologia-algebraica.html", "pdf": "notas/que-estudiamos-en-topologia-algebraica.pdf"}}, {"t": "Caminos y homotopías", "videos": ["https://www.youtube.com/watch?v=nStpLjYHEvc", "https://www.youtube.com/watch?v=qFL_OneuFwI"], "nb": [{"video": 1, "src": "notas/caminos-y-homotopias.html", "pdf": "notas/caminos-y-homotopias.pdf"}, {"video": 2, "src": "notas/caminos-y-homotopias-2.html", "pdf": "notas/caminos-y-homotopias-2.pdf"}]}, {"t": "Definición de grupo fundamental", "videos": ["https://www.youtube.com/watch?v=fTB5eN1axOI", "https://www.youtube.com/watch?v=q9YDDtvI7fI"], "nb": [{"video": 1, "src": "notas/definicion-de-grupo-fundamental.html", "pdf": "notas/definicion-de-grupo-fundamental.pdf"}, {"video": 2, "src": "notas/definicion-de-grupo-fundamental-2.html", "pdf": "notas/definicion-de-grupo-fundamental-2.pdf"}]}, {"t": "Cambio de punto base", "videos": ["https://www.youtube.com/watch?v=8tnjx0tEn4g"], "nb": {"video": 1, "src": "notas/cambio-de-punto-base.html", "pdf": "notas/cambio-de-punto-base.pdf"}}, {"t": "El grupo fundamental del círculo", "videos": ["https://www.youtube.com/watch?v=P4kudEdU4mE", "https://www.youtube.com/watch?v=-dMbSPakLgw"], "nb": [{"video": 1, "src": "notas/el-grupo-fundamental-del-circulo.html", "pdf": "notas/el-grupo-fundamental-del-circulo.pdf"}, {"video": 2, "src": "notas/el-grupo-fundamental-del-circulo-2.html", "pdf": "notas/el-grupo-fundamental-del-circulo-2.pdf"}]}, {"t": "Aplicaciones: el teorema fundamental del álgebra", "videos": ["https://www.youtube.com/watch?v=9Pb5F2l8Rhc"], "nb": {"video": 1, "src": "notas/teorema-fundamental-del-algebra.html", "pdf": "notas/teorema-fundamental-del-algebra.pdf"}}, {"t": "Aplicaciones: el teorema del punto fijo de Brouwer en dimensión 2", "videos": ["https://www.youtube.com/watch?v=Ba1E9TC3dKA"], "nb": {"video": 1, "src": "notas/teorema-del-punto-fijo-de-brouwer.html", "pdf": "notas/teorema-del-punto-fijo-de-brouwer.pdf"}}, {"t": "Aplicaciones: el teorema de Borsuk–Ulam en dimensión 2", "videos": ["https://www.youtube.com/watch?v=HlZCNLpj8qw"], "nb": {"video": 1, "src": "notas/teorema-de-borsuk-ulam.html", "pdf": "notas/teorema-de-borsuk-ulam.pdf"}}, {"t": "El grupo fundamental de un producto", "videos": ["https://www.youtube.com/watch?v=lvDPAcjvnvE"], "nb": {"video": 1, "src": "notas/el-grupo-fundamental-de-un-producto.html", "pdf": "notas/el-grupo-fundamental-de-un-producto.pdf"}}, {"t": "Homomorfismos inducidos", "videos": ["https://www.youtube.com/watch?v=jBuvlWhNWkg"], "nb": {"video": 1, "src": "notas/homomorfismos-inducidos.html", "pdf": "notas/homomorfismos-inducidos.pdf"}}, {"t": "El grupo fundamental de la n-esfera", "videos": ["https://www.youtube.com/watch?v=y8YsZ3qrOZ4"], "nb": {"video": 1, "src": "notas/el-grupo-fundamental-de-la-n-esfera.html", "pdf": "notas/el-grupo-fundamental-de-la-n-esfera.pdf"}}, {"t": "ℝ² no es homeomorfo a ℝⁿ para n ≠ 2", "videos": ["https://www.youtube.com/watch?v=pI16TtLD0tM"], "nb": {"video": 1, "src": "notas/r2-no-es-homeomorfo-a-rn.html", "pdf": "notas/r2-no-es-homeomorfo-a-rn.pdf"}}, {"t": "Homotopías y homotopías que preservan el punto base", "videos": ["https://www.youtube.com/watch?v=Ts7i-Am3nf8", "https://www.youtube.com/watch?v=CPTGHDZAJFc"], "nb": [{"video": 1, "src": "notas/homotopias-entre-funciones.html", "pdf": "notas/homotopias-entre-funciones.pdf"}, {"video": 2, "src": "notas/homotopias-y-homomorfismos-inducidos.html", "pdf": "notas/homotopias-y-homomorfismos-inducidos.pdf"}]}]}, {"name": "Teorema de van Kampen", "items": [{"t": "Grupos libres", "videos": ["https://www.youtube.com/watch?v=N-8tx7lDRBY"], "nb": {"video": 1, "src": "notas/grupos-libres.html", "pdf": "notas/grupos-libres.pdf"}}, {"t": "Productos libres", "videos": ["https://www.youtube.com/watch?v=bZZU7kzLI1s"], "nb": {"video": 1, "src": "notas/productos-libres.html", "pdf": "notas/productos-libres.pdf"}}, {"t": "Subgrupos normalmente generados", "videos": ["https://www.youtube.com/watch?v=Hcp4r8Opq-M"], "nb": {"video": 1, "src": "notas/subgrupos-normalmente-generados.html", "pdf": "notas/subgrupos-normalmente-generados.pdf"}}, {"t": "El teorema de van Kampen", "videos": ["https://www.youtube.com/watch?v=GbrKtJxBENo", "https://www.youtube.com/watch?v=QZ7msmYuT70"], "nb": [{"video": 1, "src": "notas/el-teorema-de-van-kampen.html", "pdf": "notas/el-teorema-de-van-kampen.pdf"}, {"video": 2, "src": "notas/el-teorema-de-van-kampen-2.html", "pdf": "notas/el-teorema-de-van-kampen-2.pdf"}]}, {"t": "Ejemplos: todo grupo es el grupo fundamental de un espacio topológico", "videos": ["https://www.youtube.com/watch?v=V3OboR_tSEM", "https://www.youtube.com/watch?v=VTzBXDAMEn0"], "nb": [{"video": 1, "src": "notas/todo-grupo-es-un-grupo-fundamental.html", "pdf": "notas/todo-grupo-es-un-grupo-fundamental.pdf"}, {"video": 2, "src": "notas/todo-grupo-es-un-grupo-fundamental-2.html", "pdf": "notas/todo-grupo-es-un-grupo-fundamental-2.pdf"}]}, {"t": "El grupo fundamental no detecta células de dimensión mayor que 2", "videos": ["https://www.youtube.com/watch?v=92qAWfRY5KE"], "nb": {"video": 1, "src": "notas/el-grupo-fundamental-no-detecta-celulas-mayores.html", "pdf": "notas/el-grupo-fundamental-no-detecta-celulas-mayores.pdf"}}]}, {"name": "Espacios cubrientes", "items": [{"t": "Definición de espacio cubriente y primeros ejemplos", "videos": ["https://www.youtube.com/watch?v=CQEi2Hn-UGY"], "nb": {"video": 1, "src": "notas/definicion-de-espacio-cubriente.html", "pdf": "notas/definicion-de-espacio-cubriente.pdf"}}, {"t": "La propiedad de levantamiento de homotopías", "videos": ["https://www.youtube.com/watch?v=gurE_L4nTK8"], "nb": {"video": 1, "src": "notas/la-propiedad-de-levantamiento-de-homotopias.html", "pdf": "notas/la-propiedad-de-levantamiento-de-homotopias.pdf"}}, {"t": "El homomorfismo inducido en grupos fundamentales por un cubriente", "videos": ["https://www.youtube.com/watch?v=jjm_k9aTTyE"], "nb": {"video": 1, "src": "notas/el-homomorfismo-inducido-por-un-cubriente.html", "pdf": "notas/el-homomorfismo-inducido-por-un-cubriente.pdf"}}, {"t": "El número de hojas de un cubriente y el grupo fundamental", "videos": ["https://www.youtube.com/watch?v=9VcsyAgSIjc"], "nb": {"video": 1, "src": "notas/el-numero-de-hojas-de-un-cubriente.html", "pdf": "notas/el-numero-de-hojas-de-un-cubriente.pdf"}}, {"t": "El criterio de levantamiento de funciones", "videos": ["https://www.youtube.com/watch?v=LxlUZgf1J6s"], "nb": {"video": 1, "src": "notas/el-criterio-de-levantamiento-de-funciones.html", "pdf": "notas/el-criterio-de-levantamiento-de-funciones.pdf"}}, {"t": "Unicidad del levantamiento de funciones", "videos": ["https://www.youtube.com/watch?v=1WN_9xHtM9I"], "nb": {"video": 1, "src": "notas/unicidad-del-levantamiento-de-funciones.html", "pdf": "notas/unicidad-del-levantamiento-de-funciones.pdf"}}, {"t": "Construcción del cubriente universal", "videos": ["https://www.youtube.com/watch?v=6GBBu7gR3tY", "https://www.youtube.com/watch?v=oJqYD08jK6g", "https://www.youtube.com/watch?v=-nXjkdiEcd4"], "nb": [{"video": 1, "src": "notas/construccion-del-cubriente-universal.html", "pdf": "notas/construccion-del-cubriente-universal.pdf"}, {"video": 2, "src": "notas/construccion-del-cubriente-universal-2.html", "pdf": "notas/construccion-del-cubriente-universal-2.pdf"}, {"video": 3, "src": "notas/construccion-del-cubriente-universal-3.html", "pdf": "notas/construccion-del-cubriente-universal-3.pdf"}]}, {"t": "El teorema de clasificación de cubrientes", "videos": ["https://www.youtube.com/watch?v=Z7lLeqbTcZM", "https://www.youtube.com/watch?v=EZlgC_DT7D0", "https://www.youtube.com/watch?v=TB2vyYDi8JQ"], "nb": [{"video": 1, "src": "notas/el-teorema-de-clasificacion-de-cubrientes.html", "pdf": "notas/el-teorema-de-clasificacion-de-cubrientes.pdf"}, {"video": 2, "src": "notas/el-teorema-de-clasificacion-de-cubrientes-2.html", "pdf": "notas/el-teorema-de-clasificacion-de-cubrientes-2.pdf"}, {"video": 3, "src": "notas/el-teorema-de-clasificacion-de-cubrientes-3.html", "pdf": "notas/el-teorema-de-clasificacion-de-cubrientes-3.pdf"}]}, {"t": "Transformaciones de cubierta", "videos": ["https://www.youtube.com/watch?v=pfpSL5NvOXk", "https://www.youtube.com/watch?v=XOkWZ8YTgFw"], "nb": [{"video": 1, "src": "notas/transformaciones-de-cubierta.html", "pdf": "notas/transformaciones-de-cubierta.pdf"}, {"video": 2, "src": "notas/transformaciones-de-cubierta-2.html", "pdf": "notas/transformaciones-de-cubierta-2.pdf"}]}, {"t": "Acciones de grupos y cubrientes", "videos": ["https://www.youtube.com/watch?v=Z6ka7ChGFaI"]}]}, {"name": "Homología", "items": [{"t": "Álgebra homológica", "videos": ["https://www.youtube.com/watch?v=S0zOYyqNOCw", "https://www.youtube.com/watch?v=E86PPBlXeHI", "https://www.youtube.com/watch?v=l_DwGxGVD1o", "https://www.youtube.com/watch?v=Sot3oC0gpmI", "https://www.youtube.com/watch?v=Mas14lot35A", "https://www.youtube.com/watch?v=hNERPd9viGc", "https://www.youtube.com/watch?v=UuMSUwn-Z-I"], "nb": [{"video": 1, "src": "notas/algebra-homologica.html", "pdf": "notas/algebra-homologica.pdf"}, {"video": 2, "src": "notas/algebra-homologica-2.html", "pdf": "notas/algebra-homologica-2.pdf"}, {"video": 3, "src": "notas/algebra-homologica-3.html", "pdf": "notas/algebra-homologica-3.pdf"}, {"video": 4, "src": "notas/algebra-homologica-4.html", "pdf": "notas/algebra-homologica-4.pdf"}, {"video": 5, "src": "notas/algebra-homologica-5.html", "pdf": "notas/algebra-homologica-5.pdf"}, {"video": 6, "src": "notas/algebra-homologica-6.html", "pdf": "notas/algebra-homologica-6.pdf"}, {"video": 7, "src": "notas/algebra-homologica-7.html", "pdf": "notas/algebra-homologica-7.pdf"}]}, {"t": "Simplejos", "videos": ["https://www.youtube.com/watch?v=5wVdLJQrJBI"], "nb": {"video": 1, "src": "notas/simplejos.html", "pdf": "notas/simplejos.pdf"}}, {"t": "Homología singular", "videos": ["https://www.youtube.com/watch?v=7GjElytIMlA", "https://www.youtube.com/watch?v=2qRTWpy1hrg"], "nb": [{"video": 1, "src": "notas/homologia-singular.html", "pdf": "notas/homologia-singular.pdf"}, {"video": 2, "src": "notas/homologia-singular-2.html", "pdf": "notas/homologia-singular-2.pdf"}]}, {"t": "Primeros resultados", "videos": ["https://www.youtube.com/watch?v=C-dwMNKYjLY", "https://www.youtube.com/watch?v=hJmbN49amAM", "https://www.youtube.com/watch?v=fXkLu2pqg6I"], "nb": [{"video": 1, "src": "notas/primeros-resultados.html", "pdf": "notas/primeros-resultados.pdf"}, {"video": 2, "src": "notas/primeros-resultados-2.html", "pdf": "notas/primeros-resultados-2.pdf"}, {"video": 3, "src": "notas/primeros-resultados-3.html", "pdf": "notas/primeros-resultados-3.pdf"}]}, {"t": "Homología reducida", "videos": ["https://www.youtube.com/watch?v=-ZsDD45WHF0"], "nb": {"video": 1, "src": "notas/homologia-reducida.html", "pdf": "notas/homologia-reducida.pdf"}}, {"t": "Homología vs. grupo fundamental", "videos": ["https://www.youtube.com/watch?v=Sjr5NYdvrm4", "https://www.youtube.com/watch?v=Dwf25lc1_b0"], "nb": [{"video": 1, "src": "notas/homologia-vs-grupo-fundamental.html", "pdf": "notas/homologia-vs-grupo-fundamental.pdf"}, {"video": 2, "src": "notas/homologia-vs-grupo-fundamental-2.html", "pdf": "notas/homologia-vs-grupo-fundamental-2.pdf"}]}, {"t": "Funtorialidad", "videos": ["https://www.youtube.com/watch?v=8OYbq6SucSA"], "nb": {"video": 1, "src": "notas/funtorialidad.html", "pdf": "notas/funtorialidad.pdf"}}, {"t": "Invarianza homotópica", "videos": ["https://www.youtube.com/watch?v=M_lQjH9wSlo"], "nb": {"video": 1, "src": "notas/invarianza-homotopica.html", "pdf": "notas/invarianza-homotopica.pdf"}}, {"t": "Grupos de homología relativos", "videos": ["https://www.youtube.com/watch?v=CwVxrSoU_ZU", "https://www.youtube.com/watch?v=8wG1MCLPLEs", "https://www.youtube.com/watch?v=3AyVfJWCLfU"], "nb": [{"video": 1, "src": "notas/grupos-de-homologia-relativos.html", "pdf": "notas/grupos-de-homologia-relativos.pdf"}, {"video": 2, "src": "notas/grupos-de-homologia-relativos-2.html", "pdf": "notas/grupos-de-homologia-relativos-2.pdf"}, {"video": 3, "src": "notas/grupos-de-homologia-relativos-3.html", "pdf": "notas/grupos-de-homologia-relativos-3.pdf"}]}, {"t": "Escisión", "videos": ["https://www.youtube.com/watch?v=exjJjtlwYZI"], "nb": {"video": 1, "src": "notas/escision.html", "pdf": "notas/escision.pdf"}}, {"t": "Homología de un cociente", "videos": ["https://www.youtube.com/watch?v=IGUNtxa0Kos"], "nb": {"video": 1, "src": "notas/homologia-de-un-cociente.html", "pdf": "notas/homologia-de-un-cociente.pdf"}}, {"t": "Homología de una esfera y aplicaciones", "videos": ["https://www.youtube.com/watch?v=8J_VKIKLC8k", "https://www.youtube.com/watch?v=JyhkGLGQwJ4", "https://www.youtube.com/watch?v=1qlstKUIiwg", "https://www.youtube.com/watch?v=VkvaOqWG54w"], "nb": [{"video": 1, "src": "notas/homologia-de-una-esfera.html", "pdf": "notas/homologia-de-una-esfera.pdf"}, {"video": 2, "src": "notas/homologia-de-una-esfera-2.html", "pdf": "notas/homologia-de-una-esfera-2.pdf"}, {"video": 3, "src": "notas/homologia-de-una-esfera-3.html", "pdf": "notas/homologia-de-una-esfera-3.pdf"}, {"video": 4, "src": "notas/homologia-de-una-esfera-4.html", "pdf": "notas/homologia-de-una-esfera-4.pdf"}]}, {"t": "Grado de una función entre esferas y aplicaciones", "videos": ["https://www.youtube.com/watch?v=io_INuYzqmA", "https://www.youtube.com/watch?v=SNnUSHDxirw", "https://www.youtube.com/watch?v=xZCe9YdBJ5E", "https://www.youtube.com/watch?v=IHs4p8alDho"], "nb": [{"video": 1, "src": "notas/grado-de-una-funcion.html", "pdf": "notas/grado-de-una-funcion.pdf"}, {"video": 2, "src": "notas/grado-de-una-funcion-2.html", "pdf": "notas/grado-de-una-funcion-2.pdf"}, {"video": 3, "src": "notas/grado-de-una-funcion-3.html", "pdf": "notas/grado-de-una-funcion-3.pdf"}, {"video": 4, "src": "notas/grado-de-una-funcion-4.html", "pdf": "notas/grado-de-una-funcion-4.pdf"}]}, {"t": "Complejos CW", "videos": ["https://www.youtube.com/watch?v=W4qyK_R6uGg", "https://www.youtube.com/watch?v=4xijQTOzFIM", "https://www.youtube.com/watch?v=k4_mLWeIZPw", "https://www.youtube.com/watch?v=mwo-21FJLDE"], "nb": [{"video": 1, "src": "notas/complejos-cw.html", "pdf": "notas/complejos-cw.pdf"}, {"video": 2, "src": "notas/complejos-cw-2.html", "pdf": "notas/complejos-cw-2.pdf"}, {"video": 3, "src": "notas/complejos-cw-3.html", "pdf": "notas/complejos-cw-3.pdf"}, {"video": 4, "src": "notas/complejos-cw-4.html", "pdf": "notas/complejos-cw-4.pdf"}]}, {"t": "Operaciones entre complejos CW", "videos": ["https://www.youtube.com/watch?v=5EsGUgf5wVY", "https://www.youtube.com/watch?v=SKxi6KvOY34", "https://www.youtube.com/watch?v=Qx6w8KiUy24"], "nb": [{"video": 1, "src": "notas/operaciones-entre-complejos-cw.html", "pdf": "notas/operaciones-entre-complejos-cw.pdf"}, {"video": 2, "src": "notas/operaciones-entre-complejos-cw-2.html", "pdf": "notas/operaciones-entre-complejos-cw-2.pdf"}, {"video": 3, "src": "notas/operaciones-entre-complejos-cw-3.html", "pdf": "notas/operaciones-entre-complejos-cw-3.pdf"}]}, {"t": "Homología celular", "videos": ["https://www.youtube.com/watch?v=p-H0JXU39sE", "https://www.youtube.com/watch?v=MjNBmVkFL9E", "https://www.youtube.com/watch?v=H4Q6aGbeN_c", "https://www.youtube.com/watch?v=NIXMrc7SuSk"], "nb": [{"video": 1, "src": "notas/homologia-celular.html", "pdf": "notas/homologia-celular.pdf"}, {"video": 2, "src": "notas/homologia-celular-2.html", "pdf": "notas/homologia-celular-2.pdf"}, {"video": 3, "src": "notas/homologia-celular-3.html", "pdf": "notas/homologia-celular-3.pdf"}, {"video": 4, "src": "notas/homologia-celular-4.html", "pdf": "notas/homologia-celular-4.pdf"}]}, {"t": "Ejemplos de homología celular", "videos": ["https://www.youtube.com/watch?v=dCejeRZtFcQ", "https://www.youtube.com/watch?v=c0MDI5Woj_E", "https://www.youtube.com/watch?v=1y_0qS2Gd40"], "nb": [{"video": 1, "src": "notas/ejemplos-de-homologia-celular.html", "pdf": "notas/ejemplos-de-homologia-celular.pdf"}, {"video": 2, "src": "notas/ejemplos-de-homologia-celular-2.html", "pdf": "notas/ejemplos-de-homologia-celular-2.pdf"}, {"video": 3, "src": "notas/ejemplos-de-homologia-celular-3.html", "pdf": "notas/ejemplos-de-homologia-celular-3.pdf"}]}, {"t": "Característica de Euler", "videos": ["https://www.youtube.com/watch?v=iAXbPUpurPg"], "nb": {"video": 1, "src": "notas/caracteristica-de-euler.html", "pdf": "notas/caracteristica-de-euler.pdf"}}, {"t": "La sucesión de Mayer–Vietoris", "videos": ["https://www.youtube.com/watch?v=f3_T5UKlDZw"], "nb": {"video": 1, "src": "notas/la-sucesion-de-mayer-vietoris.html", "pdf": "notas/la-sucesion-de-mayer-vietoris.pdf"}}]}]};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const KEY="ljss-course-"+C.key;
+const KEY="ljss-course-"+C.key, KLAST=KEY+"-ultimo";
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+
+// Temas en el orden del curso. "no" es el número del tema (4.17); "id" la clave del avance (c-4-17).
+const TEMAS=[];C.units.forEach((u,ui)=>u.items.forEach((it,ii)=>TEMAS.push({u,ui,ii,it,no:`${ui+1}.${ii+1}`,id:`c-${ui+1}-${ii+1}`,nv:it.videos.length})));
+const BYNO=Object.fromEntries(TEMAS.map(t=>[t.no,t]));
+const nbList=it=>[].concat(it.nb||[]).map(n=>({...n,video:n.video||1})).sort((a,b)=>a.video-b.video);
+// Todas las notas, en orden, para "anterior / siguiente"
+const SEQ=[];TEMAS.forEach(t=>nbList(t.it).forEach(n=>SEQ.push({t,v:n.video})));
+
+// Avance por video. done[c-u-i] = tema completo (lo usa también la vista de lectura);
+// done[c-u-i-vN] = video N visto, solo para temas con varios videos.
+const vk=(t,n)=>`${t.id}-v${n}`;
+TEMAS.forEach(t=>{if(t.nv<2)return;const ks=t.it.videos.map((_,i)=>vk(t,i+1)),all=ks.every(k=>done[k]);
+  if(done[t.id]&&!all)ks.forEach(k=>done[k]=1);else if(!done[t.id]&&all)ks.forEach(k=>delete done[k])});
+const vseen=(t,n)=>t.nv<2?!!done[t.id]:!!done[vk(t,n)];
+function setVideo(t,n,on){if(t.nv<2){on?done[t.id]=1:delete done[t.id];return}
+  on?done[vk(t,n)]=1:delete done[vk(t,n)];
+  if(t.it.videos.every((_,i)=>done[vk(t,i+1)]))done[t.id]=1;else delete done[t.id]}
+function setTopic(t,on){if(on)done[t.id]=1;else delete done[t.id];if(t.nv>1)t.it.videos.forEach((_,i)=>on?done[vk(t,i+1)]=1:delete done[vk(t,i+1)])}
+
+// "Continuar donde te quedaste"
+let last=null;try{last=JSON.parse(localStorage.getItem(KLAST)||"null")}catch(e){}
+function remember(t,v){last={no:t.no,v};try{localStorage.setItem(KLAST,JSON.stringify(last))}catch(e){}renderCont()}
+function renderCont(){const el=document.getElementById("cont"),t=last&&BYNO[last.no];
+  if(!t){el.hidden=true;return}const v=Math.min(last.v||1,t.nv);
+  el.hidden=false;el.innerHTML=`<a href="#${t.no}${nbList(t.it).some(n=>n.video===v)?"/"+v:""}"><span class="k">Continuar donde te quedaste</span><span class="tt">${t.no} ${esc(t.it.t)}${t.nv>1?` · Video ${v}`:""}</span><span aria-hidden="true">→</span></a>`}
 
 // meta: bibliography + credits
 let meta=`<div><h3>Bibliografía</h3><ul>${C.biblio.map(b=>`<li><span class="bk">${b.url?`<a href="${b.url}">${esc(b.b)}</a>`:esc(b.b)}</span><br><small>${esc(b.a)}${b.note?" · "+esc(b.note):""}</small></li>`).join("")}</ul></div>`;
@@ -191,54 +297,200 @@ meta+=C.credits.length?`<div><h3>Créditos</h3><ul>${C.credits.map(([r,n])=>`<li
 document.getElementById("meta").innerHTML=meta;
 
 const lbl=(arr,word,i)=>arr.length>1?`${word} ${i+1}`:word;
-const nbBar=(it,id)=>{const L=[].concat(it.nb||[]);if(!L.length)return"";
-  const bar=L.map((n,i)=>{const w=it.videos.length>1?"Notas del Video "+(n.video||1):"Notas";
-    return `<button type="button" class="r nbt" aria-expanded="false" aria-controls="${id}-nb${i}" data-src="${esc(n.src)}"><span class="ch" aria-hidden="true"></span>${esc(w)}</button>${n.pdf?`<a class="r pdf" href="${esc(n.pdf)}" download>Descargar PDF${L.length>1?" (Video "+(n.video||1)+")":""}</a>`:""}`}).join("");
-  return `<div class="nb"><div class="nbar">${bar}</div>${L.map((n,i)=>`<div class="nbp" id="${id}-nb${i}" hidden></div>`).join("")}</div>`};
+const nbBar=(it,id)=>{const L=nbList(it);if(!L.length)return"";
+  const bar=L.map((n,i)=>{const w=it.videos.length>1?"Notas del Video "+n.video:"Notas";
+    return `<button type="button" class="r nbt" aria-expanded="false" aria-controls="${id}-nb${i}" data-src="${esc(n.src)}" data-v="${n.video}"><span class="ch" aria-hidden="true"></span>${esc(w)}</button>${n.pdf?`<a class="r pdf" href="${esc(n.pdf)}" download>Descargar PDF${L.length>1?" (Video "+n.video+")":""}</a>`:""}`}).join("");
+  return `<div class="nb"><div class="nbar">${bar}</div>${L.map((n,i)=>`<div class="nbp" id="${id}-nb${i}" data-v="${n.video}" hidden></div>`).join("")}</div>`};
 document.getElementById("units").innerHTML=C.units.map((u,ui)=>{
   const rows=u.items.map((it,ii)=>{
-    const id=`c-${ui+1}-${ii+1}`,r=[];
+    const t=TEMAS.find(x=>x.ui===ui&&x.ii===ii),id=t.id,r=[];
     (it.notes||[]).forEach((h,k)=>r.push(`<a class="r note" href="${h}">${lbl(it.notes,"Notas",k)}</a>`));
     if(it.pending)r.push(`<span class="r pend">Notas en preparación</span>`);
     if(it.quiz)r.push(`<a class="r" href="${it.quiz}">Cuestionario</a>`);
-    it.videos.forEach((h,k)=>r.push(`<a class="r vid" href="${h}">${lbl(it.videos,"Video",k)}</a>`));
+    it.videos.forEach((h,k)=>r.push(t.nv>1
+      ?`<span class="vk${vseen(t,k+1)?" on":""}"><button type="button" class="vtk" data-n="${k+1}" aria-pressed="${vseen(t,k+1)}" aria-label="Marcar el Video ${k+1} como visto"></button><a class="r vid" href="${h}" data-n="${k+1}">Video ${k+1}</a></span>`
+      :`<a class="r vid" href="${h}" data-n="1">Video</a>`));
     (it.extra||[]).forEach((h,k)=>r.push(`<a class="r vid" href="${h}">${lbl(it.extra,"Complementario",k)}</a>`));
-    return `<li class="topic${done[id]?" done":""}"><input type="checkbox" id="${id}" ${done[id]?"checked":""} aria-label="Marcar como visto: ${esc(it.t)}">
-      <span class="no">${ui+1}.${ii+1}</span><div style="min-width:0"><p class="t"><label for="${id}">${esc(it.t)}</label></p><div class="res">${r.join("")}</div>${nbBar(it,id)}</div></li>`}).join("");
-  const f=[];
+    return `<li class="topic${done[id]?" done":""}" id="tema-${ui+1}-${ii+1}" data-no="${t.no}"><input type="checkbox" id="${id}" ${done[id]?"checked":""} aria-label="Marcar como visto: ${esc(it.t)}">
+      <a class="no" href="#${t.no}" title="Enlace a este tema">${t.no}</a><div style="min-width:0"><p class="t"><label for="${id}">${esc(it.t)}</label></p><div class="res">${r.join("")}</div>${nbBar(it,id)}</div></li>`}).join("");
+  const f=[`<a href="notas/unidades/unidad-${ui+1}.pdf" download>Todas las notas de la unidad en un PDF</a>`];
   (u.quiz||[]).forEach((h,k)=>f.push(`<a href="${h}">${u.quiz.length>1?"Cuestionario "+(k+1):"Cuestionario de repaso"}</a>`));
   if(u.practice)f.push(`<a href="${u.practice}">Ejercicios de práctica (Overleaf)</a>`);
-  const foot=f.length?`<div class="ufoot"><b>Repaso de la unidad</b>${f.join("")}</div>`:"";
-  return `<section class="unit" id="unidad-${ui+1}"><div class="uh"><span class="num">Unidad ${ui+1}</span><h2>${esc(u.name)}</h2><span class="cnt" id="cnt-${ui}"></span></div><ol class="topics">${rows}</ol>${foot}</section>`}).join("");
+  const foot=`<div class="ufoot"><b>Repaso de la unidad</b>${f.join("")}</div>`;
+  const enun=`<details class="enun" data-u="${ui+1}"><summary>Definiciones y resultados de la unidad</summary><div class="enl"><p class="nbl">Cargando…</p></div></details>`;
+  return `<section class="unit" id="unidad-${ui+1}"><div class="uh"><span class="num">Unidad ${ui+1}</span><h2>${esc(u.name)}</h2><span class="cnt" id="cnt-${ui}"></span></div>${enun}<ol class="topics">${rows}</ol>${foot}</section>`}).join("");
 
 document.getElementById("toc").innerHTML=C.units.map((u,ui)=>`<li><a href="#unidad-${ui+1}"><span class="n">${ui+1}</span><span>${esc(u.name)}</span><span class="bar"><i id="bar-${ui}"></i></span></a></li>`).join("");
 
 function refresh(){
-  let all=0,seen=0;
-  C.units.forEach((u,ui)=>{const n=u.items.length,s=u.items.filter((_,ii)=>done[`c-${ui+1}-${ii+1}`]).length;all+=n;seen+=s;
+  let all=0,seen=0,va=0,vs=0;
+  C.units.forEach((u,ui)=>{const ts=TEMAS.filter(t=>t.ui===ui),n=ts.length,s=ts.filter(t=>done[t.id]).length;all+=n;seen+=s;
+    ts.forEach(t=>{va+=t.nv;for(let k=1;k<=t.nv;k++)vs+=vseen(t,k)?1:0});
     document.getElementById("cnt-"+ui).textContent=`${s}/${n} vistos`;document.getElementById("bar-"+ui).style.width=(100*s/n)+"%"});
-  document.getElementById("prog").textContent=`${seen} de ${all} temas vistos`;
+  document.getElementById("prog").textContent=`${seen}/${all} temas · ${vs}/${va} videos`;
+  TEMAS.forEach(t=>{const li=document.getElementById(`tema-${t.ui+1}-${t.ii+1}`),cb=document.getElementById(t.id);
+    const part=t.nv>1&&!done[t.id]&&t.it.videos.some((_,i)=>vseen(t,i+1));
+    cb.checked=!!done[t.id];cb.indeterminate=part;li.classList.toggle("done",!!done[t.id]);
+    li.querySelectorAll(".vk").forEach(s=>{const n=+s.querySelector(".vtk").dataset.n,on=vseen(t,n);s.classList.toggle("on",on);s.querySelector(".vtk").setAttribute("aria-pressed",String(on))})});
 }
-document.getElementById("units").addEventListener("change",e=>{const t=e.target;if(t.type!=="checkbox")return;
-  if(t.checked)done[t.id]=1;else delete done[t.id];t.closest(".topic").classList.toggle("done",t.checked);save();refresh()});
+const temaDe=el=>BYNO[el.closest(".topic").dataset.no];
+document.getElementById("units").addEventListener("change",e=>{const c=e.target;if(c.type!=="checkbox")return;
+  setTopic(temaDe(c),c.checked);save();refresh()});
+
+// KaTeX bajo demanda
 const KX="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";let kxp;
 const katex=()=>kxp||(kxp=new Promise((ok,no)=>{const l=document.createElement("link");l.rel="stylesheet";l.href=KX+"katex.min.css";document.head.appendChild(l);
   const a=document.createElement("script");a.src=KX+"katex.min.js";a.onload=()=>{const b=document.createElement("script");b.src=KX+"contrib/auto-render.min.js";b.onload=ok;b.onerror=no;document.head.appendChild(b)};a.onerror=no;document.head.appendChild(a)}));
-document.getElementById("units").addEventListener("click",async e=>{const b=e.target.closest(".nbt");if(!b)return;
-  const p=document.getElementById(b.getAttribute("aria-controls")),open=b.getAttribute("aria-expanded")==="true";
-  b.setAttribute("aria-expanded",String(!open));p.hidden=open;
-  if(open||p.dataset.ok)return;
-  p.innerHTML='<p class="nbl">Cargando…</p>';
-  let h;try{const r=await fetch(b.dataset.src);if(!r.ok)throw 0;h=await r.text()}
-  catch(_){p.innerHTML='<p class="nbl">No se pudieron cargar las notas; descarga el PDF.</p>';return}
-  const d=document.createElement("div");d.innerHTML=h;
-  try{await katex();renderMathInElement(d,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(_){}
-  p.replaceChildren(...d.childNodes);p.dataset.ok="1";
+const DELIM={delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false};
+const mathIn=async el=>{try{await katex();renderMathInElement(el,DELIM)}catch(_){}};
+
+// Bloques de las notas: los mismos elementos y en el mismo orden que indexa tools/indice-curso.py
+const SELB="p,li,h4,figcaption,div.def,div.thm";
+const KIND={"Definición":"defn","Proposición":"prop","Teorema":"teo","Lema":"lema","Corolario":"cor"};
+const KINDS="Definiciones|Definición|Proposiciones|Proposición|Teoremas|Teorema|Lemas|Lema|Corolarios|Corolario";
+const sing=w=>w.replace(/es$/,"").replace(/s$/,"").replace(/^Definicion$/,"Definición").replace(/^Proposicion$/,"Proposición");
+function prepare(d,t,v){
+  [...d.querySelectorAll(SELB)].filter(e=>!e.parentElement.closest(SELB)).forEach((e,k)=>e.dataset.k=k);
+  // Enunciados numerados: ancla y enlace permanente
+  d.querySelectorAll("div.def>b:first-child,div.thm>b:first-child").forEach(b=>{const m=b.textContent.match(/^(Definición|Proposición|Teorema|Lema|Corolario) (\d+)\.(\d+)/);if(!m)return;
+    const id=`${KIND[m[1]]}-${m[2]}-${m[3]}`;b.parentElement.id=id;
+    const a=document.createElement("a");a.href="#"+id;a.className="perma";a.title="Enlace a este enunciado";a.append(...b.childNodes);b.append(a)});
+  // Referencias cruzadas: "Teorema 4.67", "Corolarios 4.68 a 4.70", "Lema~4.65"
+  const re=new RegExp(`(${KINDS})([\\s\\u00a0~]+)(\\d+\\.\\d+(?:\\s*(?:,|y|a|e)\\s*\\d+\\.\\d+)*)`,"g");
+  const w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT),nodes=[];
+  while(w.nextNode()){const n=w.currentNode;if(n.parentElement.closest("a,b,svg"))continue;re.lastIndex=0;if(re.test(n.data))nodes.push(n)}
+  nodes.forEach(n=>{const frag=document.createDocumentFragment();let i=0,m;re.lastIndex=0;
+    while((m=re.exec(n.data))){const kind=KIND[sing(m[1])]||"teo";frag.append(n.data.slice(i,m.index)+m[1]+m[2]);
+      m[3].split(/(\d+\.\d+)/).forEach(p=>{if(/^\d+\.\d+$/.test(p)){const a=document.createElement("a");a.className="xref";a.href=`#${kind}-${p.replace(".","-")}`;a.textContent=p;frag.append(a)}else if(p)frag.append(p)});
+      i=m.index+m[0].length}
+    frag.append(n.data.slice(i));n.replaceWith(frag)});
+  // Anterior / siguiente
+  const j=SEQ.findIndex(s=>s.t===t&&s.v===v),P=SEQ[j-1],N=SEQ[j+1];
+  const lab=s=>`${s.t.no} ${esc(s.t.it.t)}${s.t.nv>1?` · Video ${s.v}`:""}`;
+  const nav=document.createElement("nav");nav.className="nbnav";nav.setAttribute("aria-label","Otras notas");
+  nav.innerHTML=`${P?`<a class="pv" href="#${P.t.no}/${P.v}"><small>← Notas anteriores</small><span>${lab(P)}</span></a>`:"<span></span>"}${N?`<a class="nx" href="#${N.t.no}/${N.v}"><small>Notas siguientes →</small><span>${lab(N)}</span></a>`:""}`;
+  d.append(nav);
+}
+async function loadPanel(b){
+  const p=document.getElementById(b.getAttribute("aria-controls"));
+  b.setAttribute("aria-expanded","true");p.hidden=false;
+  if(p.dataset.ok)return p;if(p._load)return p._load;
+  return p._load=(async()=>{p.innerHTML='<p class="nbl">Cargando…</p>';
+    let h;try{const r=await fetch(b.dataset.src);if(!r.ok)throw 0;h=await r.text()}
+    catch(_){p.innerHTML='<p class="nbl">No se pudieron cargar las notas; descarga el PDF.</p>';p._load=null;return p}
+    const t=temaDe(b),v=+b.dataset.v,d=document.createElement("div");d.innerHTML=h;prepare(d,t,v);await mathIn(d);
+    p.replaceChildren(...d.childNodes);p.dataset.ok="1";return p})();
+}
+document.getElementById("units").addEventListener("click",e=>{
+  const b=e.target.closest(".nbt");
+  if(b){const open=b.getAttribute("aria-expanded")==="true";
+    if(open){b.setAttribute("aria-expanded","false");document.getElementById(b.getAttribute("aria-controls")).hidden=true}
+    else{loadPanel(b);remember(temaDe(b),+b.dataset.v)}return}
+  const tk=e.target.closest(".vtk");
+  if(tk){const t=temaDe(tk),n=+tk.dataset.n;setVideo(t,n,!vseen(t,n));save();refresh();remember(t,n);return}
+  const vl=e.target.closest("a.vid[data-n]");if(vl)remember(temaDe(vl),+vl.dataset.n);
 });
 let armed=false;const rb=document.getElementById("reset");
 rb.addEventListener("click",()=>{if(!armed){armed=true;rb.textContent="¿Seguro? Haz clic otra vez";setTimeout(()=>{armed=false;rb.textContent="Desmarcar todo"},3000);return}
-  done={};save();document.querySelectorAll(".topic input").forEach(i=>{i.checked=false;i.closest(".topic").classList.remove("done")});armed=false;rb.textContent="Desmarcar todo";refresh()});
-refresh();
+  done={};save();armed=false;rb.textContent="Desmarcar todo";refresh()});
+refresh();renderCont();
+const topEl=document.querySelector(".top"),setTop=()=>document.documentElement.style.setProperty("--toph",topEl.offsetHeight+"px");setTop();addEventListener("resize",setTop);
+
+// Índice de búsqueda (tools/indice-curso.py): se descarga la primera vez que se necesita
+let ixp;
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const plain=s=>s.replace(/\\[a-zA-Z]+/g," ").replace(/[{}\\^_$]/g," ");
+const index=()=>ixp||(ixp=fetch("notas/indice.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
+  D.n=D.bloques.map(b=>norm(plain(b[4])));D.byNum={};D.enunciados.forEach(e=>D.byNum[e.num]=e);
+  D.tn=D.temas.map(t=>norm(t.t));return D}).catch(e=>{ixp=null;throw e}));
+
+// Enlaces directos: #4.17 (tema), #4.17/3 (notas del Video 3), #4.17/3/b12 (un párrafo), #teo-4-72 (un enunciado)
+function flash(el){el.classList.remove("hl");void el.offsetWidth;el.classList.add("hl");setTimeout(()=>el.classList.remove("hl"),2400)}
+async function openNotes(t,v){const li=document.getElementById(`tema-${t.ui+1}-${t.ii+1}`);
+  const b=li.querySelector(`.nbt[data-v="${v}"]`);if(!b)return null;return loadPanel(b)}
+async function route(){
+  const h=decodeURIComponent(location.hash.slice(1));let m;
+  if((m=h.match(/^(\d+\.\d+)(?:\/(\d+))?(?:\/b(\d+))?$/))){const t=BYNO[m[1]];if(!t)return;
+    const li=document.getElementById(`tema-${t.ui+1}-${t.ii+1}`);
+    if(!m[2]){li.scrollIntoView({block:"start"});flash(li);return}
+    const p=await openNotes(t,+m[2]);if(!p){li.scrollIntoView({block:"start"});flash(li);return}
+    const el=m[3]!=null&&p.querySelector(`[data-k="${m[3]}"]`)||li;el.scrollIntoView({block:"start"});flash(el);return}
+  if((m=h.match(/^(defn|prop|teo|lema|cor)-(\d+)-(\d+)$/))){let D;try{D=await index()}catch(_){return}
+    const e=D.byNum[`${m[2]}.${m[3]}`];if(!e)return;const t=BYNO[D.temas[e.tema].no],p=await openNotes(t,e.v);
+    const el=p&&p.querySelector(`[data-k="${e.k}"]`);if(el){el.scrollIntoView({block:"start"});flash(el)}}
+}
+addEventListener("hashchange",route);
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash)route()});
+if(location.hash)route();
+
+// Definiciones y resultados de cada unidad
+document.getElementById("units").addEventListener("toggle",async e=>{const d=e.target;if(!d.matches?.("details.enun")||!d.open||d.dataset.ok)return;
+  const box=d.querySelector(".enl");let D;try{D=await index()}catch(_){box.innerHTML='<p class="nbl">No se pudo cargar el índice.</p>';return}
+  const u=+d.dataset.u,L=D.enunciados.filter(x=>D.temas[x.tema].u===u);let cur=-1,out="";
+  L.forEach(x=>{if(x.tema!==cur){if(cur>=0)out+="</ul>";cur=x.tema;out+=`<h5>${D.temas[cur].no} ${esc(D.temas[cur].t)}</h5><ul>`}
+    out+=`<li><a href="#${x.id}"><b>${x.tipo} ${x.num}</b>${x.nombre?` <span>(${esc(x.nombre)})</span>`:""}</a></li>`});
+  box.innerHTML=L.length?out+"</ul>":'<p class="nbl">Esta unidad no tiene enunciados numerados.</p>';d.dataset.ok="1";mathIn(box)},true);
+
+// Buscador
+const q=document.getElementById("q"),sr=document.getElementById("sr");let hits=[],sel=-1,timer;
+const LAB={h:"Sección",p:"",f:"Figura",x:"Errata",e:""};
+function snippet(raw,toks){
+  raw=raw.replace(/\\\[/g,"\\(").replace(/\\\]/g,"\\)");
+  const low=[...raw].map(c=>norm(c)[0]||c).join("");let at=-1;
+  for(const k of toks){const i=low.indexOf(k);if(i>=0&&(at<0||i<at))at=i}
+  let a=Math.max(0,at-70);
+  // no empezar dentro de una fórmula
+  const open=raw.lastIndexOf("\\(",a),close=raw.lastIndexOf("\\)",a);if(open>close)a=open;
+  let z=Math.min(raw.length,a+230);const o2=raw.lastIndexOf("\\(",z),c2=raw.lastIndexOf("\\)",z);if(o2>c2&&o2>=a){const e=raw.indexOf("\\)",z);z=e<0?raw.length:e+2}
+  let s=raw.slice(a,z);
+  // resaltar fuera de las fórmulas
+  const parts=s.split(/(\\\(.*?\\\))/s);
+  const rx=new RegExp(toks.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");
+  s=parts.map((p,i)=>{if(i%2)return esc(p);const lp=[...p].map(c=>norm(c)[0]||c).join("");let out="",j=0,m;rx.lastIndex=0;
+    while((m=rx.exec(lp))&&m[0]){out+=esc(p.slice(j,m.index))+"<mark>"+esc(p.slice(m.index,m.index+m[0].length))+"</mark>";j=m.index+m[0].length}
+    return out+esc(p.slice(j))}).join("");
+  return (a>0?"… ":"")+s+(z<raw.length?" …":"");
+}
+function search(D,text){
+  const qn=norm(text.trim());if(!qn)return[];
+  const toks=qn.split(/\s+/).filter(Boolean),R=[];
+  const num=qn.match(/^(\d+\.\d+)\.?$/);
+  if(num){const e=D.byNum[num[1]];if(e)R.push({s:1000,tema:e.tema,v:e.v,k:e.k,href:`#${e.id}`,kind:`${e.tipo} ${e.num}`,raw:e.txt,toks:[]});
+    const ti=D.temas.findIndex(t=>t.no===num[1]);if(ti>=0)R.push({s:900,tema:ti,href:`#${D.temas[ti].no}`,kind:"Tema",raw:D.temas[ti].t,toks:[]})}
+  D.temas.forEach((t,ti)=>{if(toks.every(k=>D.tn[ti].includes(k)))R.push({s:120,tema:ti,href:`#${t.no}`,kind:"Tema",raw:t.t,toks})});
+  D.bloques.forEach((b,i)=>{const n=D.n[i];if(!toks.every(k=>n.includes(k)))return;
+    const [ti,v,k,tipo,raw]=b;let s={e:40,h:30,p:10,f:8,x:8}[tipo]||5;
+    toks.forEach(w=>{if(new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}`).test(n))s+=3});
+    let kind=LAB[tipo];
+    if(tipo==="e"){const e=D.enunciados.find(x=>x.tema===ti&&x.v===v&&x.k===k);if(e){kind=`${e.tipo} ${e.num}`;if(toks.every(w=>norm(e.nombre).includes(w)))s+=40}}
+    const t=D.temas[ti];R.push({s,tema:ti,v,k,href:`#${t.no}/${v}/b${k}`,kind,raw,toks})});
+  R.sort((a,b)=>b.s-a.s||a.tema-b.tema||(a.v||0)-(b.v||0)||(a.k||0)-(b.k||0));
+  return R.slice(0,40);
+}
+function show(D,text){
+  hits=search(D,text);sel=-1;q.setAttribute("aria-activedescendant","");
+  if(!text.trim()){sr.hidden=true;q.setAttribute("aria-expanded","false");return}
+  sr.innerHTML=hits.length?`<p class="sh">${hits.length===40?"Los 40 primeros resultados":hits.length+(hits.length===1?" resultado":" resultados")}</p>`+hits.map((r,i)=>{const t=D.temas[r.tema];
+    return `<a role="option" id="sr-${i}" href="${r.href}"><span class="w"><b>${t.no}</b> ${esc(t.t)}${r.v&&t.nv>1?` · Video ${r.v}`:""}${r.kind?` <em>${esc(r.kind)}</em>`:""}</span><span class="x">${r.kind==="Tema"?"":snippet(r.raw,r.toks)}</span></a>`}).join("")
+    :`<p class="sh">No hay resultados para «${esc(text.trim())}».</p>`;
+  sr.hidden=false;q.setAttribute("aria-expanded","true");mathIn(sr);
+}
+async function run(){const text=q.value;if(!text.trim()){show({temas:[]},"");return}
+  let D;try{D=await index()}catch(_){sr.innerHTML='<p class="sh">No se pudo cargar el índice de búsqueda.</p>';sr.hidden=false;return}
+  if(q.value===text)show(D,text)}
+q.addEventListener("focus",()=>{index().catch(()=>{});if(q.value.trim())run()});
+q.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(run,120)});
+function pick(i){const a=sr.querySelectorAll("[role=option]");a.forEach((x,j)=>x.setAttribute("aria-selected",String(j===i)));sel=i;
+  if(a[i]){a[i].scrollIntoView({block:"nearest"});q.setAttribute("aria-activedescendant",a[i].id)}}
+function closeSr(){sr.hidden=true;q.setAttribute("aria-expanded","false")}
+q.addEventListener("keydown",e=>{const n=sr.querySelectorAll("[role=option]").length;
+  if(e.key==="ArrowDown"&&n){e.preventDefault();pick((sel+1)%n)}
+  else if(e.key==="ArrowUp"&&n){e.preventDefault();pick((sel-1+n)%n)}
+  else if(e.key==="Enter"){const a=sr.querySelectorAll("[role=option]")[Math.max(sel,0)];if(a){e.preventDefault();a.click()}}
+  else if(e.key==="Escape"){closeSr();q.blur()}});
+sr.addEventListener("click",e=>{if(e.target.closest("a")){closeSr();q.blur()}});
+document.addEventListener("click",e=>{if(!e.target.closest(".srch"))closeSr()});
+addEventListener("keydown",e=>{if(e.key==="/"&&!e.target.closest("input,textarea,[contenteditable]")&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();q.focus();q.select()}});
 
 if(C.hero){const id=(C.hero.video.match(/v=([\w-]+)/)||[])[1];document.getElementById("hero").innerHTML=`<div class="vhead"><span class="k">${esc(C.hero.kicker)}</span><div class="pt">${esc(C.hero.title)}</div><p class="ps">${esc(C.hero.sub)}</p></div><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(C.hero.title)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>`}
 

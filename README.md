@@ -7,4 +7,5 @@ Página académica de Luis Jorge Sánchez Saldaña (Facultad de Ciencias, UNAM).
 - `og-image.png`: imagen de vista previa para redes
 - `publications.html`, `coauthors.html`, `students.html`, `courses.html`, `contact.html`: una página por sección
 - `assets/site.css` y `assets/site.js`: estilos y datos compartidos (publicaciones, coautores y estudiantes se editan en `site.js`)
+- `tools/nueva-nota.py`, `tools/verificar-notas.py` y `tools/indice-curso.py`: notas de los videos del curso de topología algebraica (ver `cursos/notas/CONVENCIONES.md`); `indice-curso.py` genera el índice del buscador, la página de erratas y los PDF por unidad
 - `tools/version-assets.py`: después de editar `assets/`, ejecutarlo para que los navegadores carguen la versión nueva

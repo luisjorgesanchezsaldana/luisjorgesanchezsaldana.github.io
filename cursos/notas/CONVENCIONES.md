@@ -30,7 +30,21 @@ En `cursos/topologia-algebraica.html`, el tema correspondiente (objeto `C`, list
 4. Escribir el contenido del `.tex` y del `.html` (la figura en TikZ y en SVG) y compilar el PDF con LuaLaTeX.
 5. `python3 tools/verificar-notas.py --compilar` debe terminar sin errores.
 6. **Borrador:** mostrar al autor el PDF y una captura de cómo se ve en la página, y esperar su aprobación. Nada se sube a `main` antes.
-7. Con la aprobación: `python3 tools/nueva-nota.py enganchar --slug ... --tema "..." [--video N]` (agrega `nb` a la página y actualiza la tabla de numeración), verificar de nuevo, subir a `main` y comprobar la página en línea.
+7. Con la aprobación: `python3 tools/nueva-nota.py enganchar --slug ... --tema "..." [--video N]` (agrega `nb` a la página, actualiza la tabla de numeración y regenera los archivos derivados; ver abajo), verificar de nuevo, subir a `main` y comprobar la página en línea.
+
+## Archivos derivados: buscador, erratas y PDF por unidad
+
+`python3 tools/indice-curso.py` genera, a partir de los `.html` y `.tex` de las notas y del temario de la página, archivos que **no se editan a mano**:
+
+- `cursos/notas/indice.json`: el índice del buscador de la página, de los enlaces directos a enunciados (`#teo-4-72`) y de la lista «Definiciones y resultados de la unidad».
+- `cursos/topologia-algebraica-erratas.html`: todas las «Observaciones y erratas del video», en el orden del curso.
+- `cursos/notas/unidades/unidad-N.tex` y `.pdf` (con `--pdf N` o `--pdf todas`): las notas de la unidad en un solo documento, con índice.
+
+`enganchar` lo ejecuta solo (con `--pdf` de la unidad de la nota), y `verificar-notas.py` marca error si alguno quedó desactualizado. Si se corrige una nota ya publicada, hay que volver a ejecutar `python3 tools/indice-curso.py --pdf N` antes de subir.
+
+Para que el buscador y los enlaces directos lleguen al párrafo correcto, la página numera los bloques del `.html` (`p`, `li`, `h4`, `figcaption`, `div.def`, `div.thm`, en orden) igual que el índice. Por eso, en el `.html` **no se pone una lista, figura o `div` dentro de un `<p>`**: se cierra el párrafo antes (el navegador lo cerraría solo y la numeración dejaría de coincidir).
+
+Enlaces directos que entiende la página: `#4.17` (tema), `#4.17/3` (abre las notas del Video 3), `#4.17/3/b12` (un párrafo) y `#teo-4-72`, `#defn-4-71`, … (un enunciado). En las notas, las citas como «Teorema 4.67» o «Corolarios 4.68 a 4.70» se convierten solas en enlaces.
 
 ## Numeración de enunciados por unidad
 

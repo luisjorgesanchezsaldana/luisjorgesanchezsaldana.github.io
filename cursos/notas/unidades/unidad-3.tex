@@ -1,0 +1,1611 @@
+% Generado por tools/indice-curso.py a partir de las notas de la unidad 3; no editar a mano.
+\documentclass[11pt]{article}
+\newcommand{\videoid}{}
+\input{../preambulo}
+
+\renewenvironment{erratas}{\subsection*{Observaciones y erratas del video}\begin{itemize}}{\end{itemize}}
+\title{Introducción a la topología algebraica\\[6pt]\large Unidad 3. Espacios cubrientes}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+\begin{document}
+\maketitle
+\noindent\small Notas de los videos de la unidad 3 del curso, reunidas en un solo documento. Cada sección corresponde a un video; los minutos de las erratas enlazan al video correspondiente.\normalsize
+\tableofcontents
+
+% ---- definicion-de-espacio-cubriente ----
+\clearpage
+\renewcommand{\videoid}{CQEi2Hn-UGY}
+\unidad{3}{1}
+\phantomsection\addcontentsline{toc}{section}{3.1\quad Definición de espacio cubriente y primeros ejemplos}
+\section*{3.1\quad Definición de espacio cubriente y primeros ejemplos}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=CQEi2Hn-UGY}{\guillemotleft{}Definición de proyección cubriente\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se define qué es un espacio (o proyección) cubriente, con la terminología de vecindades regulares y hojas, y se dan los primeros ejemplos, entre ellos los cubrientes del círculo.
+\normalsize
+
+\subsection*{La definición}
+
+A partir de este video se comienzan a estudiar los espacios cubrientes. En realidad no son nuevos: ya aparecieron cuando se calculó el grupo fundamental del círculo. Primero se da la definición y luego se ve que la función exponencial, que va de los reales al círculo, es el primer ejemplo de un espacio cubriente.
+
+\begin{defn}[Espacio cubriente]\label{defn:cubriente}
+Un \emph{espacio cubriente} de $X$ es un espacio $\tilde X$ junto con una función
+\[
+  p\colon\tilde X\to X
+\]
+tal que cada punto $x\in X$ tiene una vecindad abierta $U\subseteq X$ tal que $p^{-1}(U)$ es una unión disjunta de abiertos de $\tilde X$ de manera que cada uno se proyecta homeomorfamente a $U$ vía $p$.
+\end{defn}
+
+Como en todo el curso, \guillemotleft{}función\guillemotright{} quiere decir función continua, a menos que se diga lo contrario. Precisamente porque la función va de $\tilde X$ en $X$ se piensa que $\tilde X$ \guillemotleft{}cubre\guillemotright{} a $X$. En el video se dice indistintamente \emph{espacio cubriente} o \emph{proyección cubriente}: esencialmente se trata de la función $p$, y en ella ya van implícitos tanto el espacio $\tilde X$ como el espacio $X$.
+
+El dibujo que uno puede tener en mente es el siguiente: alrededor de $x$ hay un abierto $U$, y su preimagen bajo $p$ es una unión disjunta de abiertos de $\tilde X$ tales que la restricción de $p$ a cada uno de ellos es un homeomorfismo con $U$. Dicho de otra manera, abajo se tiene una tortilla y arriba un montón de tortillas, que se proyectan homeomorfamente en la de abajo.
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  \draw[thick] (140,20) rectangle (300,200);
+  \draw[thick,azul] (220,55) ellipse (50 and 12);
+  \draw[thick,azul] (220,100) ellipse (50 and 12);
+  \fill (220,128) circle (1.5); \fill (220,136) circle (1.5); \fill (220,144) circle (1.5);
+  \draw[thick,azul] (220,172) ellipse (50 and 12);
+  \draw[-{Stealth[length=6pt]}] (220,208) -- (220,242);
+  \draw[thick] (60,295) -- (120,255) -- (380,255) -- (320,295) -- cycle;
+  \draw[thick] (220,275) ellipse (50 and 12);
+  \fill[extremo] (220,275) circle (4);
+  \node[extremo] at (236,270) {\small $x$};
+  \node at (232,225) {\small $p$};
+  \node at (283,276) {\small $U$};
+  \node at (40,280) {$X$};
+  \node at (318,30) {$\tilde X$};
+  \node[azul] at (345,100) {\small $p^{-1}(U)$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: La preimagen de la vecindad $U$ de $x$ es una unión disjunta de abiertos (en azul), y cada uno se proyecta homeomorfamente a $U$ vía $p$.
+
+\medskip
+Ahora un poco más de terminología.
+
+\begin{defn}[Vecindad regular y hojas]\label{defn:hojas}
+Sea $p\colon\tilde X\to X$ un espacio cubriente.
+\begin{itemize}
+  \item A una vecindad $U$ como en la Definición~\ref{defn:cubriente} se le llama \emph{vecindad regular}.
+  \item A los abiertos de $p^{-1}(U)$ que se proyectan homeomorfamente a $U$ vía $p$ se les llama \emph{hojas} de $\tilde X$ sobre $U$.
+\end{itemize}
+\end{defn}
+
+En el dibujo, las hojas son justamente las tortillas de arriba.
+
+\medskip\noindent\textbf{Observaciones.}
+\begin{itemize}
+  \item Si $U$ es conexo, entonces las hojas sobre $U$ son las componentes conexas de $p^{-1}(U)$. Se pide que $U$ sea conexo porque en la definición en ningún momento se pidió que la vecindad lo fuera: puede ser cualquier vecindad que cumpla la propiedad de la definición.
+  \item El número de hojas sobre $U$ es la cardinalidad de $p^{-1}(x)$.
+  \item Este número es localmente constante: para cada $x\in X$ hay un abierto de $X$ tal que, para cualquier punto $y$ de ese abierto, $p^{-1}(y)$ tiene la misma cardinalidad que $p^{-1}(x)$.
+\end{itemize}
+Como consecuencia inmediata, si $X$ es conexo, la preimagen de cualquier punto tiene siempre la misma cantidad de puntos: si $x,y\in X$, los conjuntos $p^{-1}(x)$ y $p^{-1}(y)$ están en biyección. Esto se desprende de la definición de cubriente, y verificarlo es un ejercicio muy sencillo.
+
+\subsection*{Ejemplos}
+
+Antes de ver ejemplos interesantes, se ven algunos que podrían no ser tan interesantes.
+
+\begin{enumerate}
+  \item La función identidad $\mathrm{Id}\colon X\to X$ es un cubriente. Tiene su valor, pero no es la proyección más interesante del mundo.
+  \item Se toman copias de $X$, tantas como se quiera, y la proyección
+  \[
+    p\colon\bigsqcup_{\alpha\in I}X\to X
+  \]
+  que en cada copia es la identidad. Es muy fácil ver que es una proyección cubriente: para cualquier punto $x\in X$ se puede tomar $U=X$ como vecindad regular, y su preimagen es la unión disjunta de las copias, cada una de las cuales se proyecta homeomorfamente a $U=X$.
+  \item Este ejemplo se generaliza: si $p\colon\tilde X\to X$ y $q\colon\hat X\to X$ son cubrientes, entonces
+  \[
+    r\colon\tilde X\sqcup\hat X\to X,
+  \]
+  definida de la manera obvia ($r$ es $p$ en $\tilde X$ y es $q$ en $\hat X$), también es una proyección cubriente.
+\end{enumerate}
+
+Por estos ejemplos, para estudiar los cubrientes de un espacio $X$ basta concentrarse en el caso en que $X$ es conexo y el espacio de arriba también es conexo: los demás se pueden ver esencialmente como uniones de cubrientes de este tipo. De aquí en adelante solo se consideran espacios conexos y sus cubrientes conexos.
+
+\medskip
+El primer ejemplo interesante es el que ya se conoce:
+\begin{enumerate}\setcounter{enumi}{3}
+  \item La función
+  \[
+    p\colon\mathbb{R}\to S^1,\qquad x\mapsto e^{2\pi ix}.
+  \]
+  En vez de pensar a $\mathbb{R}$ como una línea recta, se puede pensar como una espiral que se proyecta hacia abajo a $S^1$. Es un cubriente: para cada punto del círculo hay un intervalo suficientemente pequeño a su alrededor cuya preimagen consiste en copias de ese intervalo, que se proyectan homeomorfamente vía $p$ al intervalo de abajo.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  \draw[thick] (260.0,45.0) -- (259.3,47.9) -- (257.1,50.7) -- (253.5,53.5) -- (248.5,56.1) -- (242.4,58.5) -- (235.3,60.7) -- (227.2,62.6) -- (218.5,64.3) -- (209.4,65.6) -- (200.0,66.6) -- (190.6,67.3) -- (181.5,67.7) -- (172.8,67.8) -- (164.7,67.6) -- (157.6,67.2) -- (151.5,66.5) -- (146.5,65.6) -- (142.9,64.6) -- (140.7,63.4) -- (140.0,62.3) -- (140.7,61.1) -- (142.9,60.0) -- (146.5,59.0) -- (151.5,58.1) -- (157.6,57.4) -- (164.7,56.9) -- (172.8,56.7) -- (181.5,56.8) -- (190.6,57.2) -- (200.0,57.9) -- (209.4,58.9) -- (218.5,60.3) -- (227.2,61.9) -- (235.3,63.9) -- (242.4,66.0) -- (248.5,68.5) -- (253.5,71.1) -- (257.1,73.8) -- (259.3,76.7) -- (260.0,79.6) -- (259.3,82.5) -- (257.1,85.3) -- (253.5,88.1) -- (248.5,90.7) -- (242.4,93.1) -- (235.3,95.3) -- (227.2,97.2) -- (218.5,98.8) -- (209.4,100.2) -- (200.0,101.2) -- (190.6,101.9) -- (181.5,102.3) -- (172.8,102.4) -- (164.7,102.2) -- (157.6,101.7) -- (151.5,101.0) -- (146.5,100.1) -- (142.9,99.1) -- (140.7,98.0) -- (140.0,96.8) -- (140.7,95.7) -- (142.9,94.5) -- (146.5,93.5) -- (151.5,92.7) -- (157.6,92.0) -- (164.7,91.5) -- (172.8,91.3) -- (181.5,91.4) -- (190.6,91.8) -- (200.0,92.5) -- (209.4,93.5) -- (218.5,94.8) -- (227.2,96.5) -- (235.3,98.4) -- (242.4,100.6) -- (248.5,103.0) -- (253.5,105.6) -- (257.1,108.4) -- (259.3,111.2) -- (260.0,114.1) -- (259.3,117.0) -- (257.1,119.9) -- (253.5,122.6) -- (248.5,125.2) -- (242.4,127.6) -- (235.3,129.8) -- (227.2,131.7) -- (218.5,133.4) -- (209.4,134.7) -- (200.0,135.8) -- (190.6,136.5) -- (181.5,136.8) -- (172.8,136.9) -- (164.7,136.7) -- (157.6,136.3) -- (151.5,135.6) -- (146.5,134.7) -- (142.9,133.7) -- (140.7,132.6) -- (140.0,131.4) -- (140.7,130.2) -- (142.9,129.1) -- (146.5,128.1) -- (151.5,127.2) -- (157.6,126.5) -- (164.7,126.1) -- (172.8,125.9) -- (181.5,125.9) -- (190.6,126.3) -- (200.0,127.0) -- (209.4,128.1) -- (218.5,129.4) -- (227.2,131.0) -- (235.3,133.0) -- (242.4,135.2) -- (248.5,137.6) -- (253.5,140.2) -- (257.1,142.9) -- (259.3,145.8) -- (260.0,148.7);
+  \draw[very thick,extremo] (220.6,63.9) -- (216.6,64.6) -- (212.5,65.2) -- (208.4,65.7) -- (204.2,66.2) -- (200.0,66.6) -- (195.8,67.0) -- (191.6,67.3) -- (187.5,67.5) -- (183.4,67.7) -- (179.4,67.8);
+  \draw[very thick,extremo] (220.6,98.5) -- (216.6,99.2) -- (212.5,99.8) -- (208.4,100.3) -- (204.2,100.8) -- (200.0,101.2) -- (195.8,101.6) -- (191.6,101.8) -- (187.5,102.1) -- (183.4,102.2) -- (179.4,102.3);
+  \draw[very thick,extremo] (220.6,133.0) -- (216.6,133.7) -- (212.5,134.3) -- (208.4,134.9) -- (204.2,135.3) -- (200.0,135.8) -- (195.8,136.1) -- (191.6,136.4) -- (187.5,136.6) -- (183.4,136.8) -- (179.4,136.9);
+  \draw[-{Stealth[length=6pt]}] (200,172) -- (200,222);
+  \draw[thick,azul] (200,240) ellipse (60 and 10);
+  \draw[very thick,extremo] (220.6,249.4) -- (216.6,249.6) -- (212.5,249.8) -- (208.4,249.9) -- (204.2,250.0) -- (200.0,250.0) -- (195.8,250.0) -- (191.6,249.9) -- (187.5,249.8) -- (183.4,249.6) -- (179.4,249.4);
+  \node at (212,197) {\small $p$};
+  \node at (285,90) {$\mathbb{R}$};
+  \node[azul] at (285,240) {$S^1$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: $\mathbb{R}$ como una espiral que se proyecta hacia abajo al círculo. La preimagen del intervalo pequeño de $S^1$ (en verde) consiste en copias de ese intervalo.
+
+\begin{enumerate}\setcounter{enumi}{4}
+  \item Otros cubrientes del círculo: para $n\in\mathbb{N}$ se define
+  \[
+    p\colon S^1\to S^1,\qquad z\mapsto z^n,
+  \]
+  donde $S^1$ se ve como los complejos unitarios. Como en el ejemplo anterior, cada punto del círculo tiene una vecindad cuya preimagen es una unión disjunta de intervalos, y
+  \[
+    |p^{-1}(z)|=n,
+  \]
+  pues los elementos de $p^{-1}(z)$ son justamente las $n$ raíces $n$-ésimas de $z$. Si $n=1$, esta es la función identidad.
+\end{enumerate}
+
+\subsection*{Hacia la clasificación de cubrientes}
+
+El ejemplo de $\mathbb{R}\to S^1$ y los cubrientes $z\mapsto z^n$ son todos los cubrientes conexos de la circunferencia. Esto no es del todo obvio, pero se va a demostrar cuando se desarrolle la teoría de espacios cubrientes.
+
+A modo de \emph{spoiler}: se sugiere una correspondencia entre estos cubrientes y los subgrupos del grupo fundamental del círculo, $\pi_1(S^1)\cong\mathbb{Z}$. La imagen del homomorfismo inducido en grupos fundamentales por $\mathbb{R}\to S^1$ es trivial, así que este cubriente corresponde al subgrupo trivial de $\mathbb{Z}$; mientras que la imagen del inducido por $z\mapsto z^n$ es $n\mathbb{Z}$, un subgrupo de $\mathbb{Z}$.
+
+Ese es el objetivo de la teoría de cubrientes, y es lo que va a decir el \emph{teorema de clasificación de cubrientes conexos}: hay una correspondencia entre los cubrientes conexos de un espacio y los subgrupos de su grupo fundamental. Esta correspondencia da una especie de diccionario de ida y vuelta entre información de los subgrupos del grupo fundamental y los cubrientes. Por ejemplo, va a ser muy útil para estudiar subgrupos de grupos libres: si se toma una \guillemotleft{}florecita\guillemotright{} con $3$ pétalos, su grupo fundamental es el grupo libre $F_3$, y los subgrupos de $F_3$ se pueden estudiar estudiando los cubrientes de esa florecita.
+
+% ---- la-propiedad-de-levantamiento-de-homotopias ----
+\clearpage
+\renewcommand{\videoid}{gurE_L4nTK8}
+\unidad{3}{3}
+\phantomsection\addcontentsline{toc}{section}{3.2\quad La propiedad de levantamiento de homotopías}
+\section*{3.2\quad La propiedad de levantamiento de homotopías}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=gurE_L4nTK8}{\guillemotleft{}La propiedad de levantamiento de homotopías para cubrientes\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se define el levantamiento de una función con respecto a un cubriente y se demuestra el teorema de levantamiento de homotopías: una homotopía cuya primera etapa ya se levantó se levanta de manera única.
+\normalsize
+
+\subsection*{Levantamientos}
+
+Esta propiedad es probablemente la más importante, la más fundamental, de los espacios cubrientes. Para comenzar se da la definición de levantamiento.
+
+\begin{defn}[Levantamiento]\label{defn:levantamiento}
+Sea $p\colon\tilde X\to X$ un cubriente y sea $f\colon Y\to X$ una función. Un \emph{levantamiento} de $f$ con respecto a $p$ es una función $\tilde f\colon Y\to\tilde X$ tal que $p\circ\tilde f=f$.
+\end{defn}
+
+Esencialmente se tiene el siguiente diagrama, y que $\tilde f$ sea un levantamiento quiere decir justamente que el diagrama conmuta.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm]
+  \node (y) at (40,200) {$Y$};
+  \node (xt) at (300,30) {$\tilde X$};
+  \node (x) at (300,200) {$X$};
+  \draw[->] (y) -- node[below,font=\small] {$f$} (x);
+  \draw[->] (xt) -- node[right,font=\small] {$p$} (x);
+  \draw[->,dashed,azul] (y) -- node[above left,font=\small] {$\tilde f$} (xt);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{El teorema}
+
+Ahora sí se enuncia el teorema de levantamiento de homotopías. Se comienza con un cubriente como el de la definición y una homotopía, es decir, una función $f_t\colon Y\to X$ parametrizada por $t\in I$, que se escribe como una función $H\colon Y\times I\to X$, $H(y,t)=f_t(y)$. Se supone que ya se levantó la primera etapa de la homotopía, es decir, $f_0$; esto es muy importante: se podrá afirmar que se levanta toda la homotopía, pero siempre hay que tener desde el principio un levantamiento de la primera etapa.
+
+\begin{teo}[Levantamiento de homotopías]\label{teo:levantamiento-homotopias}
+Sea $p\colon\tilde X\to X$ un cubriente, sea $f_t\colon Y\to X$ una homotopía y sea $\tilde f_0\colon Y\to\tilde X$ un levantamiento de $f_0$. Entonces existe una única homotopía $\tilde f_t\colon Y\to\tilde X$ que levanta a cada uno de los $f_t$ y que comienza en el levantamiento dado $\tilde f_0$.
+\end{teo}
+
+En términos de un diagrama: si $H\colon Y\times I\to X$ es la homotopía, se tiene el siguiente diagrama, en el que $Y\times\{0\}$ se ve contenido en $Y\times I$ como la primera etapa de la homotopía y $\tilde f_0$ es el levantamiento que ya se conoce. La conclusión del teorema es que existe una función $\tilde H\colon Y\times I\to\tilde X$ (la homotopía $\tilde f_t$) que se muestra con la flecha punteada, de manera que todo el diagrama conmuta.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm]
+  \node (a) at (20,40) {$Y\times\{0\}$};
+  \node (b) at (330,40) {$\tilde X$};
+  \node (c) at (20,230) {$Y\times I$};
+  \node (d) at (330,230) {$X$};
+  \draw[->] (a) -- node[above,font=\small] {$\tilde f_0$} (b);
+  \draw[->] (a) -- (c);
+  \draw[->] (c) -- node[below,font=\small] {$H$} (d);
+  \draw[->] (b) -- node[right,font=\small] {$p$} (d);
+  \draw[->,dashed,azul] (c) -- node[above right,font=\small,pos=0.4] {$\tilde H$} (b);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Demostración}
+
+\begin{proof}[Demostración del Teorema~\ref{teo:levantamiento-homotopias}]
+Sea $H\colon Y\times I\to X$ la homotopía. Se considera una cubierta abierta $\{U_\alpha\}$ de $X$ tal que cada $U_\alpha$ es una vecindad regular (esto se puede hacer por la definición de cubriente), de modo que $p^{-1}(U_\alpha)$ es una unión disjunta de abiertos de $\tilde X$, cada uno de los cuales se proyecta homeomorfamente a $U_\alpha$ vía $p$. Se fija $y_0\in Y$; a partir de ahora este punto está fijo.
+
+\medskip\noindent\emph{Un dibujo para entender lo que se va a hacer.} Se dibuja $Y\times I$ pensando que los círculos horizontales son copias de $Y$ y que las líneas verticales son copias de $I$. Se considera la línea vertical $\{y_0\}\times I$, que se manda con $H$ en $X$, el cual está cubierto por vecindades regulares.
+
+Para cada punto $(y_0,t)$ de esa línea existe una vecindad que se puede pensar como una caja, es decir, el producto de una vecindad abierta conexa de $y_0$ en $Y$ por un intervalo abierto, tal que $H$ manda esa caja dentro de alguno de los $U_\alpha$. Esto se puede hacer para cualquier punto de la línea, con cajas de diferentes tamaños, hasta cubrir toda la línea $\{y_0\}\times I$. Por un argumento de compacidad muy estándar se obtiene una vecindad tubular alrededor de esa línea contenida en la unión de las cajas. En resumen, se puede encontrar una vecindad abierta $N$ de $y_0$ en $Y$ (que se puede tomar conexa) y una partición
+\[
+  0=t_0<t_1<\cdots<t_m=1
+\]
+tales que $H(N\times[t_i,t_{i+1}])$ está contenido en alguno de los $U_\alpha$ para cada $i$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \fill[extremo,opacity=0.15] (40,225) rectangle (90,260);
+  \draw[gray] (40,60) rectangle (90,260);
+  \draw[gray] (40,225) -- (90,225); \draw[gray] (40,190) -- (90,190);
+  \draw[gray] (40,100) -- (90,100);
+  \fill (65,160) circle (1.2); \fill (65,148) circle (1.2); \fill (65,136) circle (1.2);
+  \draw[very thick,azul] (40,260) -- (90,260);
+  \node at (65,40) {$N$};
+  \node[anchor=west,font=\small] at (97,260) {$t_0=0$};
+  \node[anchor=west,font=\small] at (97,225) {$t_1$};
+  \node[anchor=west,font=\small] at (97,190) {$t_2$};
+  \node[anchor=west,font=\small] at (97,60) {$t_m=1$};
+  \draw[gray] (330,30) rectangle (530,110); \node at (550,70) {$\tilde X$};
+  \draw[thick,azul] (420,70) ellipse (45 and 20);
+  \draw[gray] (330,190) rectangle (530,270); \node at (550,230) {$X$};
+  \draw[thick] (420,230) ellipse (45 and 20);
+  \fill[extremo,opacity=0.15] (420,230) ellipse (45 and 20);
+  \node[font=\small] at (470,255) {$U_\alpha$};
+  \node[azul,font=\small] at (470,95) {$\tilde U$};
+  \draw[->,gray] (420,118) -- (420,182); \node[font=\small] at (433,150) {$p$};
+  \draw[->,gray] (170,240) -- (300,230); \node[font=\small] at (235,218) {$H$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: la franja $N\times I$ dividida por la partición $t_0<\cdots<t_m$. El borde inferior $N\times\{0\}$ (en azul) ya está levantado, y cada cajita $N\times[t_i,t_{i+1}]$ se manda con $H$ dentro de algún $U_\alpha$.
+
+\medskip\noindent\emph{Levantamiento en la franja $N\times I$.} Se define el levantamiento $\tilde H$ caja por caja, comenzando con la primera, $N\times[t_0,t_1]$. Su imagen bajo $H$ está contenida en algún $U_\alpha$. Por definición de vecindad regular, $p^{-1}(U_\alpha)$ es una unión disjunta de abiertos, cada uno de los cuales se proyecta homeomorfamente a $U_\alpha$ vía $p$. El borde inferior $N\times\{0\}$ ya está levantado: por hipótesis se tiene el levantamiento $\tilde f_0$ de $f_0$, que es la restricción de $\tilde H$ a $Y\times\{0\}$. Como $\tilde f_0$ es un levantamiento, la imagen de $N\times\{0\}$ está en $p^{-1}(U_\alpha)$, y como $N$ es conexo, cae en uno solo de esos abiertos, digamos $\tilde U$. Entonces se puede tomar el homeomorfismo inverso $(p|_{\tilde U})^{-1}\colon U_\alpha\to\tilde U$ y definir el levantamiento de la primera cajita como
+\[
+  \tilde H=(p|_{\tilde U})^{-1}\circ H\quad\text{en }N\times[t_0,t_1].
+\]
+Este es un levantamiento de la primera cajita, y coincide con $\tilde f_0$ en $N\times\{0\}$.
+
+Se aplica el mismo truco para ir levantando todas las demás cajitas: primero la segunda, luego la tercera, y así, por inducción. En cada paso, el borde inferior de la cajita ya está levantado, y se levanta la caja usando el homeomorfismo inverso de la hoja que contiene a ese borde. Así se obtiene el levantamiento en toda la franja $N\times I$, que es solo un pedazo del levantamiento que se quiere construir. Como $y_0$ era arbitrario, se tiene un levantamiento en una franja alrededor de cada punto de $Y$.
+
+\medskip\noindent\emph{Los levantamientos de las franjas coinciden.} El problema es que, en principio, estos levantamientos no están relacionados entre sí. Lo que hay que ver es que, al levantar todas las franjas de un solo golpe, se define una función continua; la continuidad en cada franja es clara, y lo que hay que verificar es qué pasa cuando dos franjas se traslapan: en el traslape, ?`los levantamientos coinciden? Para esto se hace un pequeño paréntesis: se demuestra la unicidad del levantamiento cuando $Y$ consiste solamente de un punto, es decir, cuando la homotopía es un camino.
+
+\emph{Unicidad cuando $Y$ es un punto.} En este caso la homotopía es un camino $H\colon I\to X$ y la primera etapa es el punto inicial $H(0)$, que por hipótesis ya está levantado. Supóngase que hay dos levantamientos $\tilde H,\tilde H'\colon I\to\tilde X$ de $H$ tales que $\tilde H(0)=\tilde H'(0)$ (los dos comienzan en el mismo lugar, el levantamiento dado de la primera etapa). Se particiona el intervalo $I$ de manera que cada uno de los intervalos de la partición caiga en una vecindad regular de $X$, que es exactamente la misma construcción de las cajitas, pero con cajas muy flacas. Sea $U$ una vecindad regular que contiene a la imagen del primer intervalo. La preimagen $p^{-1}(U)$ es una unión disjunta de abiertos, cada uno de los cuales se proyecta homeomorfamente a $U$. Como $\tilde H(0)=\tilde H'(0)$, la imagen de la primera parte de $\tilde H$ y de $\tilde H'$ está en uno solo de estos abiertos (el que contiene a ese punto), y restringida a ese abierto la función $p$ es un homeomorfismo. La única forma de levantar ese pedacito de camino es utilizando el inverso de este homeomorfismo; por lo tanto $\tilde H$ y $\tilde H'$ coinciden en el primer intervalo. Después, por inducción, coinciden en cada uno de los intervalos siguientes. De estos tres hechos (el diagrama conmuta, la preimagen es una unión disjunta de abiertos y $p$ restringida al abierto relevante es un homeomorfismo) se desprende que $\tilde H=\tilde H'$. Esto demuestra la unicidad cuando $Y$ es un punto.
+
+\emph{Cuando las franjas se traslapan.} Se regresa al dibujo de $Y\times I$. Si se tienen dos franjas que se traslapan, se puede levantar cada una de ellas. Para cada punto $y$ del traslape, los levantamientos de las dos franjas restringidos a la línea $\{y\}\times I$ son dos levantamientos del mismo camino $H|_{\{y\}\times I}$ que comienzan en el mismo punto, $\tilde f_0(y)$. Por la unicidad que acaba de verificarse, estos dos levantamientos coinciden. Es decir, en los puntos donde se traslapan, los levantamientos de las dos franjas coinciden. Entonces se pueden levantar todas las franjas ``sin ningún remordimiento'' y se obtiene un buen levantamiento $\tilde H\colon Y\times I\to\tilde X$ de todo $Y\times I$, que es continuo porque lo es en cada franja.
+
+Finalmente, la unicidad del levantamiento en general se sigue esencialmente del mismo argumento que se acaba de hacer para el caso en que $Y$ es un punto. Este último argumento se deja de tarea; es muy cortito, pero es muy bueno para terminar de entender la demostración.
+\end{proof}
+
+Este es el teorema de levantamiento de homotopías, que es uno de los temas más importantes y más básicos de los cubrientes: se acaba de demostrar esencialmente a partir de la pura definición de cubriente, pero tiene una cantidad de implicaciones muy interesantes y será muy útil para demostrar eventualmente el teorema de clasificación de cubrientes.
+
+% ---- el-homomorfismo-inducido-por-un-cubriente ----
+\clearpage
+\renewcommand{\videoid}{jjm_k9aTTyE}
+\unidad{3}{5}
+\phantomsection\addcontentsline{toc}{section}{3.3\quad El homomorfismo inducido en grupos fundamentales por un cubriente}
+\section*{3.3\quad El homomorfismo inducido en grupos fundamentales por un cubriente}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=jjm_k9aTTyE}{\guillemotleft{}El homomorfismo inducido por un cubriente\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se demuestra que el homomorfismo inducido en grupos fundamentales por una proyección cubriente es inyectivo y se describe su imagen, usando el teorema de levantamiento de homotopías.
+\normalsize
+
+\subsection*{La pregunta}
+
+Si $p\colon\tilde X\to X$ es una proyección cubriente, se tiene el homomorfismo inducido en grupos fundamentales
+\[
+  p_*\colon\pi_1(\tilde X,\tilde x_0)\to\pi_1(X,x_0),
+\]
+donde $x_0=p(\tilde x_0)$. La pregunta es si este homomorfismo cumple alguna propiedad. Como \emph{spoiler}: va a resultar que $p_*$ es inyectivo, y la forma de demostrarlo es utilizar el teorema de levantamiento de homotopías (Teorema~3.4), que se demostró en el video anterior y que se recuerda aquí: dado un cubriente $p\colon\tilde X\to X$, una homotopía $f_t\colon Y\to X$ y un levantamiento $\tilde f_0\colon Y\to\tilde X$ de $f_0$, existe una única homotopía $\tilde f_t\colon Y\to\tilde X$ que levanta a cada $f_t$ (y que comienza en $\tilde f_0$).
+
+\subsection*{Dos casos particulares del teorema}
+
+Se observa qué dice el teorema de levantamiento en un par de casos particulares.
+
+\medskip\noindent\textbf{El caso $Y=\{\mathrm{pt}\}$.} Si $Y$ consiste de un solo punto, una homotopía $Y\times I\to X$ es simplemente una función $I\to X$, es decir, un camino. Entonces el teorema dice que siempre se puede encontrar un levantamiento de un camino a $\tilde X$. Además, ese levantamiento es único si se dice exactamente a qué punto se va a levantar el punto inicial: si $x_0$ es el punto inicial del camino, solamente se puede levantar a algún punto de $p^{-1}(x_0)$, porque el diagrama tiene que conmutar. Una vez que se escoge a cuál, en automático se tiene un único levantamiento del camino.
+
+\begin{cor}[Propiedad de levantamiento de caminos]\label{cor:levantamiento-caminos}
+Sea $p\colon\tilde X\to X$ un cubriente, sea $\gamma\colon I\to X$ un camino y sea $\tilde x\in p^{-1}(\gamma(0))$. Entonces existe un único camino $\tilde\gamma\colon I\to\tilde X$ tal que $p\circ\tilde\gamma=\gamma$ y $\tilde\gamma(0)=\tilde x$.
+\end{cor}
+
+A este caso particular se le llama la \emph{propiedad de levantamiento de caminos}: se dice que una proyección cubriente tiene la propiedad de levantamiento de caminos.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (330,20) rectangle (510,95); \node at (535,45) {$\tilde X$};
+  \fill[extremo] (360,45) circle (3); \fill[extremo] (395,60) circle (3); \fill[extremo] (430,40) circle (3); \fill[extremo] (470,65) circle (3);
+  \node[extremo,font=\small] at (415,82) {$p^{-1}(x_0)$};
+  \draw[gray] (330,150) rectangle (510,225); \node at (535,175) {$X$};
+  \fill[extremo] (395,190) circle (3.5); \node[extremo,font=\small] at (410,208) {$x_0$};
+  \draw[thick] (60,200) -- (180,200); \node at (40,200) {$I$};
+  \draw[->,gray] (200,200) -- (310,195); \node[font=\small] at (255,183) {$\gamma$};
+  \draw[->,gray] (420,102) -- (420,142); \node[font=\small] at (434,125) {$p$};
+  \draw[->,dashed,azul] (120,175) -- (320,70); \node[azul,font=\small] at (200,100) {$\tilde\gamma$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: un camino en $X$ con punto inicial $x_0$ se levanta, de manera única, una vez que se elige a cuál de los puntos de $p^{-1}(x_0)$ se levanta el punto inicial.
+
+\medskip\noindent\textbf{Una observación sobre caminos constantes.}
+
+\begin{lema}\label{lema:camino-constante}
+El levantamiento de un camino constante es un camino constante.
+\end{lema}
+
+\begin{proof}
+Sea $\gamma$ un camino constante en $x\in X$. Para levantarlo se escoge dónde levantar el punto inicial, y luego no es posible moverse: en el momento en que el levantamiento se moviera un poquito, tendría que moverse también un poquito su imagen en $X$. Dicho de otra forma, el levantamiento debe estar contenido en $p^{-1}(x)$. Pero este conjunto, por definición de cubriente, es un subconjunto discreto de $\tilde X$, y por lo tanto cualquier camino que cae en este conjunto discreto tiene que ser constante.
+\end{proof}
+
+\medskip\noindent\textbf{El caso $Y=I$.} Ahora el teorema dice que cualquier homotopía de caminos $H\colon I\times I\to X$ se levanta a una homotopía de caminos en $\tilde X$, siempre que se levante la primera etapa de la homotopía, es decir, el camino inicial que se va a deformar. Pero se tiene todavía más. Supóngase que $H$ es una homotopía relativa a $\{0,1\}$ entre dos caminos. Entonces el dibujo es el siguiente: el camino inicial va a algún camino de $X$ en la etapa de arriba y en la etapa de abajo va a dar a algún otro camino, que comparte extremos con el primero, y cada etapa horizontal va a dar a un camino con esos mismos extremos. Por lo tanto, los segmentos verticales laterales de $I\times I$ (en la figura, los lados que se dibujan en verde) se mandan a los puntos extremos, es decir, determinan caminos constantes en $X$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (30,60) rectangle (130,160);
+  \draw[gray] (30,85) -- (130,85); \draw[gray] (30,110) -- (130,110); \draw[gray] (30,135) -- (130,135);
+  \draw[very thick] (30,60) -- (130,60);
+  \draw[very thick,azul] (30,160) -- (130,160);
+  \draw[very thick,extremo] (30,60) -- (30,160); \draw[very thick,extremo] (130,60) -- (130,160);
+  \node at (80,40) {$I\times I$};
+  \draw[gray] (380,10) rectangle (560,100); \node at (585,35) {$\tilde X$};
+  \draw[thick] (410,65) .. controls (440,35) and (500,85) .. (530,45);
+  \fill[extremo] (410,65) circle (3.5); \fill[extremo] (530,45) circle (3.5);
+  \draw[gray] (380,165) rectangle (560,255); \node at (585,190) {$X$};
+  \draw[thick] (410,220) .. controls (440,190) and (500,240) .. (530,200);
+  \draw[gray] (410,220) .. controls (430,205) and (500,225) .. (530,200);
+  \draw[thick,azul] (410,220) .. controls (440,240) and (500,215) .. (530,200);
+  \fill[extremo] (410,220) circle (3.5); \fill[extremo] (530,200) circle (3.5);
+  \draw[->,gray] (470,108) -- (470,158); \node[font=\small] at (485,135) {$p$};
+  \draw[->,gray] (170,95) -- (360,50); \node[font=\small] at (255,58) {$\tilde H$};
+  \draw[->,gray] (170,130) -- (360,200); \node[font=\small] at (255,185) {$H$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: una homotopía $H$ relativa a $\{0,1\}$ y su levantamiento $\tilde H$. Los lados verticales de $I\times I$ (en verde) se mandan a los extremos, y por el Lema~\ref{lema:camino-constante} su levantamiento es constante.
+
+\begin{lema}\label{lema:levantamiento-rel}
+Sean $\alpha,\beta\colon I\to X$ caminos y sea $H\colon I\times I\to X$ una homotopía entre ellos relativa a $\{0,1\}$. Sea $\tilde\alpha$ un levantamiento de $\alpha$ y sea $\tilde H\colon I\times I\to\tilde X$ el levantamiento de $H$ que comienza en $\tilde\alpha$ (Teorema~3.4). Entonces $\tilde H$ también es una homotopía relativa a $\{0,1\}$; en particular, todas las etapas de $\tilde H$ tienen los mismos extremos.
+\end{lema}
+
+\begin{proof}
+Los lados verticales $\{0\}\times I$ y $\{1\}\times I$ de $I\times I$ se mandan con $H$ a caminos constantes en $X$, pues $H$ es relativa a $\{0,1\}$. Su levantamiento a $\tilde X$ (la restricción de $\tilde H$) es un levantamiento de un camino constante y, por el Lema~\ref{lema:camino-constante}, es también un camino constante. Es decir, conforme se levanta la homotopía, los extremos de las etapas se quedan fijos. Resumidas cuentas: al levantar la homotopía $H$, $\tilde H$ también es una homotopía relativa a $\{0,1\}$.
+\end{proof}
+
+\subsection*{El resultado principal}
+
+Esta última observación se utiliza a continuación.
+
+\begin{prop}\label{prop:inyectivo}
+Sea $p\colon\tilde X\to X$ una proyección cubriente. Entonces
+\[
+  p_*\colon\pi_1(\tilde X,\tilde x_0)\to\pi_1(X,x_0)
+\]
+es inyectivo. Más aún, la imagen $p_*(\pi_1(\tilde X,\tilde x_0))\le\pi_1(X,x_0)$ consiste de los lazos en $X$ basados en $x_0$ que se levantan a lazos en $\tilde X$ basados en $\tilde x_0$.
+\end{prop}
+
+Este es el resultado principal del video.
+
+\begin{proof}
+\emph{Inyectividad.} Como $p_*$ es un homomorfismo, basta demostrar que su núcleo es trivial. Sea $[f]\in\ker p_*$, representado por un lazo $f\colon I\to\tilde X$ basado en $\tilde x_0$. Entonces el lazo $p\circ f\colon I\to X$ es homotópico relativo a $\{0,1\}$ al lazo constante $c_{x_0}$, mediante una homotopía $H\colon I\times I\to X$. Esta homotopía se puede levantar a una homotopía $\tilde H\colon I\times I\to\tilde X$ que comienza en $f$ (que es un levantamiento de $p\circ f$). Por lo observado anteriormente (Lema~\ref{lema:levantamiento-rel}), $\tilde H$ es una homotopía relativa a $\{0,1\}$ de $f$ al levantamiento del lazo constante $c_{x_0}$ que comienza en $\tilde x_0$, que por el Lema~\ref{lema:camino-constante} es el lazo constante $c_{\tilde x_0}$. Por lo tanto $[f]=1$, y así $\ker p_*=1$. Esto demuestra que $p_*$ es inyectivo.
+
+\medskip\noindent\emph{La imagen.} Sea $\gamma$ un lazo en $X$ basado en $x_0$. Si $\gamma$ se levanta a un lazo $\tilde\gamma$ en $\tilde X$ basado en $\tilde x_0$, entonces $[\gamma]=p_*[\tilde\gamma]$ está en la imagen, pues $\gamma$ es justamente el proyectado de $\tilde\gamma$. Así que los lazos que se levantan a lazos están contenidos en la imagen.
+
+Recíprocamente, hay que ver que todos los elementos de la imagen son lazos que se levantan a lazos. Si $[\gamma]\in p_*(\pi_1(\tilde X,\tilde x_0))$, existe una clase $[\beta]\in\pi_1(\tilde X,\tilde x_0)$ tal que $[p\circ\beta]=[\gamma]$, es decir, $p\circ\beta\simeq\gamma$ relativa a $\{0,1\}$. En principio no se sabe si $\gamma$ se levanta a un lazo, pero se sabe que es homotópico a $p\circ\beta$, que sí se levanta a un lazo, a saber $\beta$. La homotopía entre $p\circ\beta$ y $\gamma$ se levanta, comenzando en $\beta$ (que levanta a $p\circ\beta$), a una homotopía en $\tilde X$ que, por el Lema~\ref{lema:levantamiento-rel}, es relativa a $\{0,1\}$. En la última etapa de la homotopía (o en la primera, según como se vea) se obtiene un levantamiento de $\gamma$, que comienza en $\tilde x_0$ y, por ser la homotopía relativa a $\{0,1\}$, termina en $\tilde x_0$. Entonces $\gamma$ se levanta a un lazo basado en $\tilde x_0$. Para esta última parte de la demostración se usa fuertemente el teorema de levantamiento de homotopías.
+\end{proof}
+
+% ---- el-numero-de-hojas-de-un-cubriente ----
+\clearpage
+\renewcommand{\videoid}{9VcsyAgSIjc}
+\unidad{3}{9}
+\phantomsection\addcontentsline{toc}{section}{3.4\quad El número de hojas de un cubriente y el grupo fundamental}
+\section*{3.4\quad El número de hojas de un cubriente y el grupo fundamental}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=9VcsyAgSIjc}{\guillemotleft{}El número de hojas de un cubriente y su grupo fundamental\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se demuestra que el número de hojas de un cubriente, con espacio base y espacio cubriente conexos por trayectorias, es el índice de la imagen del grupo fundamental del espacio cubriente en el grupo fundamental del espacio base.
+\normalsize
+
+\subsection*{El enunciado}
+
+En este video se enuncia y se demuestra un solo resultado. Recuérdese que el número de hojas de un cubriente $p\colon\tilde X\to X$ se puede pensar como el número de preimágenes de cualquier punto de $X$.
+
+\begin{prop}\label{prop:hojas-indice}
+Sea $p\colon\tilde X\to X$ un cubriente con $\tilde X$ y $X$ conexos por trayectorias. Entonces el número de hojas del cubriente es igual al índice de
+\[
+  p_*(\pi_1(\tilde X,\tilde x_0))\quad\text{en}\quad\pi_1(X,x_0).
+\]
+\end{prop}
+
+Aquí $p_*(\pi_1(\tilde X,\tilde x_0))$ es la imagen del homomorfismo inducido en grupos fundamentales, que es un subgrupo de $\pi_1(X,x_0)$.
+
+\subsection*{La demostración}
+
+Para simplificar la notación se escribe
+\[
+  G=\pi_1(X,x_0),\qquad H=p_*(\pi_1(\tilde X,\tilde x_0))\le G .
+\]
+El subgrupo $H$ no es necesariamente normal en $G$, pero se puede tomar el conjunto de clases laterales $G/H$, cuyos elementos se escriben $H[g]$. Lo que se quiere hacer es construir una biyección
+\[
+  \Phi\colon G/H\to p^{-1}(x_0)
+\]
+entre el conjunto de clases laterales y la preimagen (o fibra) de $x_0$.
+
+\medskip\noindent\textbf{Una observación.} Sea $g$ un lazo basado en $x_0$ y sea $\tilde g$ su levantamiento con $\tilde g(0)=\tilde x_0$ (recuérdese que siempre se puede levantar un camino, y de manera única una vez que se especifica el punto inicial del levantamiento; Corolario~3.5). Si $[h]\in H$, entonces $hg$ se levanta a $\tilde h\tilde g$, que tiene el mismo punto final que $\tilde g$.
+
+En efecto, el producto $hg$ recorre primero $h$ y luego $g$, así que para levantarlo se levanta primero $h$ y luego se va levantando $g$. Como $[h]$ está en $H$, que es la imagen del grupo fundamental del cubriente, por lo demostrado en el video anterior (Proposición~3.8) el lazo $h$ se levanta a un lazo $\tilde h$ en $\tilde X$ basado en $\tilde x_0$. En cambio, $g$ no tiene por qué levantarse a un lazo: se levanta a algún camino $\tilde g$ que empieza en $\tilde x_0$. Entonces el levantamiento de $hg$ es la concatenación $\tilde h\tilde g$, que termina donde termina $\tilde g$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (60,20) -- (340,20) -- (300,90) -- (20,90) -- cycle; \node at (365,45) {$\tilde X$};
+  \draw[thick] (150,55) .. controls (110,25) and (95,75) .. (150,55); \node[font=\small] at (95,55) {$\tilde h$};
+  \draw[thick,azul] (150,55) .. controls (190,35) and (220,75) .. (260,50);
+  \node[azul,font=\small] at (205,40) {$\tilde g$};
+  \fill[extremo] (150,55) circle (3.5); \node[extremo,font=\small] at (155,75) {$\tilde x_0$};
+  \fill[azul] (260,50) circle (3.5); \node[azul,font=\small] at (290,62) {$\tilde g(1)$};
+  \draw[->,gray] (180,100) -- (180,140); \node[font=\small] at (194,122) {$p$};
+  \draw[gray] (60,150) -- (340,150) -- (300,220) -- (20,220) -- cycle; \node at (365,175) {$X$};
+  \draw[thick] (150,190) .. controls (100,155) and (90,215) .. (150,190); \node[font=\small] at (90,192) {$h$};
+  \draw[thick,azul] (150,190) .. controls (190,150) and (260,170) .. (230,195) .. controls (210,212) and (180,205) .. (150,190);
+  \node[azul,font=\small] at (255,190) {$g$};
+  \fill[extremo] (150,190) circle (3.5); \node[extremo,font=\small] at (150,208) {$x_0$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: el lazo $h$ (con $[h]\in H$) se levanta a un lazo $\tilde h$ basado en $\tilde x_0$, mientras que $g$ se levanta a un camino $\tilde g$. El levantamiento $\tilde h\tilde g$ de $hg$ termina en $\tilde g(1)$.
+
+\medskip\noindent\textbf{Definición de $\Phi$.} Ahora ya se puede definir la función
+\[
+  \Phi\colon G/H\to p^{-1}(x_0),\qquad \Phi(H[g])=\tilde g(1),
+\]
+es decir, la clase lateral representada por $[g]$ se manda al punto final del levantamiento de $g$ que empieza en $\tilde x_0$. Lo que se acaba de demostrar es que esta función está bien definida: si se cambia de representante de la clase lateral, el nuevo representante es de la forma $[h][g]=[hg]$ con $[h]\in H$, y los puntos finales de los levantamientos coinciden. No importa qué representante se tome.
+
+Resta demostrar que $\Phi$ es una biyección.
+
+\medskip\noindent\textbf{$\Phi$ es sobre.} Considérese la fibra $p^{-1}(x_0)$; uno de sus puntos es $\tilde x_0$. Sea $y\in p^{-1}(x_0)$ cualquiera. Se toma un camino $f$ en $\tilde X$ que une a $\tilde x_0$ con $y$; dicho camino existe porque se está suponiendo que $\tilde X$ es conexo por trayectorias. Al proyectarlo se obtiene un lazo $pf$ en $X$ basado en $x_0$. Por la unicidad del levantamiento, el levantamiento de $pf$ que empieza en $\tilde x_0$ es justamente $f$. Entonces
+\[
+  \Phi(H[pf])=f(1)=y .
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (60,20) -- (340,20) -- (300,90) -- (20,90) -- cycle; \node at (365,45) {$\tilde X$};
+  \foreach \x/\y in {120/40,165/42,215/38,250/70} \fill (\x,\y) circle (2.5);
+  \fill[extremo] (85,70) circle (3.5); \node[extremo,font=\small] at (70,82) {$\tilde x_0$};
+  \draw[thick,azul] (85,70) .. controls (140,95) and (230,10) .. (285,45);
+  \fill[azul] (285,45) circle (3.5); \node[azul,font=\small] at (300,35) {$y$};
+  \node[azul,font=\small] at (180,72) {$f$};
+  \draw[->,gray] (180,100) -- (180,140); \node[font=\small] at (194,122) {$p$};
+  \draw[gray] (60,150) -- (340,150) -- (300,220) -- (20,220) -- cycle; \node at (365,175) {$X$};
+  \draw[thick,azul] (150,190) .. controls (190,145) and (280,165) .. (250,190) .. controls (230,207) and (190,210) .. (150,190);
+  \node[azul,font=\small] at (275,195) {$pf$};
+  \fill[extremo] (150,190) circle (3.5); \node[extremo,font=\small] at (140,205) {$x_0$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: los puntos de arriba forman la fibra $p^{-1}(x_0)$. Un camino $f$ de $\tilde x_0$ a $y$ se proyecta a un lazo $pf$ basado en $x_0$, y $f$ es el levantamiento de $pf$ que empieza en $\tilde x_0$.
+
+\medskip\noindent\textbf{$\Phi$ es inyectiva.} Supóngase que dos clases laterales van a dar al mismo elemento, $\Phi(H[g_1])=\Phi(H[g_2])$. Por definición, esto quiere decir que
+\[
+  \tilde g_1(1)=\tilde g_2(1),
+\]
+es decir, los levantamientos de $g_1$ y de $g_2$ que empiezan en $\tilde x_0$ tienen el mismo punto final. Entonces, si se recorre $\tilde g_1$ y luego $\tilde g_2$ al revés, se obtiene un lazo en $\tilde X$ basado en $\tilde x_0$. Este lazo es el levantamiento del lazo $g_1\bar g_2$ de $X$; es decir, $g_1\bar g_2$ se levanta a un lazo en $\tilde X$ basado en $\tilde x_0$. Como los elementos de $H$ son exactamente aquellos que se levantan a lazos basados en $\tilde x_0$ (Proposición~3.8), se tiene que
+\[
+  [g_1\bar g_2]\in H ,
+\]
+y esto implica que $H[g_1]=H[g_2]$. Por lo tanto $\Phi$ es inyectiva, y esto termina la demostración.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (60,20) -- (340,20) -- (300,100) -- (20,100) -- cycle; \node at (365,45) {$\tilde X$};
+  \draw[thick] (85,70) .. controls (140,95) and (220,95) .. (280,55);
+  \draw[thick,azul] (85,70) .. controls (130,25) and (220,25) .. (280,55);
+  \node[font=\small] at (180,95) {$\tilde g_1$}; \node[azul,font=\small] at (180,25) {$\tilde g_2$};
+  \fill[extremo] (85,70) circle (3.5); \node[extremo,font=\small] at (65,80) {$\tilde x_0$};
+  \fill[extremo] (280,55) circle (3.5);
+  \node[extremo,font=\small] at (275,80) {$\tilde g_1(1)=\tilde g_2(1)$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: si $\tilde g_1$ y $\tilde g_2$ tienen el mismo punto final, recorrer $\tilde g_1$ y luego $\tilde g_2$ al revés da un lazo basado en $\tilde x_0$, que levanta a $g_1\bar g_2$.
+
+\subsection*{Para terminar}
+
+Ahora ya se tiene este resultado: en un cubriente en el que tanto $X$ como $\tilde X$ son conexos por trayectorias, el número de hojas está en correspondencia con el índice de la imagen del grupo fundamental de $\tilde X$ en el grupo fundamental de $X$. Este resultado, e incluso su demostración, comienzan a sugerir que tal vez hay una acción del grupo fundamental en la fibra de cada punto. En efecto, eso es lo que va a suceder, y se demostrará en algún video posterior.
+
+\begin{erratas}
+  \errata{268}{4:28}{En el pizarrón se escribe \guillemotleft{}$f$ es un lazo que une a $\tilde x_0$ y $y$\guillemotright{}, pero $f$ es un camino de $\tilde x_0$ a $y$ (en general no es un lazo); el lazo es su proyección $pf$. De palabra sí se dice \guillemotleft{}camino\guillemotright{}.}
+\end{erratas}
+
+% ---- el-criterio-de-levantamiento-de-funciones ----
+\clearpage
+\renewcommand{\videoid}{LxlUZgf1J6s}
+\unidad{3}{10}
+\phantomsection\addcontentsline{toc}{section}{3.5\quad El criterio de levantamiento de funciones}
+\section*{3.5\quad El criterio de levantamiento de funciones}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=LxlUZgf1J6s}{\guillemotleft{}Un criterio de levantamiento de funciones\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se da una caracterización, en términos de grupos fundamentales, de cuándo una función de un espacio arco-conexo y localmente arco-conexo a la base de un cubriente se levanta al espacio cubriente.
+\normalsize
+
+\subsection*{La pregunta}
+
+Como de costumbre, se tiene un cubriente $p\colon\tilde X\to X$, y ahora, en lugar de una homotopía, una función cualquiera $f\colon Y\to X$ de un espacio cualquiera $Y$ a $X$. La pregunta es bajo qué condiciones se puede encontrar un \emph{levantamiento} de $f$, es decir, una función $\tilde f\colon Y\to\tilde X$ de manera que el diagrama conmute: $p\circ\tilde f=f$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm]
+  \node (Xt) at (200,20) {$\tilde X$};
+  \node (Y) at (60,110) {$Y$};
+  \node (X) at (200,110) {$X$};
+  \draw[->] (Y) -- node[below,font=\small] {$f$} (X);
+  \draw[->] (Xt) -- node[right,font=\small] {$p$} (X);
+  \draw[->,dashed,azul] (Y) -- node[above left,font=\small] {$\tilde f$} (Xt);
+\end{tikzpicture}
+\end{center}
+
+En el caso de homotopías ya se sabe que, si se puede levantar la primera etapa de la homotopía, se encuentra un levantamiento (Teorema~3.4). Pero en general los levantamientos no siempre van a existir. En este video se demuestra un teorema que caracteriza cuándo sí se puede hacer un levantamiento como el que se acaba de explicar.
+
+\subsection*{Espacios localmente arco-conexos}
+
+Antes de enunciar el resultado principal se da una pequeña definición.
+
+\begin{defn}[Localmente arco-conexo]\label{def:loc-arco-conexo}
+Se dice que un espacio topológico $Y$ es \emph{localmente arco-conexo} si para todo $y\in Y$ y cada vecindad $U$ de $y$ existe una vecindad $V$ de $y$, con $y\in V\subseteq U$, que es arco-conexa.
+\end{defn}
+
+Es decir, para todo punto y para toda vecindad de ese punto siempre existe una vecindad más pequeña $V$ que es arco-conexa: cualesquiera dos puntos de $V$ se pueden conectar por un camino.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (60,10) -- (330,10) -- (290,100) -- (20,100) -- cycle; \node at (350,30) {$Y$};
+  \draw[thick] (175,55) ellipse (70 and 30); \node[font=\small] at (262,40) {$U$};
+  \draw[thick,azul] (170,57) ellipse (28 and 14); \node[azul,font=\small] at (213,64) {$V$};
+  \fill[extremo] (165,57) circle (3); \node[extremo,font=\small] at (176,50) {$y$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: $y\in V\subseteq U$ con $V$ arco-conexa.
+
+\subsection*{El criterio de levantamiento}
+
+Se usa la notación de parejas, $p\colon(\tilde X,\tilde x_0)\to(X,x_0)$, solamente para especificar que la proyección cubriente $p$ manda $\tilde x_0$ a $x_0$.
+
+\begin{prop}\label{prop:criterio}
+Sean $p\colon(\tilde X,\tilde x_0)\to(X,x_0)$ un cubriente y $f\colon(Y,y_0)\to(X,x_0)$ una función, con $Y$ un espacio arco-conexo y localmente arco-conexo. Entonces existe un levantamiento $\tilde f\colon(Y,y_0)\to(\tilde X,\tilde x_0)$ de $f$ si y sólo si
+\[
+  f_*(\pi_1(Y,y_0))\subseteq p_*(\pi_1(\tilde X,\tilde x_0)).
+\]
+\end{prop}
+
+Para que quede un poco más claro, inicialmente se tiene el diagrama de la izquierda, que después de aplicar grupos fundamentales queda como el de la derecha. La imagen bajo $f_*$ y la imagen bajo $p_*$ viven ambas en $\pi_1(X,x_0)$: son dos subgrupos de $\pi_1(X,x_0)$. Lo que dice la proposición es que la imagen de $f_*$ está contenida en la imagen de $p_*$ exactamente cuando se tiene un levantamiento.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm]
+  \node (Xt) at (150,20) {$(\tilde X,\tilde x_0)$};
+  \node (Y) at (20,100) {$(Y,y_0)$};
+  \node (X) at (150,100) {$(X,x_0)$};
+  \draw[->] (Y) -- node[below,font=\small] {$f$} (X);
+  \draw[->] (Xt) -- node[right,font=\small] {$p$} (X);
+  \draw[->,dashed,azul] (Y) -- node[above left,font=\small] {$\tilde f$} (Xt);
+  \node at (280,60) {$\leadsto$};
+  \node (pXt) at (500,20) {$\pi_1(\tilde X,\tilde x_0)$};
+  \node (pY) at (360,100) {$\pi_1(Y,y_0)$};
+  \node (pX) at (500,100) {$\pi_1(X,x_0)$};
+  \draw[->] (pY) -- node[below,font=\small] {$f_*$} (pX);
+  \draw[->] (pXt) -- node[right,font=\small] {$p_*$} (pX);
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+\emph{($\Rightarrow$)} Esta dirección es obvia: si existe tal levantamiento $\tilde f$, entonces por la conmutatividad del diagrama, $f_*=p_*\circ\tilde f_*$, y claramente se cumple la condición $f_*(\pi_1(Y,y_0))\subseteq p_*(\pi_1(\tilde X,\tilde x_0))$. En esta dirección no hay absolutamente nada que demostrar.
+
+\medskip\noindent\emph{($\Leftarrow$)} Esta dirección tiene bastante más chiste. El objetivo es definir el levantamiento $\tilde f\colon Y\to\tilde X$.
+
+\medskip\noindent\textbf{Definición de $\tilde f$.} Sean $y\in Y$ y un camino $\gamma$ en $Y$ que va de $y_0$ a $y$; este camino existe porque se está suponiendo que $Y$ es arco-conexo. El camino $\gamma$ se empuja a un camino $f\gamma$ en $X$, que tiene como punto inicial $x_0$, porque $f$ manda $y_0$ en $x_0$. Como ya se demostró anteriormente (Corolario~3.5), el camino $f\gamma$, que comienza en $x_0$, se puede levantar a un único camino $\widetilde{f\gamma}$ que comienza en $\tilde x_0$. Se define
+\[
+  \tilde f\colon Y\to\tilde X,\qquad y\longmapsto\widetilde{f\gamma}(1);
+\]
+es decir, se toma el camino $f\gamma$, se levanta y se toma el punto final de ese levantamiento.
+
+\medskip\noindent\textbf{$\tilde f$ está bien definida.} Para definir $\tilde f$ se usó un camino $\gamma$ que se escogió de manera arbitraria, y podría haber muchos caminos que unan $y_0$ con $y$. Hay que ver que la definición no depende de $\gamma$. Sea $\gamma'$ otro camino de $y_0$ a $y$. Entonces
+\[
+  h_0=(f\gamma')(f\bar\gamma)
+\]
+es un lazo en $x_0$: se recorre $f\gamma'$ y luego $f\gamma$ en dirección contraria. Además, $h_0$ es la imagen bajo $f$ del lazo $\gamma'\bar\gamma$ en $Y$, que resulta de recorrer $\gamma'$ y luego regresar con $\gamma$. Así que
+\[
+  [h_0]\in f_*(\pi_1(Y,y_0))\subseteq p_*(\pi_1(\tilde X,\tilde x_0)),
+\]
+donde la contención es la hipótesis. Recuérdese que los elementos de la imagen de $p_*$ son las clases que se representan por lazos que se levantan a lazos en $\tilde X$ basados en $\tilde x_0$ (Proposición~3.8). Así que $h_0$ es homotópico, vía una homotopía $h_t$, a un lazo $h_1$ en $x_0$ que se levanta a un lazo $\tilde h_1$ en $\tilde x_0$. Por el teorema de levantamiento de homotopías (Teorema~3.4) se puede levantar $h_t$ a una homotopía $\tilde h_t$ de $\tilde h_0$ a $\tilde h_1$, donde $\tilde h_0$ es el levantamiento de $h_0$ que empieza en $\tilde x_0$; y como $\tilde h_1$ es un lazo, $\tilde h_0$ también es un lazo (Lema~3.7).
+
+Ahora recuérdese cómo está definido $h_0$: es el producto de los caminos $f\gamma'$ y $f\bar\gamma$. Para levantar $h_0$ se puede primero levantar $f\gamma'$ y, por la unicidad, se obtiene el levantamiento $\widetilde{f\gamma'}$; luego se levanta $f\bar\gamma$. Como $\tilde h_0$ es un lazo basado en $\tilde x_0$, el punto que está a la mitad es a la vez $\widetilde{f\gamma'}(1)$ y $\widetilde{f\gamma}(1)$ (el levantamiento de $f\bar\gamma$, recorrido al revés, es el levantamiento de $f\gamma$ que empieza en $\tilde x_0$). Es decir, los dos levantamientos tienen el mismo punto final, y por lo tanto $\tilde f$ está bien definida. Para demostrar esto se usó fuertemente la hipótesis.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (10,10) rectangle (230,120); \node at (245,25) {$Y$};
+  \draw[thick] (45,85) .. controls (90,120) and (160,115) .. (195,80); \node[font=\small] at (120,122) {$\gamma$};
+  \draw[thick,azul] (45,85) .. controls (80,30) and (160,30) .. (195,80); \node[azul,font=\small] at (120,30) {$\gamma'$};
+  \fill[extremo] (45,85) circle (3.5); \node[extremo,font=\small] at (35,100) {$y_0$};
+  \fill[extremo] (195,80) circle (3.5); \node[extremo,font=\small] at (210,95) {$y$};
+  \draw[gray] (320,10) rectangle (700,120); \node at (720,25) {$\tilde X$};
+  \draw[thick] (355,90) .. controls (400,120) and (470,110) .. (520,60); \node[font=\small] at (450,122) {$\widetilde{f\gamma}$};
+  \draw[thick,azul] (355,90) .. controls (380,40) and (470,20) .. (520,60); \node[azul,font=\small] at (430,28) {$\widetilde{f\gamma'}$};
+  \fill[extremo] (355,90) circle (3.5); \node[extremo,font=\small] at (345,105) {$\tilde x_0$};
+  \fill[extremo] (520,60) circle (3.5);
+  \node[extremo,font=\small,anchor=west] at (528,62) {$\widetilde{f\gamma}(1)=\widetilde{f\gamma'}(1)$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: dos caminos $\gamma$ y $\gamma'$ de $y_0$ a $y$. El lazo $h_0=(f\gamma')(f\bar\gamma)$ se levanta a un lazo basado en $\tilde x_0$, así que los levantamientos de $f\gamma$ y de $f\gamma'$ tienen el mismo punto final.
+
+\medskip\noindent\textbf{$\tilde f$ es continua.} La demostración no termina aquí, porque falta demostrar que $\tilde f$ es continua. Sea $y\in Y$; se demuestra que $\tilde f$ es continua en $y$, y como $y$ es arbitrario, esto demuestra que $\tilde f$ es continua en todo $Y$.
+
+Sea $U\subseteq X$ una vecindad abierta (regular) de $f(y)$, y sea $\tilde U$ un abierto de $\tilde X$ con $\tilde f(y)\in\tilde U$ y tal que $p\colon\tilde U\to U$ es un homeomorfismo; es decir, $\tilde U$ es una de las hojas de la preimagen de $U$. Escójase una vecindad abierta y arco-conexa $V\subseteq Y$ de $y$, contenida en $f^{-1}(U)$. Esta vecindad existe porque se está suponiendo que $Y$ es localmente arco-conexo; esa es la última hipótesis que faltaba por utilizar, y se usa justamente para demostrar que $\tilde f$ es continua.
+
+Para terminar la demostración basta demostrar que $\tilde f(V)\subseteq\tilde U$. Para definir $\tilde f$ en un punto de $V$ hay que tomar un camino desde $y_0$, empujarlo con $f$ y levantarlo; no importa qué camino, porque ya se demostró que $\tilde f$ está bien definida. Así que se toman caminos muy particulares. Se fija desde ahora un camino $\gamma$ de $y_0$ a $y$. Si $y'\in V$ es cualquier otro punto, como $V$ es arco-conexa hay un camino chiquito $\eta$ en $V$ de $y$ a $y'$, y el camino que se usa para $y'$ es $\gamma\eta$: primero $\gamma$ y luego $\eta$.
+
+Al empujar $\gamma\eta$ con $f$ se obtiene el camino $(f\gamma)(f\eta)$. Primero se levanta $f\gamma$, y se obtiene $\widetilde{f\gamma}$, que termina en $\tilde f(y)\in\tilde U$. Para levantar $f\eta$, nótese que $f\eta$ está contenido en $U$ y que se escogieron las vecindades de manera que se tiene el homeomorfismo inverso $p^{-1}\colon U\to\tilde U$; usándolo se levanta $f\eta$ y se obtiene $\widetilde{f\eta}$. La ventaja de haberlo levantado así es que $\widetilde{f\eta}$ cae completamente dentro de $\tilde U$. Siguiendo la construcción, $\tilde f(y')$ es el punto final de $\widetilde{f\eta}$. En resumidas cuentas,
+\[
+  \tilde f(y')\in\tilde U\quad\Longrightarrow\quad\tilde f(V)\subseteq\tilde U,
+\]
+y esto termina la demostración.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (20,110) rectangle (260,240); \node at (245,95) {$Y$};
+  \draw[thick,azul] (75,180) circle (32); \node[azul,font=\small] at (60,138) {$V$};
+  \fill[extremo] (75,190) circle (3); \node[extremo,font=\small] at (72,207) {$y$};
+  \fill[extremo] (88,165) circle (3); \node[extremo,font=\small] at (102,160) {$y'$};
+  \draw[thick,azul] (75,190) .. controls (65,175) and (80,170) .. (88,165); \node[azul,font=\small] at (100,182) {$\eta$};
+  \draw[thick] (75,190) .. controls (130,200) and (180,150) .. (220,140); \node[font=\small] at (160,188) {$\gamma$};
+  \fill[extremo] (220,140) circle (3); \node[extremo,font=\small] at (235,150) {$y_0$};
+  \draw[gray] (420,10) rectangle (620,100); \node at (640,25) {$\tilde X$};
+  \draw[thick,azul] (520,45) circle (30); \node[azul,font=\small] at (565,25) {$\tilde U$};
+  \draw[thick] (440,85) .. controls (480,90) and (500,70) .. (515,55);
+  \fill[extremo] (440,85) circle (3); \node[extremo,font=\small] at (440,72) {$\tilde x_0$};
+  \draw[thick,azul] (515,55) .. controls (510,45) and (520,40) .. (528,35);
+  \fill[extremo] (515,55) circle (3); \fill[extremo] (528,35) circle (3);
+  \node[font=\small] at (470,105) {$\widetilde{f\gamma}$}; \node[azul,font=\small] at (555,60) {$\widetilde{f\eta}$};
+  \draw[gray] (420,170) rectangle (620,260); \node at (640,185) {$X$};
+  \draw[thick,azul] (520,205) circle (30); \node[azul,font=\small] at (565,185) {$U$};
+  \draw[thick] (440,245) .. controls (480,250) and (500,230) .. (515,215);
+  \fill[extremo] (440,245) circle (3); \node[extremo,font=\small] at (440,232) {$x_0$};
+  \draw[thick,azul] (515,215) .. controls (510,205) and (520,200) .. (528,195);
+  \fill[extremo] (515,215) circle (3); \fill[extremo] (528,195) circle (3);
+  \node[font=\small] at (470,265) {$f\gamma$}; \node[azul,font=\small] at (555,220) {$f\eta$};
+  \draw[->,gray] (520,110) -- (520,160); \node[font=\small] at (533,135) {$p$};
+  \draw[->,gray] (275,185) -- (405,210); \node[font=\small] at (340,212) {$f$};
+  \draw[->,gray] (275,150) -- (405,60); \node[font=\small] at (330,92) {$\tilde f$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: para $y'\in V$ se usa el camino $\gamma\eta$. El levantamiento de $f\eta$ se obtiene con el homeomorfismo inverso $p^{-1}\colon U\to\tilde U$, así que cae dentro de $\tilde U$, y $\tilde f(y')\in\tilde U$.
+
+\subsection*{Para terminar}
+
+La demostración se hizo esencialmente con puros dibujos; es un buen ejercicio terminar de escribirla formalmente, pero ahí está la idea completa. El resultado dice exactamente cuándo existen levantamientos de funciones: si se tiene una función de un espacio $Y$ (arco-conexo y localmente arco-conexo) a $X$, se va a levantar al cubriente que se tomó desde el principio exactamente cuando se cumple la condición $f_*(\pi_1(Y,y_0))\subseteq p_*(\pi_1(\tilde X,\tilde x_0))$. Este resultado es bastante importante.
+
+% ---- unicidad-del-levantamiento-de-funciones ----
+\clearpage
+\renewcommand{\videoid}{1WN_9xHtM9I}
+\unidad{3}{12}
+\phantomsection\addcontentsline{toc}{section}{3.6\quad Unicidad del levantamiento de funciones}
+\section*{3.6\quad Unicidad del levantamiento de funciones}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=1WN_9xHtM9I}{\guillemotleft{}Unicidad del levantamiento de funciones\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se demuestra que dos levantamientos de una misma función con dominio conexo que coinciden en un solo punto son iguales.
+\normalsize
+
+\subsection*{El enunciado}
+
+En el video anterior se resolvió la pregunta de cuándo existen levantamientos de funciones a un cubriente cualquiera (Proposición~3.11). Ahora la pregunta es bajo qué condiciones el levantamiento de una función es único. Lo que resulta es bastante sorprendente: si se tienen dos levantamientos que coinciden en un solo punto, entonces los levantamientos son iguales, siempre que el dominio de la función que se levanta sea conexo.
+
+\begin{prop}\label{prop:unicidad}
+Sean $p\colon\tilde X\to X$ un cubriente y $f\colon Y\to X$ una función. Si $\tilde f_1,\tilde f_2\colon Y\to\tilde X$ son levantamientos de $f$ que coinciden en un punto y $Y$ es conexo, entonces $\tilde f_1=\tilde f_2$.
+\end{prop}
+
+Por supuesto, una misma función puede tener levantamientos distintos. Por ejemplo, si $Y$ es simplemente un punto, la función $f\colon Y\to X$ es constante, y se puede levantar a cualquier punto de la preimagen del punto $f(Y)$: se tienen tantos levantamientos como preimágenes. En este caso el resultado anterior es bastante bobo, pero el ejemplo ilustra que una función no tiene por qué tener un único levantamiento. Lo que dice la proposición es que si dos levantamientos coinciden en un solo punto, van a coincidir en todos los puntos del dominio.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (150,10) -- (330,10) -- (310,60) -- (130,60) -- cycle; \node at (350,25) {$\tilde X$};
+  \foreach \x/\y in {175/28,215/40,250/25,285/42} \fill[azul] (\x,\y) circle (2.5);
+  \draw[gray] (150,110) -- (330,110) -- (310,160) -- (130,160) -- cycle; \node at (350,125) {$X$};
+  \fill[extremo] (230,135) circle (3);
+  \draw[->,gray] (230,68) -- (230,102); \node[font=\small] at (243,85) {$p$};
+  \fill[extremo] (30,135) circle (3); \node at (30,155) {$Y$};
+  \draw[->,gray] (45,135) -- (120,135); \node[font=\small] at (82,150) {$f$};
+  \draw[->,gray,dashed] (45,125) -- (165,40);
+  \draw[->,gray,dashed] (45,125) -- (205,45);
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: si $Y$ es un punto, $f$ se puede levantar a cualquiera de los puntos de la fibra (en azul).
+
+\subsection*{La demostración}
+
+La forma de demostrarlo usa un truco muy recurrente en topología. Sea
+\[
+  A=\{\,y\in Y:\ \tilde f_1(y)=\tilde f_2(y)\,\}
+\]
+el conjunto de puntos donde coinciden $\tilde f_1$ y $\tilde f_2$. Se demuestra que $A$ es abierto y que su complemento $A^c$, el conjunto de puntos donde difieren, también es abierto. Entonces $A$ y $A^c$ son ambos abiertos y cerrados y, como $Y$ es conexo, uno de ellos tiene que ser todo $Y$. La hipótesis de que $\tilde f_1$ y $\tilde f_2$ coinciden en un punto dice que $A$ es no vacío, y por lo tanto $A=Y$, que es la conclusión.
+
+\medskip\noindent\textbf{$A$ es abierto.} Sea $y\in A$, es decir, $\tilde f_1(y)=\tilde f_2(y)$. Abajo se tiene el punto $f(y)$. Se toma una vecindad $\tilde U$ de $\tilde f_1(y)=\tilde f_2(y)$ que se proyecte homeomorfamente a una vecindad $U$ de $f(y)$. Luego se toma una vecindad $V$ de $y$ de manera que
+\[
+  \tilde f_1(V),\ \tilde f_2(V)\subseteq\tilde U;
+\]
+esta vecindad existe por la continuidad de $\tilde f_1$ y $\tilde f_2$. En el video se dice además que siempre se puede suponer que $V$ es conexa.
+
+Si se toma cualquier otro punto $y'\in V$, un levantamiento de ese punto tiene que caer en alguna preimagen de $f(y')$, pero solamente una de esas preimágenes está en $\tilde U$. Entonces el único punto al que se puede levantar $y'$, tanto con $\tilde f_1$ como con $\tilde f_2$, es ese punto de $\tilde U$, y así $\tilde f_1(y')=\tilde f_2(y')$. Es decir, $\tilde f_1$ y $\tilde f_2$ coinciden en todo $V$, y esto demuestra que el conjunto $A$ es abierto en $Y$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (0,160) rectangle (200,250); \node at (218,240) {$Y$};
+  \draw[thick,extremo] (70,185) rectangle (122,228); \node[extremo,font=\small] at (136,192) {$V$};
+  \fill (85,215) circle (2.5); \node[font=\small] at (78,240) {$y$};
+  \fill (106,197) circle (2.5); \node[font=\small] at (100,176) {$y'$};
+  \draw[->,gray] (212,208) -- (322,208); \node[font=\small] at (268,196) {$f$};
+
+  \draw[gray] (330,10) rectangle (600,120); \node at (622,25) {$\tilde X$};
+  \draw[thick,extremo] (380,30) rectangle (460,80); \node[extremo,font=\small] at (476,40) {$\tilde U$};
+  \fill[azul] (400,65) circle (2.5); \fill (440,45) circle (2.5); \fill[gray] (540,95) circle (2);
+  \node[azul,font=\small,anchor=west] at (340,142) {$\tilde f_1(y)=\tilde f_2(y)$};
+  \draw[->,gray] (400,130) -- (400,72);
+  \draw[gray] (330,165) rectangle (600,250); \node at (622,180) {$X$};
+  \draw[thick,extremo] (380,180) rectangle (460,230); \node[extremo,font=\small] at (476,190) {$U$};
+  \fill (400,215) circle (2.5); \fill (440,195) circle (2.5); \node[font=\small] at (400,242) {$f(y)$};
+  \draw[->,gray] (540,126) -- (540,159); \node[font=\small] at (553,143) {$p$};
+  \draw[->,gray] (150,155) -- (325,95); \node[font=\small] at (262,140) {$\tilde f_1$};
+  \draw[->,gray] (130,155) -- (325,50); \node[font=\small] at (170,105) {$\tilde f_2$};
+\end{tikzpicture}
+\end{center}
+\noindent Figura: $\tilde f_1(V)$ y $\tilde f_2(V)$ están contenidos en $\tilde U$, que contiene un solo punto de cada fibra sobre $U$; por eso $\tilde f_1$ y $\tilde f_2$ coinciden en $V$.
+
+\medskip\noindent\textbf{$A^c$ es abierto.} Ahora $A^c$ es el conjunto de puntos donde las funciones no coinciden. El argumento es muy parecido. Sea $y\in A^c$, de modo que $\tilde f_1(y)\neq\tilde f_2(y)$; ambos puntos están en la preimagen de $f(y)$. Se toman dos vecindades $\tilde U_1$ y $\tilde U_2$ de $\tilde f_1(y)$ y de $\tilde f_2(y)$, respectivamente, que se proyectan homeomorfamente a una vecindad $U$ de $f(y)$ en $X$ (son dos hojas distintas sobre $U$, así que son disjuntas). Como antes, se construye una vecindad $V$ de $y$ de manera que
+\[
+  \tilde f_1(V)\subseteq\tilde U_1,\qquad \tilde f_2(V)\subseteq\tilde U_2 .
+\]
+Si $y'\in V$ es otro punto, para levantar $f(y')$ hay que mandar $y'$ a algún punto de la preimagen $p^{-1}(f(y'))$: hay uno en $\tilde U_1$, hay uno en $\tilde U_2$, y también puede haber en otros lados. Pero $\tilde f_1(y')$ está en $\tilde U_1$ y $\tilde f_2(y')$ está en $\tilde U_2$, y como estos dos abiertos son disjuntos, $\tilde f_1$ y $\tilde f_2$ no pueden coincidir en ninguno de los puntos de $V$. Es decir, $V\subseteq A^c$, y por lo tanto $A^c$ es abierto.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (0,160) rectangle (200,250); \node at (218,240) {$Y$};
+  \draw[thick,extremo] (70,185) rectangle (122,228); \node[extremo,font=\small] at (136,192) {$V$};
+  \fill (85,215) circle (2.5); \node[font=\small] at (78,240) {$y$};
+  \fill (106,197) circle (2.5); \node[font=\small] at (100,176) {$y'$};
+  \draw[->,gray] (212,208) -- (322,208); \node[font=\small] at (268,196) {$f$};
+
+  \draw[gray] (330,5) rectangle (600,125); \node at (622,25) {$\tilde X$};
+  \draw[thick,extremo] (380,18) rectangle (460,56); \node[extremo,font=\small,anchor=west] at (470,25) {$\tilde U_2$};
+  \fill[azul] (400,45) circle (2.5); \fill (440,30) circle (2.5); \node[azul,font=\small,anchor=west] at (470,48) {$\tilde f_2(y)$};
+  \draw[thick,extremo] (380,74) rectangle (460,112); \node[extremo,font=\small,anchor=west] at (470,81) {$\tilde U_1$};
+  \fill[azul] (400,101) circle (2.5); \fill (440,86) circle (2.5); \node[azul,font=\small,anchor=west] at (470,104) {$\tilde f_1(y)$};
+  \draw[gray] (330,165) rectangle (600,250); \node at (622,180) {$X$};
+  \draw[thick,extremo] (380,180) rectangle (460,230); \node[extremo,font=\small] at (476,190) {$U$};
+  \fill (400,215) circle (2.5); \node[font=\small] at (400,242) {$f(y)$};
+  \fill (440,195) circle (2.5); \node[font=\small,anchor=west] at (470,212) {$f(y')$};
+  \draw[->,gray] (540,131) -- (540,159); \node[font=\small] at (553,145) {$p$};
+  \draw[->,gray] (150,155) -- (325,100); \node[font=\small] at (262,145) {$\tilde f_1$};
+  \draw[->,gray] (130,155) -- (325,40); \node[font=\small] at (170,105) {$\tilde f_2$};
+\end{tikzpicture}
+\end{center}
+\noindent Figura: si $\tilde f_1(y)\neq\tilde f_2(y)$, las hojas $\tilde U_1$ y $\tilde U_2$ son disjuntas, $\tilde f_1(V)\subseteq\tilde U_1$ y $\tilde f_2(V)\subseteq\tilde U_2$, así que $\tilde f_1$ y $\tilde f_2$ no coinciden en ningún punto de $V$.
+
+\medskip\noindent\textbf{Conclusión.} Tanto $A$ como $A^c$ son abiertos y, por lo tanto, ambos son abiertos y cerrados. Como $Y$ es conexo y $A$ es no vacío (por hipótesis hay al menos un punto donde $\tilde f_1$ y $\tilde f_2$ coinciden), se tiene $A=Y$. Esto dice que $\tilde f_1$ y $\tilde f_2$ coinciden, que era lo que se quería demostrar.
+
+\subsection*{Para terminar}
+
+La demostración quedó muy en dibujitos, pero ahí está la idea: si dos levantamientos coinciden en un punto, entonces tienen que coincidir en todo el dominio.
+
+\begin{erratas}
+  \errata{208}{3:28}{Se dice que siempre se puede suponer que $V$ es conexa. No hace falta que $V$ sea conexa: basta que $\tilde U$ contenga un solo punto de cada fibra sobre $U$. Además, como $Y$ no se supone localmente conexo, no siempre se puede elegir $V$ conexa.}
+  \errata{249}{4:09}{En el pizarrón se escribe $A=\{y\in Y: f_1(y)=f_2(y)\}$, sin tildes; debe decir $A=\{y\in Y:\tilde f_1(y)=\tilde f_2(y)\}$.}
+\end{erratas}
+
+% ---- construccion-del-cubriente-universal ----
+\clearpage
+\renewcommand{\videoid}{6GBBu7gR3tY}
+\unidad{3}{13}
+\phantomsection\addcontentsline{toc}{section}{3.7\quad Construcción del cubriente universal (Video 1)}
+\section*{3.7\quad Construcción del cubriente universal (Video 1)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=6GBBu7gR3tY}{\guillemotleft{}El cubriente universal - parte 1\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se define el cubriente universal y se encuentra una condición necesaria para que un espacio lo tenga: ser semilocalmente simplemente conexo.
+\normalsize
+
+\subsection*{El programa}
+
+En este video se comienza a hablar del cubriente universal de un espacio. El objetivo final de estos videos es clasificar todos los cubrientes que tiene un espacio; pero no se va a trabajar con un espacio topológico cualquiera, sino que se va a descubrir que se necesitan algunas hipótesis sobre los espacios.
+
+Para comenzar el programa de clasificar cubrientes, una pregunta natural es la siguiente: dado un espacio $X$, ?`existe algún cubriente $p\colon\tilde X\to X$ de manera que $\pi_1(\tilde X)$ sea trivial? Es decir, ?`tiene $X$ un cubriente simplemente conexo? Para que esta pregunta tenga una respuesta afirmativa, primero se hace un análisis preliminar y se descubren condiciones necesarias sobre el espacio $X$ para que tenga un cubriente de este estilo.
+
+\begin{defn}[Cubriente universal]\label{def:cubriente-universal}
+Un cubriente $p\colon\tilde X\to X$ con $\tilde X$ simplemente conexo se conoce como el \emph{cubriente universal} de $X$.
+\end{defn}
+
+El nombre se justifica por resultados que se van a obtener más adelante, en los que se verá que, esencialmente, este cubriente es universal en el sentido de que cubre a cualquier otro cubriente de $X$.
+
+\medskip\noindent\textbf{Hipótesis sobre $X$.} Para comenzar se supone que $X$ es arco-conexo. Como se comentó en el video en el que se introdujo la definición de cubriente, esencialmente siempre basta con restringirse a espacios conexos; aquí se supone algo más, que $X$ es arco-conexo, porque solamente en este caso los cubrientes son interesantes, y a la hora de clasificar se van a querer clasificar cubrientes que también son arco-conexos. Por razones un poco más técnicas, que se verán después, también se supone que $X$ es localmente arco-conexo (Definición~3.10): si se tiene un punto $x\in X$ y una vecindad $U$ de $x$, siempre existe otra vecindad más pequeña $V$, con $x\in V\subseteq U$, que es arco-conexa.
+
+\subsection*{Una condición necesaria}
+
+Supóngase que ya existe un cubriente $p\colon\tilde X\to X$ con $\tilde X$ simplemente conexo. Recuérdese que \emph{simplemente conexo} significa arco-conexo y con grupo fundamental trivial.
+
+Considérese un punto cualquiera $x_0\in X$ y una vecindad regular $U$ de $x_0$, es decir, una vecindad que cumple la definición de espacio cubriente: la preimagen de $U$ es una unión disjunta de abiertos de $\tilde X$ de manera que la restricción de $p$ a cada uno de ellos es un homeomorfismo sobre $U$ (Definiciones~3.1 y~3.2). Sea $\gamma$ un lazo en $x_0$ contenido en la vecindad regular $U$. Este lazo se puede levantar a $\tilde X$: si se levanta el punto inicial a un punto $\tilde x_0$ en alguna de las hojas sobre $U$, el lazo se levanta con la inversa del homeomorfismo (restringido a la vecindad de abajo). Así, $\gamma$ se levanta a un lazo $\tilde\gamma$ dentro de esa hoja, que se ve exactamente idéntico al de abajo, basado en $\tilde x_0$.
+
+Como $\tilde X$ es simplemente conexo, el lazo $\tilde\gamma$ se contrae al lazo constante:
+\[
+  \tilde\gamma\simeq c_{\tilde x_0}\ \operatorname{rel}\{0,1\}.
+\]
+Esta misma homotopía, que retrae $\tilde\gamma$ al lazo constante, se puede proyectar con $p$, y da una homotopía de $\gamma$ al lazo constante:
+\[
+  \gamma\simeq c_{x_0}\ \operatorname{rel}\{0,1\}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (90,10) -- (400,10) -- (360,110) -- (50,110) -- cycle; \node at (425,30) {$\tilde X$};
+  \draw[extremo,thick] (140,40) ellipse (32 and 16); \draw[extremo,thick] (240,35) ellipse (32 and 16);
+  \draw[extremo,thick] (130,85) ellipse (32 and 16); \draw[extremo,thick] (250,82) ellipse (32 and 16);
+  \draw[thick,azul] (118,87) .. controls (125,72) and (150,72) .. (148,85) .. controls (146,96) and (125,96) .. (118,87);
+  \fill[azul] (118,87) circle (2.5); \node[azul,font=\small] at (100,72) {$\tilde x_0$};
+  \node[azul,font=\small] at (162,96) {$\tilde\gamma$};
+  \draw[->,gray] (220,120) -- (220,160); \node[font=\small] at (233,140) {$p$};
+  \draw[gray] (90,170) -- (400,170) -- (360,250) -- (50,250) -- cycle; \node at (425,190) {$X$};
+  \draw[extremo,thick] (200,210) ellipse (32 and 16); \node[extremo,font=\small] at (248,200) {$U$};
+  \draw[thick,azul] (188,212) .. controls (195,197) and (220,197) .. (218,210) .. controls (216,221) and (195,221) .. (188,212);
+  \fill[azul] (188,212) circle (2.5); \node[azul,font=\small] at (175,232) {$x_0$};
+  \node[azul,font=\small] at (232,222) {$\gamma$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: un lazo $\gamma$ dentro de una vecindad regular $U$ se levanta a un lazo $\tilde\gamma$ dentro de una de las hojas (en verde). Como $\tilde X$ es simplemente conexo, $\tilde\gamma\simeq c_{\tilde x_0}$, y al proyectar la homotopía se obtiene $\gamma\simeq c_{x_0}$ en $X$.
+
+Hay que tener cuidado: el dibujo es un poco engañoso, porque pareciera que la homotopía vive dentro de $U$, pero eso no es necesariamente cierto. Para retraer $\tilde\gamma$ al lazo constante podría ser que la homotopía se salga de la hoja, pues nada dice que la hoja sea simplemente conexa (lo que se sabe es que $\tilde X$ lo es); y entonces, al proyectarla, la homotopía también podría salirse de $U$. Lo que se obtiene es que $\gamma$ se retrae al lazo constante en $X$, no necesariamente en $U$.
+
+En resumidas cuentas, se obtiene la siguiente propiedad de $X$: para cada $x\in X$ existe una vecindad $U\subseteq X$ de $x$ tal que todo lazo en $U$ se retrae al lazo constante $c_x$ en $X$ (no necesariamente en $U$, pero sí en $X$). De manera equivalente, para cada $x\in X$ existe una vecindad $U\subseteq X$ de $x$ tal que el homomorfismo inducido por la inclusión
+\[
+  \pi_1(U,x)\to\pi_1(X,x)
+\]
+es constante, es decir, todo lazo en $U$ va a dar al elemento trivial. Uno puede convencerse fácilmente de que estas dos propiedades son equivalentes, y se van a usar ambas; sobre todo la de que la inclusión induce un homomorfismo constante.
+
+\begin{defn}[Semilocalmente simplemente conexo]\label{def:slsc}
+Un espacio $X$ es \emph{semilocalmente simplemente conexo} si para cada $x\in X$ existe una vecindad $U\subseteq X$ de $x$ tal que el homomorfismo $\pi_1(U,x)\to\pi_1(X,x)$ inducido por la inclusión es constante; equivalentemente, tal que todo lazo en $U$ basado en $x$ se retrae al lazo constante $c_x$ en $X$.
+\end{defn}
+
+Lo que se acaba de mostrar es lo siguiente.
+
+\begin{prop}\label{prop:necesaria}
+Si $X$ tiene cubriente universal, entonces $X$ es semilocalmente simplemente conexo.
+\end{prop}
+
+Así que ser semilocalmente simplemente conexo es una condición necesaria para que $X$ tenga cubriente universal.
+
+\subsection*{Lo que sigue}
+
+El objetivo de los videos posteriores es mostrar que el regreso también es cierto: si $X$ es arco-conexo, localmente arco-conexo y semilocalmente simplemente conexo, entonces $X$ tiene cubriente universal. La demostración de este teorema es súper constructiva, aunque un poquito tediosa por la notación, porque hay que verificar muchas cosas: el cubriente universal se va a construir completamente a mano. En el siguiente video se habla de la motivación de cómo construirlo.
+
+% ---- construccion-del-cubriente-universal-2 ----
+\clearpage
+\renewcommand{\videoid}{oJqYD08jK6g}
+\unidad{3}{16}
+\phantomsection\addcontentsline{toc}{section}{3.7\quad Construcción del cubriente universal (el conjunto $\tilde X$) (Video 2)}
+\section*{3.7\quad Construcción del cubriente universal (el conjunto $\tilde X$) (Video 2)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=oJqYD08jK6g}{\guillemotleft{}El cubriente universal - parte 2\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se motiva y se da la definición, como conjunto, del cubriente universal de un espacio arco-conexo, localmente arco-conexo y semilocalmente simplemente conexo, en términos de clases de homotopía de caminos.
+\normalsize
+
+\subsection*{El objetivo}
+
+El objetivo de este video es dar la definición del cubriente universal para un espacio $X$ que sea arco-conexo, localmente arco-conexo y semilocalmente simplemente conexo (Definición~3.14). El cubriente universal se va a definir en términos de caminos, y en este video solamente se da la definición como conjunto; en videos posteriores se habla de la topología que se le da y de la proyección cubriente. Primero se motiva la definición.
+
+\subsection*{Espacios simplemente conexos y clases de caminos}
+
+Antes de describir los elementos del cubriente universal se demuestra una proposición muy sencilla.
+
+\begin{prop}\label{prop:sc-unica-clase}
+Un espacio $Y$ es simplemente conexo si y sólo si para todo $x,y\in Y$ existe una única clase de homotopía relativa a $\{0,1\}$ de caminos que unen a $x$ con $y$.
+\end{prop}
+
+Es decir, en un espacio simplemente conexo, siempre que se tienen dos puntos $x,y$ y dos caminos que los unen, esos dos caminos son homotópicos relativos a $\{0,1\}$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[thick] (40,120) .. controls (40,60) and (110,50) .. (160,20); \node[font=\small] at (65,60) {$\gamma$};
+  \draw[thick,azul] (40,120) .. controls (110,120) and (150,80) .. (160,20); \node[azul,font=\small] at (140,100) {$\beta$};
+  \fill[extremo] (40,120) circle (3); \node[extremo,font=\small] at (30,135) {$x$};
+  \fill[extremo] (160,20) circle (3); \node[extremo,font=\small] at (175,15) {$y$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+\emph{($\Rightarrow$)} Supóngase que $Y$ es simplemente conexo y sean $x,y\in Y$. Como $Y$ es simplemente conexo, en particular es arco-conexo, y por lo tanto existe al menos un camino que une a $x$ con $y$. Eso da la existencia: hay al menos una clase de homotopía de caminos que unen a $x$ con $y$.
+
+Resta ver que si $\gamma$ y $\beta$ son dos caminos de $x$ a $y$, entonces $\gamma\simeq\beta$ relativa a $\{0,1\}$; para esto hay que usar que $Y$ es simplemente conexo. Se considera el lazo que recorre $\gamma$ y luego $\beta$ en sentido contrario, $\gamma\bar\beta$, que es un lazo basado en $x$. Como $Y$ es simplemente conexo,
+\[
+  \gamma\bar\beta\simeq c_x\ \operatorname{rel}\{0,1\}.
+\]
+Ahora se aplica un pequeño truquito algebraico: $\gamma$ es homotópico a sí mismo, y también se le puede pegar $\bar\beta\beta$, que es homotópico al lazo constante; luego se usa la asociatividad:
+\[
+  \gamma\simeq\gamma(\bar\beta\beta)\simeq(\gamma\bar\beta)\beta\simeq\beta\ \operatorname{rel}\{0,1\}.
+\]
+Así, $\gamma\simeq\beta$ relativa a $\{0,1\}$.
+
+\medskip\noindent\emph{($\Leftarrow$)} Ahora se supone que para cualesquiera $x,y$ existe una única clase de homotopía relativa a $\{0,1\}$ de caminos que unen a $x$ con $y$. Sea $x_0\in Y$ arbitrario. Se tiene el lazo constante $c_{x_0}$, que une a $x_0$ consigo mismo. Si $\gamma$ es cualquier lazo basado en $x_0$, también une a $x_0$ consigo mismo, y por la hipótesis de unicidad, $\gamma\simeq c_{x_0}$. Es decir, cualquier elemento de $\pi_1(Y,x_0)$ es trivial, y por lo tanto $Y$ es simplemente conexo.
+\end{proof}
+
+Recapitulando: que $Y$ sea simplemente conexo quiere decir que cualesquiera dos puntos están unidos por un único camino, salvo homotopía; cualesquiera dos caminos que unen a $x$ con $y$ se pueden deformar uno en el otro. Así que si $Y$ es simplemente conexo y $x_0\in Y$, hay una biyección entre los puntos de $Y$ y las clases de homotopía relativa a $\{0,1\}$ de caminos $\gamma$ que comienzan en $x_0$ (a cada punto $y$ le corresponde la única clase de caminos de $x_0$ a $y$). En otras palabras, da lo mismo hablar de puntos de $Y$ que de estas clases de homotopía.
+
+\subsection*{La motivación}
+
+Ahora se regresa a hablar de cubrientes. Supóngase que $p\colon\tilde X\to X$ es un cubriente con $\pi_1(\tilde X)=1$ (es decir, con $\tilde X$ simplemente conexo), y sea $\tilde x_0\in\tilde X$ un punto base. Por lo que se acaba de mencionar, se tiene la biyección
+\[
+  \tilde X\longleftrightarrow\{\,[\gamma]:\gamma(0)=\tilde x_0\,\},
+\]
+donde los $\gamma$ son caminos en $\tilde X$. Sea $x_0=p(\tilde x_0)$ y considérese el conjunto de clases de caminos $\beta$ en $X$ que comienzan en $x_0$:
+\[
+  \{\,[\gamma]:\gamma(0)=\tilde x_0\,\}\longleftrightarrow\{\,[\beta]:\beta(0)=x_0\,\}.
+\]
+Se tiene una función natural del primer conjunto en el segundo: un camino en $\tilde X$ se puede proyectar con $p$ a un camino en $X$, y como $\tilde x_0$ va a dar a $x_0$, se obtiene una función bien definida. Usando la propiedad de levantamiento de homotopías se puede verificar que de hecho esta función es una biyección. Entonces hay una biyección entre los puntos de $\tilde X$ y las clases de caminos en $X$ que comienzan en $x_0$:
+\[
+  \tilde X\longleftrightarrow\{\,[\beta]:\beta(0)=x_0\,\}.
+\]
+Esto da una descripción de los elementos de $\tilde X$ solamente en términos de caminos en $X$, y una motivación súper buena de cómo definir $\tilde X$ utilizando solamente información de $X$.
+
+\subsection*{La definición como conjunto}
+
+\begin{defn}[El conjunto $\tilde X$]\label{def:xtilde}
+Sean $X$ un espacio arco-conexo, localmente arco-conexo y semilocalmente simplemente conexo, y $x_0\in X$ un punto base. Se define
+\[
+  \tilde X:=\{\,[\gamma]:\gamma\text{ es un camino en }X\text{ con }\gamma(0)=x_0\,\},
+\]
+el conjunto de clases de homotopía relativa a $\{0,1\}$ de caminos que comienzan en $x_0$, y la función
+\[
+  p\colon\tilde X\to X,\qquad [\gamma]\longmapsto\gamma(1).
+\]
+\end{defn}
+
+La función $p$ está bien definida porque todos los elementos de una clase de homotopía relativa a $\{0,1\}$ terminan en el mismo punto.
+
+Con esto ya se tiene el candidato a cubriente universal. Ahora hay que demostrar un montón de cosas: que $\tilde X$ tiene alguna topología, que esta función $p$ es continua, que es un cubriente y que $\tilde X$ es simplemente conexo. Eso se va a hacer en los videos posteriores.
+
+% ---- construccion-del-cubriente-universal-3 ----
+\clearpage
+\renewcommand{\videoid}{-nXjkdiEcd4}
+\unidad{3}{18}
+\phantomsection\addcontentsline{toc}{section}{3.7\quad Construcción del cubriente universal (topología y demostración) (Video 3)}
+\section*{3.7\quad Construcción del cubriente universal (topología y demostración) (Video 3)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=-nXjkdiEcd4}{\guillemotleft{}El cubriente universal - parte 3\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se le da una topología al conjunto $\tilde X$ y se demuestra que $p\colon\tilde X\to X$ es continua, que es un cubriente y que $\tilde X$ es simplemente conexo.
+\normalsize
+
+\subsection*{El contexto}
+
+Se fija un espacio topológico $X$ arco-conexo, localmente arco-conexo y semilocalmente simplemente conexo. Recuérdese rapidísimo qué significa esto último: para todo punto $x\in X$ existe una vecindad abierta $U$ de $x$ tal que el homomorfismo $\pi_1(U,x)\to\pi_1(X,x)$ inducido por la inclusión es constante; dicho de otra forma, todo lazo en $U$ se contrae dentro de $X$ (Definición~3.14).
+
+Ya se vio que si un espacio tiene cubriente universal, es decir, un cubriente simplemente conexo, entonces es semilocalmente simplemente conexo (Proposición~3.15). Ahora se ve que el regreso es cierto.
+
+\begin{teo}\label{teo:existencia}
+Si $X$ es arco-conexo, localmente arco-conexo y semilocalmente simplemente conexo, entonces $X$ tiene cubriente universal.
+\end{teo}
+
+La vez pasada se definió como conjunto el candidato a cubriente universal (Definición~3.17): se fija un punto base $x_0\in X$, los elementos de $\tilde X$ son las clases de homotopía relativa a $\{0,1\}$ de caminos en $X$ que comienzan en $x_0$, y $p\colon\tilde X\to X$ manda la clase $[\gamma]$ al punto final $\gamma(1)$; esto está bien definido porque las clases son de homotopías relativas a $\{0,1\}$. Hay que verificar varias cosas:
+\begin{enumerate}
+  \item que $\tilde X$ tiene una topología;
+  \item que $p$ es continua;
+  \item que $p$ es un cubriente;
+  \item y la condición que más importa: que $\tilde X$ es simplemente conexo.
+\end{enumerate}
+Este video está dedicado a verificar todas estas condiciones.
+
+\subsection*{Una base para la topología de $X$}
+
+Antes de definir la topología en $\tilde X$ se hace una observación preliminar.
+
+\begin{lema}\label{lema:base-X}
+Sea $\mathcal U$ la colección de abiertos arco-conexos $V\subseteq X$ tales que $\pi_1(V)\to\pi_1(X)$ es constante. Entonces $\mathcal U$ es una base para la topología de $X$.
+\end{lema}
+
+Estos abiertos existen alrededor de cada punto porque el espacio es semilocalmente simplemente conexo, y la base se va a usar para definir una base de una topología en $\tilde X$.
+
+\begin{proof}
+\emph{$\mathcal U$ cubre a $X$, y de hecho hay elementos de $\mathcal U$ dentro de cualquier vecindad.} Sea $x\in X$. Como $X$ es semilocalmente simplemente conexo, existe una vecindad $V$ de $x$ tal que $\pi_1(V)\to\pi_1(X)$ es constante. Como $X$ es localmente arco-conexo, existe otra vecindad $W\subseteq V$ de $x$ que es arco-conexa. Se tiene el diagrama $\pi_1(W)\to\pi_1(V)\to\pi_1(X)$, cuya composición es el homomorfismo inducido por la inclusión de $W$ en $X$; como $\pi_1(V)\to\pi_1(X)$ es constante, $\pi_1(W)\to\pi_1(X)$ también lo es. Entonces $W\in\mathcal U$, y por lo tanto $\mathcal U$ cubre a todo $X$.
+
+\medskip\noindent\emph{La condición de intersección.} Sean $V_1,V_2\in\mathcal U$ y $x\in V_1\cap V_2$. Hay que encontrar un elemento de $\mathcal U$ que contenga a $x$ y esté contenido en $V_1\cap V_2$. Primero nótese que si $V\in\mathcal U$, entonces $\pi_1(V)\to\pi_1(X)$ es constante sin importar qué punto base se tome; esto es porque los elementos de $\mathcal U$ son arco-conexos. Ahora se aplica un truco idéntico al de hace rato: existe $W\subseteq V_1\cap V_2$ con $x\in W$ y $W$ arco-conexo, y se tiene el diagrama conmutativo
+\[
+  \begin{array}{ccc}
+    \pi_1(W) & \longrightarrow & \pi_1(V_1\cap V_2)\\
+    \big\downarrow & & \big\downarrow\\
+    \pi_1(X) & \longleftarrow & \pi_1(V_1)
+  \end{array}
+\]
+El homomorfismo $\pi_1(V_1)\to\pi_1(X)$ es constante porque $V_1\in\mathcal U$; como el diagrama conmuta, $\pi_1(W)\to\pi_1(X)$ también es constante. Por lo tanto $W\in\mathcal U$.
+\end{proof}
+
+En esta demostración se usó fuertemente que $X$ es localmente arco-conexo, que es la condición que hasta ahora no se había visto cómo utilizar.
+
+\subsection*{La topología de $\tilde X$}
+
+\begin{defn}[Los conjuntos $U_{[\gamma]}$]\label{def:Ugamma}
+Dados $U\in\mathcal U$ y un camino $\gamma$ en $X$ que comienza en $x_0$ y termina en algún punto de $U$, se define
+\[
+  U_{[\gamma]}:=\{\,[\gamma\cdot\eta]\ :\ \eta\text{ es un camino en }U\text{ con }\eta(0)=\gamma(1)\,\}\subseteq\tilde X .
+\]
+\end{defn}
+
+Es decir, $U_{[\gamma]}$ consiste de todos los caminos que resultan de tomar $\gamma$, que está fijo, y luego recorrer un camino $\eta$ que está completito adentro de $U$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (10,10) rectangle (330,150); \node at (350,25) {$X$};
+  \draw[thick,extremo] (230,30) rectangle (310,110); \node[extremo,font=\small] at (322,45) {$U$};
+  \draw[thick] (40,125) .. controls (90,60) and (180,60) .. (250,55); \node[font=\small] at (130,62) {$\gamma$};
+  \fill[extremo] (40,125) circle (3); \node[extremo,font=\small] at (40,142) {$x_0$};
+  \fill (250,55) circle (2.5);
+  \draw[thick,azul] (250,55) .. controls (290,55) and (285,90) .. (270,95); \node[azul,font=\small] at (296,82) {$\eta$};
+  \draw[thick,azul,dashed] (250,55) .. controls (245,80) and (250,95) .. (245,100);
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: los elementos de $U_{[\gamma]}$ son las clases de $\gamma\cdot\eta$, con $\eta$ un camino dentro de $U$ que empieza en $\gamma(1)$.
+
+\begin{lema}\label{lema:base-Xtilde}
+La colección $\{\,U_{[\gamma]}\ :\ U\in\mathcal U,\ \gamma\colon I\to X,\ \gamma(0)=x_0,\ \gamma(1)\in U\,\}$ es una base para una topología en $\tilde X$.
+\end{lema}
+
+Para verificarlo se hacen varias observaciones.
+
+\medskip\noindent\textbf{1. $U_{[\gamma]}$ solo depende de la clase de $\gamma$:} $U_{[\gamma]}=U_{[\beta]}$ si $[\gamma]=[\beta]$. Verificar esto es muy sencillo.
+
+\medskip\noindent\textbf{2. $p\colon U_{[\gamma]}\to U$ es biyectiva.} La restricción está bien definida, porque $p$ evalúa un camino en $1$, y los puntos finales de los caminos $\gamma\cdot\eta$ siempre están dentro de $U$. Es suprayectiva porque $U$ es arco-conexo: dado un punto de $U$, se conecta con el punto final de $\gamma$ por un camino $\eta$ en $U$, y el camino $\gamma\cdot\eta$ es un elemento que bajo $p$ va a dar al punto con el que se comenzó. Es inyectiva porque $\pi_1(U)\to\pi_1(X)$ es constante: si se tienen dos caminos $\eta,\eta'$ en $U$ que van del punto final de $\gamma$ a un mismo punto, entonces son homotópicos en $X$ relativos a $\{0,1\}$; la demostración es exactamente idéntica a la de la proposición del video pasado, donde se demostró que un espacio es simplemente conexo si y sólo si solamente hay una clase de homotopía uniendo a dos puntos cualesquiera (Proposición~3.16). Entonces $[\gamma\cdot\eta]=[\gamma\cdot\eta']$.
+
+Lo que conviene tener en mente es que los $U_{[\gamma]}$ son copias de $U$, pero ahora en $\tilde X$. Esto ya da una intuición de por qué $p$ va a ser una proyección cubriente: los $U_{[\gamma]}$, al ir variando $\gamma$, van a ser las preimágenes de $U$, y los $U$ se van a convertir en vecindades regulares del cubriente.
+
+\medskip\noindent\textbf{3. $U_{[\gamma]}=U_{[\gamma']}$ si $[\gamma']\in U_{[\gamma]}$.} Digamos que $\gamma'=\gamma\cdot\eta$, con $\eta$ un camino en $U$.
+\begin{itemize}
+  \item[($\supseteq$)] Cualquier elemento de $U_{[\gamma']}$ se ve como $\gamma\cdot\eta$ seguido de algún otro camino $\mu$ en $U$; pero esto es lo mismo que tomar $\gamma$ y luego el camino $\eta\cdot\mu$, que está en $U$. Así que $[\gamma'\cdot\mu]\in U_{[\gamma]}$.
+  \item[($\subseteq$)] Si $[\gamma\cdot\mu]\in U_{[\gamma]}$, entonces, multiplicando por $\eta$ y su inverso y sustituyendo $\gamma'=\gamma\cdot\eta$,
+  \[
+    [\gamma\cdot\mu]=[\gamma\cdot\eta\cdot\bar\eta\cdot\mu]=[\gamma'\cdot\bar\eta\cdot\mu]\in U_{[\gamma']} .
+  \]
+\end{itemize}
+
+\begin{proof}[Demostración del Lema~\ref{lema:base-Xtilde}]
+Claramente los $U_{[\gamma]}$ cubren a $\tilde X$; el argumento es muy parecido al que se usó para mostrar que los elementos de $\mathcal U$ cubren a $X$. Ahora considérense $U_{[\gamma]}$, $V_{[\gamma']}$ y un punto $[\gamma'']\in U_{[\gamma]}\cap V_{[\gamma']}$. Por la observación~3,
+\[
+  U_{[\gamma]}=U_{[\gamma'']}\qquad\text{y}\qquad V_{[\gamma']}=V_{[\gamma'']} .
+\]
+Así que si $W\in\mathcal U$ contiene a $\gamma''(1)$ y $W\subseteq U\cap V$ (un tal $W$ siempre se puede conseguir porque los elementos de $\mathcal U$ forman una base para la topología de $X$), entonces
+\[
+  W_{[\gamma'']}\subseteq U_{[\gamma'']}\cap V_{[\gamma'']}\qquad\text{y}\qquad[\gamma'']\in W_{[\gamma'']} .
+\]
+Aquí es súper importante tener $\gamma''$ en los tres: los elementos de $W_{[\gamma'']}$ son concatenaciones de $\gamma''$ con caminos que están dentro de $W$, que a su vez está en $U$ y en $V$, así que esta inclusión sí es clara.
+\end{proof}
+
+Con esto, $\tilde X$ es un espacio topológico con todas las de la ley.
+
+\subsection*{$p$ es continua}
+
+Recuérdese que $p\colon U_{[\gamma]}\to U$ es una biyección; se ve que de hecho es un homeomorfismo. Si $V_{[\gamma']}\subseteq U_{[\gamma]}$ es un abierto básico, entonces $p(V_{[\gamma']})=V$. Además,
+\[
+  p^{-1}(V)\cap U_{[\gamma]}=V_{[\gamma']}
+\]
+para cualquier $[\gamma']\in U_{[\gamma]}$ con $\gamma'(1)\in V$. En efecto, $V_{[\gamma']}\subseteq U_{[\gamma']}=U_{[\gamma]}$ (la inclusión es clara, porque los elementos de $V_{[\gamma']}$ son concatenaciones de $\gamma'$ con caminos en $V\subseteq U$, y la igualdad es la observación~3), y $V_{[\gamma']}$ se suprayecta a $V$ bajo $p$. Así que $p$ da una biyección entre los abiertos de $U_{[\gamma]}$ y los abiertos de $U$; es decir, $p\colon U_{[\gamma]}\to U$ es un homeomorfismo. En particular, $p$ es continua en cada abierto $U_{[\gamma]}$ y, por lo tanto, es continua en todo $\tilde X$.
+
+\subsection*{$p$ es un cubriente}
+
+Sea $U\in\mathcal U$. Como se dijo antes, los elementos de $\mathcal U$ van a ser las vecindades regulares del cubriente. Se afirma que
+\[
+  p^{-1}(U)=\bigsqcup_{[\gamma]}U_{[\gamma]},
+\]
+donde $\gamma$ varía sobre los caminos que comienzan en $x_0$ y terminan en $U$. Claramente los elementos de la preimagen $p^{-1}(U)$ son las clases de caminos que comienzan en $x_0$ y terminan en algún punto de $U$, y estos están en algunos de los $U_{[\gamma]}$; y, al revés, por definición los elementos de los $U_{[\gamma]}$ terminan en $U$. Falta ver que la unión es disjunta: si $[\gamma'']\in U_{[\gamma]}\cap U_{[\gamma']}$, por la observación~3,
+\[
+  U_{[\gamma]}=U_{[\gamma'']}=U_{[\gamma']} ;
+\]
+es decir, si dos de estos conjuntos tienen un elemento en común, son iguales. Como cada $U_{[\gamma]}$ se proyecta homeomorfamente a $U$ mediante $p$, esto implica directamente que $p$ es una proyección cubriente.
+
+\subsection*{$\tilde X$ es simplemente conexo}
+
+Hay que checar dos cosas: que $\tilde X$ es arco-conexo y que su grupo fundamental es trivial.
+
+\medskip\noindent\textbf{$\tilde X$ es arco-conexo.} Considérense el punto de $\tilde X$ representado por el lazo constante, $[c_{x_0}]$, y otro punto cualquiera $[\gamma]$. Se busca un camino en $\tilde X$ que una a estos dos puntos. Para $t\in I$, sea $\gamma_t$ el camino en $X$ que es igual a $\gamma$ en $[0,t]$ y se queda constante en $[t,1]$: se recorre $\gamma$ tal cual hasta el tiempo $t$ y luego se queda quieto el resto del tiempo. Cada $\gamma_t$ es un camino en $X$ que comienza en $x_0$, así que $t\mapsto[\gamma_t]$ es una función de $I$ en $\tilde X$; esto da un camino de $[c_{x_0}]$ a $[\gamma]$, pues
+\[
+  \gamma_0=c_{x_0},\qquad\gamma_1=\gamma .
+\]
+
+\medskip\noindent\textbf{$\pi_1(\tilde X)=1$.} Basta mostrar que $p_*(\pi_1(\tilde X))=1$, porque $p_*$ es inyectivo: ya se demostró que $p$ es una proyección cubriente, y que el homomorfismo inducido por una proyección cubriente es inyectivo (Proposición~3.8).
+
+El argumento es un tanto geométrico. Sea $\tilde\gamma$ un lazo en $\tilde X$ basado en el punto $[c_{x_0}]$; al proyectarlo con $p$ se obtiene un lazo $p\tilde\gamma$ en $X$ basado en $x_0$. ?`Qué significa un lazo en $\tilde X$? Cada punto del lazo representa una clase de homotopía de un camino, digamos $[\gamma_t]$, y este $\gamma_t$ es a su vez un camino en $X$ que comienza en $x_0$. Más aún, la imagen bajo $p$ de $[\gamma_t]$ no es cualquier punto: es $\gamma_t(1)$, porque la proyección agarra un punto representado por un camino y lo evalúa en $1$. Entonces cada punto del lazo $p\tilde\gamma$ está unido con $x_0$ por un camino $\gamma_t$, y estos caminos van variando de manera continua conforme se varía el punto sobre el lazo. Es como si se lograra rellenar todo lo que está adentro del lazo; de manera geométrica, se puede creer que el lazo se va retrayendo, jalándolo por estos caminos, hasta contraerlo. Así, $p\tilde\gamma$ se retrae al lazo constante relativo a $\{0,1\}$, la imagen $p_*(\pi_1(\tilde X))$ es trivial y, por lo tanto, el grupo fundamental de $\tilde X$ es trivial.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \node at (20,20) {$\tilde X$};
+  \draw[thick,azul] (40,110) .. controls (60,40) and (180,30) .. (200,60) .. controls (215,85) and (120,115) .. (40,110);
+  \fill[extremo] (40,110) circle (3); \node[extremo,font=\small] at (40,128) {$[c_{x_0}]$};
+  \fill (125,45) circle (2.5); \node[font=\small] at (125,30) {$[\gamma_t]$};
+  \node[azul,font=\small] at (22,75) {$\tilde\gamma$};
+  \draw[->,gray] (230,75) -- (300,75); \node[font=\small] at (265,63) {$p$};
+  \node at (330,20) {$X$};
+  \draw[thick,azul] (340,120) .. controls (360,40) and (480,30) .. (500,60) .. controls (515,85) and (420,125) .. (340,120);
+  \foreach \x/\y in {380/62,425/45,465/42,498/62,470/92,420/108} \draw[gray] (340,120) -- (\x,\y);
+  \fill[extremo] (340,120) circle (3); \node[extremo,font=\small] at (340,138) {$x_0$};
+  \fill (425,45) circle (2.5); \node[font=\small] at (425,28) {$\gamma_t(1)$};
+  \node[azul,font=\small] at (525,85) {$p\tilde\gamma$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: cada punto $[\gamma_t]$ del lazo $\tilde\gamma$ es la clase de un camino $\gamma_t$ de $x_0$ a $\gamma_t(1)$ (en gris). Estos caminos varían continuamente y rellenan el lazo $p\tilde\gamma$, que se contrae jalándolo por ellos.
+
+\medskip\noindent\textbf{Comentario.} El argumento anterior se puede precisar así. Si $\beta$ es un camino en $X$ que comienza en $x_0$, el camino $t\mapsto[\beta_t]$ de la demostración de que $\tilde X$ es arco-conexo es un levantamiento de $\beta$ que empieza en $[c_{x_0}]$, pues $p[\beta_t]=\beta_t(1)=\beta(t)$. Por la unicidad de los levantamientos de caminos (Corolario~3.5), el lazo $\tilde\gamma$, que es el levantamiento de $p\tilde\gamma$ que empieza en $[c_{x_0}]$, es $t\mapsto[(p\tilde\gamma)_t]$. Como $\tilde\gamma$ es un lazo, en $t=1$ se obtiene $[p\tilde\gamma]=[c_{x_0}]$, es decir, $p\tilde\gamma\simeq c_{x_0}$ relativa a $\{0,1\}$.
+
+\subsection*{Conclusión}
+
+Ya se checaron todos los puntos de la lista: para un espacio con estas tres características (arco-conexo, localmente arco-conexo y semilocalmente simplemente conexo) se construyó un cubriente $p\colon\tilde X\to X$ con $\tilde X$ simplemente conexo. A este cubriente se le da el nombre de \emph{el cubriente universal} de $X$. Esto demuestra el Teorema~\ref{teo:existencia}.
+
+\begin{erratas}
+  \errata{741}{12:21}{En el pizarrón se escribe \guillemotleft{}$V_{[\gamma]}=V_{[\gamma'']}$\guillemotright{}; como el abierto básico es $V_{[\gamma']}$, debe decir $V_{[\gamma']}=V_{[\gamma'']}$.}
+\end{erratas}
+
+% ---- el-teorema-de-clasificacion-de-cubrientes ----
+\clearpage
+\renewcommand{\videoid}{Z7lLeqbTcZM}
+\unidad{3}{22}
+\phantomsection\addcontentsline{toc}{section}{3.8\quad El teorema de clasificación de cubrientes (Video 1)}
+\section*{3.8\quad El teorema de clasificación de cubrientes (Video 1)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=Z7lLeqbTcZM}{\guillemotleft{}El teorema de clasificación de cubrientes - parte 1\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se demuestra que, para cada subgrupo $H$ del grupo fundamental, existe un cubriente cuya imagen en el grupo fundamental es $H$, construyéndolo como un cociente del cubriente universal.
+\normalsize
+
+\subsection*{El teorema de clasificación, grosso modo}
+
+En los siguientes videos se demuestra el teorema de clasificación de cubrientes. Grosso modo, lo que dice es lo siguiente: si $X$ es, como en los videos anteriores, arco-conexo, localmente arco-conexo y semilocalmente simplemente conexo, entonces los cubrientes $\tilde X\to X$ salvo isomorfismo (que se definirá más adelante) están en correspondencia biyectiva con los subgrupos del grupo fundamental $\pi_1(X,x_0)$. El teorema es bastante más completo que eso, pero esto es lo que dice grosso modo.
+
+Como primer paso ya se demostró que un espacio con estas características siempre tiene un cubriente simplemente conexo (Teorema~3.18); es decir, ya se construyó el cubriente que corresponde al subgrupo trivial de $\pi_1(X,x_0)$. Ahora se construye un cubriente para cada subgrupo del grupo fundamental.
+
+\subsection*{Un cubriente para cada subgrupo}
+
+\begin{prop}\label{prop:XH}
+Sea $X$ un espacio topológico arco-conexo, localmente arco-conexo y semilocalmente simplemente conexo. Entonces para todo $H\le\pi_1(X,x_0)$ existe un cubriente $p\colon X_H\to X$ tal que $p_*(\pi_1(X_H,\tilde x_0))=H$ para cierto $\tilde x_0\in X_H$.
+\end{prop}
+
+La demostración recae fuertemente en la construcción del cubriente universal del video anterior. Sea $p_1\colon\tilde X\to X$ el cubriente universal construido ahí: los puntos de $\tilde X$ son las clases $[\gamma]$ de caminos en $X$ que comienzan en $x_0$, y $p_1[\gamma]=\gamma(1)$ (Definición~3.17).
+
+\begin{proof}
+\emph{Una relación de equivalencia en $\tilde X$.} Se define
+\[
+  [\gamma]\sim[\gamma']\iff\gamma(1)=\gamma'(1)\ \text{ y }\ [\gamma\cdot\bar\gamma']\in H .
+\]
+Es decir, $\gamma$ y $\gamma'$ (que ya de por sí tienen el mismo punto inicial $x_0$) tienen el mismo punto final, y el producto de $\gamma$ con el inverso de $\gamma'$, que es un lazo en $X$ basado en $x_0$, vive en el subgrupo $H$ de $\pi_1(X,x_0)$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[thick] (30,110) .. controls (20,60) and (60,20) .. (110,15); \node[font=\small] at (25,55) {$\gamma$};
+  \draw[thick,azul] (30,110) .. controls (80,105) and (115,60) .. (110,15); \node[azul,font=\small] at (110,85) {$\gamma'$};
+  \fill[extremo] (30,110) circle (3); \node[extremo,font=\small] at (25,126) {$x_0$};
+  \fill (110,15) circle (2.5);
+\end{tikzpicture}
+\end{center}
+
+Esta relación es de equivalencia.
+\begin{itemize}
+  \item \emph{Reflexiva:} $[\gamma]\sim[\gamma]$ significa que $\gamma(1)=\gamma(1)$, lo cual claramente es cierto, y que $[\gamma\cdot\bar\gamma]\in H$; pero esto es la clase del lazo constante, que representa la identidad en el grupo fundamental y, por lo tanto, en $H$.
+  \item \emph{Simétrica:} si $[\gamma]\sim[\gamma']$, entonces $\gamma(1)=\gamma'(1)$ y $[\gamma\cdot\bar\gamma']\in H$. Entonces su inverso también está en $H$; pero ese inverso es $[\gamma'\cdot\bar\gamma]$, y esto, junto con la igualdad de los puntos finales, dice que $[\gamma']\sim[\gamma]$.
+  \item \emph{Transitiva:} si $[\gamma]\sim[\gamma']$ y $[\gamma']\sim[\gamma'']$, los puntos finales de los tres caminos son el mismo, y $[\gamma\cdot\bar\gamma'],[\gamma'\cdot\bar\gamma'']\in H$. Entonces el producto también está en $H$, y como multiplicar $\bar\gamma'$ con $\gamma'$ da el lazo constante, ese producto es
+  \[
+    [\gamma\cdot\bar\gamma'][\gamma'\cdot\bar\gamma'']=[\gamma\cdot\bar\gamma'']\in H ,
+  \]
+  así que $[\gamma]\sim[\gamma'']$.
+\end{itemize}
+
+\medskip\noindent\emph{Definición de $X_H$.} Se define
+\[
+  X_H=\tilde X/\!\sim ,\qquad p\colon X_H\to X,\quad [[\gamma]]\longmapsto\gamma(1),
+\]
+la función inducida por $p_1$: un elemento de $X_H$ es la clase de equivalencia de un $[\gamma]$, y se manda a $\gamma(1)$ (esto está bien definido porque los elementos equivalentes tienen el mismo punto final). Hay que checar dos cosas: que $p$ es un cubriente y que $p_*(\pi_1(X_H))=H$.
+
+\medskip\noindent\emph{$p$ es un cubriente.} Primero nótese que
+\[
+  [\gamma]\sim[\gamma']\iff[\gamma\cdot\eta]\sim[\gamma'\cdot\eta],
+\]
+donde $\eta$ es cualquier camino que comienza donde terminan $\gamma$ y $\gamma'$ (para que las expresiones tengan sentido). Esto es obvio: al multiplicar $\gamma\cdot\eta$ por el inverso de $\gamma'\cdot\eta$, las $\eta$ se cancelan. Entonces, si un punto de $U_{[\gamma]}$ y un punto de $U_{[\gamma']}$ se relacionan (Definición~3.20), cada punto de $U_{[\gamma]}$ se relaciona con algún punto de $U_{[\gamma']}$, y bajo la relación de equivalencia $U_{[\gamma]}$ y $U_{[\gamma']}$ se identifican en $X_H$.
+
+Esto esencialmente dice que la proyección es un cubriente. Si se tiene una vecindad regular $U$ abajo en $X$ (un elemento de $\mathcal U$, Lema~3.19), su preimagen en $\tilde X$ bajo $p_1$ es una unión disjunta de copias $U_{[\gamma]}$ de $U$, que se proyectan homeomorfamente a $U$. Al hacer la relación de equivalencia, algunas de estas tortillitas se identifican entre sí, y en $X_H$ quedan solamente algunas de ellas; pero todas se siguen proyectando mediante $p$ de manera homeomorfa a $U$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \node at (40,70) {$\tilde X$};
+  \foreach \y in {20,50,80,110} \draw[thick,azul] (120,\y) ellipse (40 and 10);
+  \draw[->,gray] (165,22) .. controls (195,30) and (195,45) .. (165,50);
+  \draw[->,gray] (165,82) .. controls (195,90) and (195,105) .. (165,110);
+  \node at (400,55) {$X_H$};
+  \foreach \y in {55,85} \draw[thick,azul] (330,\y) ellipse (40 and 10);
+  \draw[->,gray] (210,65) -- (280,70);
+  \draw[->,gray] (120,130) -- (120,185); \node[font=\small] at (105,160) {$p_1$};
+  \draw[->,gray] (320,100) -- (175,190); \node[font=\small] at (262,155) {$p$};
+  \draw[thick,extremo] (120,200) ellipse (40 and 10); \node[extremo,font=\small] at (175,205) {$U$};
+  \node at (40,200) {$X$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: la preimagen de $U$ en $\tilde X$ son las copias $U_{[\gamma]}$; al pasar al cociente, algunas se identifican entre sí, y las que quedan en $X_H$ se siguen proyectando homeomorfamente a $U$.
+
+\medskip\noindent\emph{$p_*(\pi_1(X_H,\tilde x_0))=H$.} Se toma como punto base
+\[
+  \tilde x_0=[[c_{x_0}]]\in X_H ,
+\]
+la clase de equivalencia de la clase del lazo constante. Recuérdese que los elementos de la imagen de una proyección cubriente son exactamente los lazos en $X$ que se levantan a lazos en el cubriente (Proposición~3.8):
+\[
+  p_*(\pi_1(X_H,\tilde x_0))=\{\,\gamma\colon I\to X:\ \gamma(0)=\gamma(1)=x_0\ \text{ y }\ \gamma\text{ se levanta a un lazo en }X_H\,\}.
+\]
+Del video pasado: si $\gamma$ es un lazo en $x_0$, un levantamiento de $\gamma$ a $\tilde X$ que comienza en $[c_{x_0}]$ es $t\mapsto[\gamma_t]$, donde $\gamma_t$ recorre $\gamma$ hasta el tiempo $t$ y luego se queda quieto. Este levantamiento no es necesariamente un lazo: es un camino de $[c_{x_0}]$ a $[\gamma]$. Por construcción se tiene la proyección al cociente $\tilde X\to X_H$, y el diagrama formado por esta función, $p_1$ y $p$ conmuta (las tres son evaluar en $1$). Entonces la imagen en $X_H$ de este camino es el levantamiento de $\gamma$ a $X_H$ que empieza en $\tilde x_0$, y lo que interesa es saber exactamente cuándo baja a un lazo. Baja a un lazo si y sólo si sus extremos $[c_{x_0}]$ y $[\gamma]$ están relacionados:
+\[
+  \gamma\text{ se levanta a un lazo en }X_H\iff[\gamma]\sim[c_{x_0}]\iff[\gamma]\in H .
+\]
+Esto es justamente lo que se quería demostrar.
+\end{proof}
+
+\subsection*{Panorámica}
+
+Para un espacio arco-conexo, localmente arco-conexo y semilocalmente simplemente conexo, y para cualquier subgrupo del grupo fundamental, existe un cubriente cuya imagen bajo el homomorfismo inducido por la proyección cubriente es exactamente ese subgrupo. Es decir, se están tomando subgrupos del grupo fundamental y se están realizando mediante cubrientes.
+
+% ---- el-teorema-de-clasificacion-de-cubrientes-2 ----
+\clearpage
+\renewcommand{\videoid}{EZlgC_DT7D0}
+\unidad{3}{23}
+\phantomsection\addcontentsline{toc}{section}{3.8\quad El teorema de clasificación de cubrientes (unicidad) (Video 2)}
+\section*{3.8\quad El teorema de clasificación de cubrientes (unicidad) (Video 2)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=EZlgC_DT7D0}{\guillemotleft{}El teorema de clasificación de cubrientes - parte 2\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se define isomorfismo de cubrientes y se demuestra que dos cubrientes son isomorfos (respetando puntos base) si y sólo si tienen la misma imagen en el grupo fundamental.
+\normalsize
+
+\subsection*{Isomorfismos de cubrientes}
+
+En el video anterior se demostró que, dado un subgrupo del grupo fundamental de $X$ (con todas las hipótesis usuales), siempre existe un cubriente que realiza ese subgrupo (Proposición~3.22). Ese es un problema de existencia, y la pregunta natural ahora es si hay algún tipo de unicidad. El objetivo de este video es responder afirmativamente esta pregunta; pero para hablar de unicidad primero se necesita una noción de isomorfismo entre cubrientes.
+
+\begin{defn}[Isomorfismo de cubrientes]\label{def:iso-cubrientes}
+Dos cubrientes $p_1\colon\tilde X_1\to X$ y $p_2\colon\tilde X_2\to X$ son \emph{isomorfos} si existe un homeomorfismo $f\colon\tilde X_1\to\tilde X_2$ tal que el diagrama
+\[
+  \begin{array}{ccc}
+    \tilde X_1 & \xrightarrow{\ f\ } & \tilde X_2\\[2pt]
+    & {\scriptstyle p_1}\searrow\quad\swarrow{\scriptstyle p_2} & \\[2pt]
+    & X &
+  \end{array}
+\]
+conmuta, es decir, $p_2\circ f=p_1$.
+\end{defn}
+
+Claramente la relación de isomorfismo entre cubrientes de un espacio base fijo es una relación de equivalencia. Que el diagrama conmute dice varias cosas. Por ejemplo, para cualquier punto $x\in X$, la función $f$ se restringe a una biyección
+\[
+  p_1^{-1}(x)\to p_2^{-1}(x).
+\]
+De hecho, si se tiene una vecindad regular $U$ en $X$, se puede levantar a $\tilde X_1$ y a $\tilde X_2$, y pasa lo obvio: las hojas sobre $U$ de un lado y del otro van a estar en biyección, y van a ser homeomorfas vía $f$. Así que un isomorfismo entre cubrientes dice que los cubrientes tienen esencialmente la misma estructura como cubrientes.
+
+\subsection*{La unicidad}
+
+\begin{prop}\label{prop:unicidad-cubrientes}
+Si $X$ es arco-conexo y localmente arco-conexo, entonces $p_1\colon\tilde X_1\to X$ y $p_2\colon\tilde X_2\to X$ son isomorfos vía un homeomorfismo $f\colon\tilde X_1\to\tilde X_2$ con $f(\tilde x_1)=\tilde x_2$, donde $p_1(\tilde x_1)=p_2(\tilde x_2)=x_0$, si y sólo si
+\[
+  p_{1*}\pi_1(\tilde X_1,\tilde x_1)=p_{2*}\pi_1(\tilde X_2,\tilde x_2).
+\]
+\end{prop}
+
+Recuérdese que ambas imágenes viven en $\pi_1(X,x_0)$. Esto da una forma de caracterizar el hecho de que dos cubrientes sean isomorfos, y es justamente un enunciado del tipo unicidad: dado un subgrupo $H$ del grupo fundamental, existe a lo más un cubriente, salvo isomorfismo, que lo realiza en el sentido de la Proposición~3.22.
+
+\begin{proof}
+\emph{($\Rightarrow$)} Del hecho de que se tenga el diagrama
+\[
+  \begin{array}{ccc}
+    \tilde X_1 & \xrightarrow{\ f\ } & \tilde X_2\\[2pt]
+    & {\scriptstyle p_1}\searrow\quad\swarrow{\scriptstyle p_2} & \\[2pt]
+    & X &
+  \end{array}
+\]
+y de que conmute, y de que $f$ induce un isomorfismo en grupos fundamentales, es bastante claro que las imágenes de los grupos fundamentales bajo $p_1$ y $p_2$ son iguales; no hay mucho que demostrar.
+
+\medskip\noindent\emph{($\Leftarrow$)} Ahora se supone la igualdad de las imágenes y se piensa en términos del mismo diagrama. Ni siquiera hace falta que sean iguales: que la imagen bajo $p_{1*}$ de $\pi_1(\tilde X_1)$ esté contenida en la imagen bajo $p_{2*}$ de $\pi_1(\tilde X_2)$ dice, por el criterio de levantamiento (Proposición~3.11), que existe un levantamiento
+\[
+  \tilde p_1\colon(\tilde X_1,\tilde x_1)\to(\tilde X_2,\tilde x_2)
+\]
+de $p_1$ al cubriente $p_2$. De manera análoga, pensando ahora en el diagrama transpuesto y usando la otra inclusión, se obtiene un levantamiento
+\[
+  \tilde p_2\colon(\tilde X_2,\tilde x_2)\to(\tilde X_1,\tilde x_1)
+\]
+de $p_2$ al cubriente $p_1$. Así se obtiene el diagrama
+\[
+  \begin{array}{ccccc}
+    & & \tilde X_1 & & \\[2pt]
+    & {\scriptstyle\tilde p_2}\nearrow & \big\downarrow{\scriptstyle p_1} & \searrow{\scriptstyle\tilde p_1} & \\[2pt]
+    \tilde X_2 & \xrightarrow{\ p_2\ } & X & \xleftarrow{\ p_2\ } & \tilde X_2
+  \end{array}
+\]
+La composición $\tilde p_1\circ\tilde p_2\colon\tilde X_2\to\tilde X_2$ es un levantamiento de $p_2$ al cubriente $p_2$ que manda $\tilde x_2$ en $\tilde x_2$; pero la identidad también lo es. Como también se demostró que dicho levantamiento es único (Proposición~3.12), a este levantamiento no le queda otra que ser la identidad:
+\[
+  \tilde p_1\circ\tilde p_2=\mathrm{Id}_{\tilde X_2}.
+\]
+Análogamente, $\tilde p_2\circ\tilde p_1=\mathrm{Id}_{\tilde X_1}$. Por lo tanto $\tilde p_1$ es un homeomorfismo con $p_2\circ\tilde p_1=p_1$ y $\tilde p_1(\tilde x_1)=\tilde x_2$, y los dos cubrientes son isomorfos.
+\end{proof}
+
+Esta demostración fue bastante más sencilla que las anteriores, pero aun así el resultado no deja de ser poderoso: la realización en cubrientes de cualquier subgrupo del grupo fundamental de $X$ es única.
+
+\begin{erratas}
+  \errata{328}{5:28}{En el pizarrón se escribe dos veces $\tilde p_2\circ\tilde p_1$: primero $\tilde p_2\circ\tilde p_1=\mathrm{Id}_{\tilde X_2}$ y luego $\tilde p_2\circ\tilde p_1=\mathrm{Id}_{\tilde X_1}$ (y de palabra se dice lo mismo). Como $\tilde p_2\circ\tilde p_1$ va de $\tilde X_1$ a $\tilde X_1$, la primera debe decir $\tilde p_1\circ\tilde p_2=\mathrm{Id}_{\tilde X_2}$.}
+\end{erratas}
+
+% ---- el-teorema-de-clasificacion-de-cubrientes-3 ----
+\clearpage
+\renewcommand{\videoid}{TB2vyYDi8JQ}
+\unidad{3}{25}
+\phantomsection\addcontentsline{toc}{section}{3.8\quad El teorema de clasificación de cubrientes (enunciados) (Video 3)}
+\section*{3.8\quad El teorema de clasificación de cubrientes (enunciados) (Video 3)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=TB2vyYDi8JQ}{\guillemotleft{}El teorema de clasificación de cubrientes - parte 3\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se enuncia el teorema de clasificación de cubrientes en dos versiones: con puntos base, en biyección con los subgrupos del grupo fundamental, y sin puntos base, en biyección con las clases de conjugación de subgrupos.
+\normalsize
+
+\subsection*{La versión con puntos base}
+
+En este video por fin se enuncia el teorema de clasificación de cubrientes. Se comienza con un espacio $X$ arco-conexo, localmente arco-conexo y semilocalmente simplemente conexo; esencialmente, estas hipótesis son para garantizar que $X$ tiene cubriente universal. Se fija desde ahora un punto base $x_0\in X$.
+
+\begin{teo}\label{teo:clasificacion-base}
+Sea $X$ arco-conexo, localmente arco-conexo y semilocalmente simplemente conexo, y sea $x_0\in X$. Entonces hay una biyección
+\[
+  \begin{gathered}\{\,p\colon(\tilde X,\tilde x_0)\to(X,x_0)\ :\ p\text{ es cubriente}\,\}/\text{isomorfismo}\\[2pt] \big\updownarrow\\[2pt] \{\,H\le\pi_1(X,x_0)\,\}\end{gathered}
+\]
+dada por $p\longmapsto p_*\pi_1(\tilde X,\tilde x_0)$.
+\end{teo}
+
+A un cubriente se le asigna la imagen del grupo fundamental de $\tilde X$ bajo la proyección cubriente $p$. Este teorema de hecho ya está demostrado, utilizando los resultados principales de los dos videos anteriores: la función es suprayectiva porque, como se demostró en la parte~1, dado cualquier subgrupo existe un cubriente que lo realiza (Proposición~3.22); y es inyectiva por el video anterior, porque si dos cubrientes tienen la misma imagen bajo sus proyecciones, entonces son isomorfos (Proposición~3.24).
+
+Lo que hay que resaltar es que aquí se están tomando cubrientes con un punto base fijo y, una vez que se tienen cubrientes con punto base fijo, se toma la relación de isomorfismo; en este contexto es que funciona la biyección. Esto es porque el grupo fundamental depende fuertemente del punto base, aunque a veces se olvide, se ignore o se pase por alto a propósito: incluso con el mismo cubriente $\tilde X$, si se cambia de punto base se podría estar cambiando la imagen que se toma.
+
+\subsection*{La versión sin puntos base}
+
+\begin{teo}\label{teo:clasificacion-conjugacion}
+Sea $X$ arco-conexo, localmente arco-conexo y semilocalmente simplemente conexo, y sea $x_0\in X$. Entonces hay una biyección
+\[
+  \begin{gathered}\{\,p\colon\tilde X\to X\ :\ p\text{ es cubriente}\,\}/\text{isomorfismo}\\[2pt] \big\updownarrow\\[2pt] \{\,H\le\pi_1(X,x_0)\,\}/\text{conjugación}\end{gathered}
+\]
+dada como sigue: a un cubriente $p\colon\tilde X\to X$ se le asigna la clase de conjugación de $p_*\pi_1(\tilde X,\tilde x_0)$, donde se escoge un punto $\tilde x_0\in p^{-1}(x_0)$.
+\end{teo}
+
+Ahora no se toman cubrientes con puntos base fijos desde el principio, así que la biyección se da pero hay que hacer cociente por la relación de conjugación en el conjunto de subgrupos de $\pi_1(X,x_0)$. La función es esencialmente la misma: dado un cubriente, como no se escogió ningún punto base desde el principio, aquí es donde se escoge uno en la fibra de $x_0$. Lo que hay que demostrar es que si se cambia el punto base, los grupos que se obtienen son conjugados, y que dos cubrientes que dan grupos conjugados son isomorfos.
+
+\begin{proof}
+\emph{La función está bien definida.} Sean $\tilde x_0,\tilde x_1\in p^{-1}(x_0)$ y sea $\tilde\gamma$ un camino que une a $\tilde x_0$ con $\tilde x_1$. Entonces $p\tilde\gamma$ es un lazo en $X$ basado en $x_0$, porque los dos puntos están en la preimagen de $x_0$, y representa un elemento
+\[
+  g=[p\tilde\gamma]\in\pi_1(X,x_0).
+\]
+Sean $H_i=p_*\pi_1(\tilde X,\tilde x_i)$, para $i=0,1$. Se afirma que
+\[
+  g^{-1}H_0\,g\subseteq H_1 .
+\]
+Si $\tilde f$ es un lazo basado en $\tilde x_0$, entonces $\bar{\tilde\gamma}\,\tilde f\,\tilde\gamma$ (se recorre $\tilde\gamma$ al revés, luego $\tilde f$ y luego $\tilde\gamma$) es un lazo basado en $\tilde x_1$; aplicando $p$ se obtiene $g^{-1}[p\tilde f]g\in H_1$, que es lo que se quería.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[thick] (90,90) .. controls (40,60) and (40,120) .. (90,90); \node[font=\small] at (35,85) {$\tilde f$};
+  \draw[thick,azul] (90,90) .. controls (140,80) and (170,40) .. (220,25); \node[azul,font=\small] at (165,72) {$\tilde\gamma$};
+  \fill[extremo] (90,90) circle (3); \node[extremo,font=\small] at (100,108) {$\tilde x_0$};
+  \fill[extremo] (220,25) circle (3); \node[extremo,font=\small] at (240,20) {$\tilde x_1$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: si $\tilde f$ es un lazo basado en $\tilde x_0$ y $\tilde\gamma$ va de $\tilde x_0$ a $\tilde x_1$, entonces $\bar{\tilde\gamma}\,\tilde f\,\tilde\gamma$ es un lazo basado en $\tilde x_1$.
+
+Similarmente, $g\,H_1\,g^{-1}\subseteq H_0$, y despejando, $H_1\subseteq g^{-1}H_0\,g$. Juntando esta inclusión con la anterior,
+\[
+  g^{-1}H_0\,g=H_1 ,
+\]
+es decir, $H_0$ y $H_1$ son conjugados mediante $g$. Así que si se cambia el punto base, los grupos que se obtienen son conjugados; como se toma el cociente por conjugación, la función del enunciado está bien definida.
+
+\medskip\noindent\emph{Suprayectividad.} Por el teorema de realización de subgrupos (Proposición~3.22), la función es suprayectiva.
+
+\medskip\noindent\emph{Inyectividad.} Considérense dos cubrientes $p_1\colon\tilde X_1\to X$ y $p_2\colon\tilde X_2\to X$ cuyas imágenes bajo la función del enunciado son la misma, es decir, tales que las imágenes de sus grupos fundamentales son conjugadas para cierta elección de puntos base:
+\[
+  H_1=p_{1*}\pi_1(\tilde X_1,\tilde x_1)=g^{-1}\,p_{2*}\pi_1(\tilde X_2,\tilde x_2)\,g=g^{-1}H_2\,g .
+\]
+Se representa $g=[\gamma]\in\pi_1(X,x_0)$ por un lazo $\gamma$ y se levanta a un camino $\tilde\gamma\colon I\to\tilde X_2$ con $\tilde\gamma(0)=\tilde x_2$. Ahora se cambia el punto base del grupo fundamental de $\tilde X_2$: en lugar del punto inicial de $\tilde\gamma$ se toma su punto final. Por lo que se hizo anteriormente, este cambio de punto base equivale a conjugar con $g$:
+\[
+  g^{-1}H_2\,g=p_{2*}\pi_1(\tilde X_2,\tilde\gamma(1)).
+\]
+Por lo tanto, con este nuevo punto base, las imágenes de los grupos fundamentales de $\tilde X_1$ y $\tilde X_2$ son iguales en $\pi_1(X,x_0)$, y por la versión con puntos base (Proposición~3.24) existe un isomorfismo de cubrientes $f\colon\tilde X_1\to\tilde X_2$. Esto demuestra que la función es inyectiva y, por lo tanto, biyectiva.
+\end{proof}
+
+Esta es otra variante del teorema de clasificación de cubrientes, en la que se permite ser más flexible con la elección del punto base.
+
+% ---- transformaciones-de-cubierta ----
+\clearpage
+\renewcommand{\videoid}{pfpSL5NvOXk}
+\unidad{3}{27}
+\phantomsection\addcontentsline{toc}{section}{3.9\quad Transformaciones de cubierta (Video 1)}
+\section*{3.9\quad Transformaciones de cubierta (Video 1)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=pfpSL5NvOXk}{\guillemotleft{}Transformaciones de cubierta - parte 1\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se define el grupo de transformaciones de cubierta, se calcula para los cubrientes del círculo, se observa que una transformación de cubierta queda determinada por un punto y se definen los cubrientes normales.
+\normalsize
+
+\subsection*{El grupo de transformaciones de cubierta}
+
+Supóngase que se tiene un espacio $X$ y un cubriente $p\colon\tilde X\to X$. Se pueden considerar todos los isomorfismos de este cubriente en sí mismo, es decir, las funciones $f\colon\tilde X\to\tilde X$ que conmutan con la proyección $p$: aplicar $f$ y luego $p$ es lo mismo que aplicar $p$, de modo que el diagrama
+\[
+  \begin{array}{ccc}
+    \tilde X & \xrightarrow{\ f\ } & \tilde X\\[2pt]
+    & {\scriptstyle p}\searrow\quad\swarrow{\scriptstyle p} & \\[2pt]
+    & X &
+  \end{array}
+\]
+conmuta.
+
+\begin{defn}[Transformación de cubierta]\label{def:transformacion}
+Un isomorfismo $f\colon\tilde X\to\tilde X$ de un cubriente $p\colon\tilde X\to X$ en sí mismo (Definición~3.23) se llama una \emph{transformación de cubierta}. El conjunto de todas ellas se denota
+\[
+  G(\tilde X)=\{\,f\colon\tilde X\to\tilde X\ \text{isomorfismo}\ :\ pf=p\,\}.
+\]
+\end{defn}
+
+Este conjunto $G(\tilde X)$ es un grupo, donde la operación viene dada por la composición: es claro que la función identidad es una transformación de cubierta, que si se tienen dos transformaciones de cubierta su composición también lo es, y que el inverso de una transformación de cubierta es una transformación de cubierta. Es muy fácil verificar que $G(\tilde X)$ es un grupo, y se le llama el \emph{grupo de transformaciones de cubierta} del cubriente $p\colon\tilde X\to X$.
+
+Como ya se había comentado en uno de los videos anteriores, del hecho de que el diagrama conmute se sigue que para cada $x\in X$ la función $f$ manda $p^{-1}(x)\subseteq\tilde X$ en $p^{-1}(x)$:
+\[
+  f\colon p^{-1}(x)\to p^{-1}(x).
+\]
+A $p^{-1}(x)$, la preimagen de $x$, se le conoce como la \emph{fibra} de $x$. Así que una transformación de cubierta siempre preserva las fibras de $p$. Esta observación es útil, por ejemplo, para estudiar los ejemplos siguientes.
+
+\subsection*{Ejemplos: los cubrientes del círculo}
+
+\medskip\noindent\textbf{El cubriente $f_n$.} Considérese el cubriente
+\[
+  f_n\colon S^1\to S^1,\qquad z\longmapsto z^n,\qquad n\in\mathbb N,
+\]
+donde $S^1$ se piensa como los complejos unitarios; ya se vio que estas funciones son cubrientes de $S^1$. Geométricamente, para $n=4$, el círculo de arriba se divide en cuatro partes, y cada uno de estos subintervalos le da una vuelta al círculo de abajo. La preimagen del $1$ bajo esta función son cuatro puntos. Así que una transformación de cubierta solamente puede mandar el punto $1$ a alguno de esos cuatro puntos, y una vez que se decide a dónde va, todo lo demás está predeterminado, porque no solamente se preservan las fibras del $1$ sino las fibras de todos los puntos. En resumidas cuentas, $f_4$ solamente tiene cuatro transformaciones de cubierta y, en general, el grupo de transformaciones de cubierta de $f_n$ tiene $n$ elementos.
+
+Pero no sólo eso: lo que se tiene es un grupo cíclico, porque la transformación que manda el punto $1$ al siguiente punto de la fibra (una rotación) genera a todas las demás. Así que
+\[
+  G(f_n\colon S^1\to S^1)\cong\mathbb Z/n .
+\]
+Por otro lado, tampoco es difícil checar que
+\[
+  f_{n*}\pi_1(S^1)=n\mathbb Z ,
+\]
+porque el generador de arriba, darle una vuelta al círculo, al proyectarlo da $n$ vueltas al de abajo; ese es el generador de la imagen. Este es el subgrupo asociado al cubriente $f_n$. Como observación, y sin que sea una demostración súper sólida, resulta que
+\[
+  G(f_n\colon S^1\to S^1)\cong\mathbb Z/n\cong\pi_1(S^1)/f_{n*}\pi_1(S^1),
+\]
+es decir, el grupo de transformaciones de cubierta es el grupo fundamental de $S^1$ entre el subgrupo asociado al cubriente. Esto no es ninguna casualidad: es una instancia de un fenómeno mucho más general que se explicará más adelante.
+
+\medskip\noindent\textbf{El cubriente universal.} Estos son casi todos los cubrientes de $S^1$; solamente falta uno, el cubriente universal
+\[
+  f\colon\mathbb R\to S^1,\qquad x\longmapsto e^{2\pi ix}.
+\]
+Dentro de los reales están los enteros, cada intervalo $[k,k+1]$ le da una vuelta a $S^1$, y la preimagen del $1$ son justamente los enteros. Para obtener transformaciones de cubierta solamente se puede mandar el $0$ a cualquier otro entero, y eso determina la transformación por completo, de nuevo porque preserva las fibras. Así se ve fácilmente que
+\[
+  G(f\colon\mathbb R\to S^1)\cong\mathbb Z=\mathbb Z/\{0\},
+\]
+un grupo cíclico infinito. De nuevo, como es el cubriente universal, el subgrupo asociado del grupo fundamental es el trivial, $\{0\}$, y otra vez el grupo de transformaciones de cubierta es el grupo fundamental del espacio entre el subgrupo asociado al cubriente.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[thick] (80,60) circle (45); \node at (140,25) {$S^1$};
+  \foreach \a in {0,90,180,270} \fill[extremo] ({80+45*cos(\a)},{60-45*sin(\a)}) circle (3.5);
+  \draw[->,gray] (80,115) -- (80,160); \node[font=\small] at (95,138) {$f_4$};
+  \draw[thick] (80,210) circle (40); \node at (140,190) {$S^1$};
+  \fill[extremo] (120,210) circle (3.5); \node[extremo,font=\small] at (132,212) {$1$};
+  \draw[thick] (260,60) -- (560,60); \node at (590,60) {$\mathbb R$};
+  \foreach \k/\x in {-3/275,-2/320,-1/365,0/410,1/455,2/500,3/545} {\fill[extremo] (\x,60) circle (3.5); \node[font=\small] at (\x,80) {$\k$};}
+  \draw[->,gray] (410,95) -- (410,160); \node[font=\small] at (425,128) {$f$};
+  \draw[thick] (410,210) circle (40); \node at (470,190) {$S^1$};
+  \fill[extremo] (450,210) circle (3.5); \node[extremo,font=\small] at (462,212) {$1$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: la fibra del $1$ (en verde) bajo $f_4$ son cuatro puntos, y bajo $f\colon\mathbb R\to S^1$ son los enteros. Una transformación de cubierta queda determinada por la imagen de un punto de la fibra.
+
+Así que, al menos en estos ejemplos, las transformaciones de cubierta relacionan todo lo que se ha visto hasta ahora: el cubriente, el grupo fundamental del espacio base y el subgrupo asociado al cubriente; además hay la acción de un grupo y hay geometría. Las transformaciones de cubierta condensan casi todo lo que se ha visto hasta el momento.
+
+\subsection*{Una transformación de cubierta queda determinada por un punto}
+
+Otra observación muy útil es la siguiente. Una transformación de cubierta $f$ de $p\colon\tilde X\to X$ se puede pensar como un levantamiento de la misma proyección cubriente $p$ a sí misma:
+\[
+  \begin{array}{ccc}
+    & & \tilde X\\[2pt]
+    & {\scriptstyle f}\nearrow & \big\downarrow{\scriptstyle p}\\[2pt]
+    \tilde X & \xrightarrow{\ p\ } & X
+  \end{array}
+\]
+Y se sabe que este levantamiento es único una vez que se levanta un punto base: si se tiene un punto base $\tilde x_0\in\tilde X$ y se escoge a dónde mandarlo, digamos a algún $y\in p^{-1}(x_0)$, donde $x_0=p(\tilde x_0)$, la función $f$ queda completamente determinada por la unicidad del levantamiento de funciones (Proposición~3.12). Esto es siempre que se suponga que $\tilde X$ es arco-conexo, pero eso se ha estado suponiendo siempre, porque esencialmente se estudian puros cubrientes arco-conexos. Se tiene entonces la siguiente proposición, que se demostró así, con las manos.
+
+\begin{prop}\label{prop:transf-punto}
+Si $g,f\colon\tilde X\to\tilde X$ son transformaciones de cubierta tales que existe $x\in\tilde X$ con $g(x)=f(x)$, entonces $g=f$.
+\end{prop}
+
+Esto es súper interesante: para que dos transformaciones de cubierta sean iguales basta que coincidan en un solo punto. Esta proposición es súper importante y se va a estar utilizando posteriormente.
+
+\subsection*{Cubrientes normales}
+
+\begin{defn}[Cubriente normal]\label{def:normal}
+Un cubriente $p\colon\tilde X\to X$ es \emph{normal} si para todo $x\in X$ y para cualesquiera $\tilde x,\tilde x'\in p^{-1}(x)$ existe una transformación de cubierta $f\colon\tilde X\to\tilde X$ tal que $f(\tilde x)=\tilde x'$.
+\end{defn}
+
+Es decir, un cubriente es normal si el grupo de transformaciones de cubierta actúa transitivamente en todas las fibras. Ya se tienen ejemplos de cubrientes normales: todos los cubrientes del círculo de los ejemplos anteriores son normales. En el ejemplo de $f_4$, dados cualesquiera dos de los puntos de la fibra siempre existe una transformación de cubierta que manda uno en el otro: nada más hay que girar el primer punto hasta el otro. Lo mismo pasa con el cubriente $\mathbb R\to S^1$: dados dos enteros, la traslación por su diferencia es una transformación de cubierta que lleva uno en el otro.
+
+En el próximo video se demuestra una proposición que caracteriza cuándo un cubriente es normal, y eso en automático va a dar ejemplos de cubrientes que no son normales.
+
+\begin{erratas}
+  \errata{493}{8:13}{Para fijar la transformación de cubierta se escoge un punto \guillemotleft{}$y\in f^{-1}(x_0)$\guillemotright{} (y de palabra se dice lo mismo); debe ser $y\in p^{-1}(x_0)$, un punto en la fibra de $x_0=p(\tilde x_0)$.}
+\end{erratas}
+
+% ---- transformaciones-de-cubierta-2 ----
+\clearpage
+\renewcommand{\videoid}{XOkWZ8YTgFw}
+\unidad{3}{30}
+\phantomsection\addcontentsline{toc}{section}{3.9\quad Transformaciones de cubierta y el normalizador (Video 2)}
+\section*{3.9\quad Transformaciones de cubierta y el normalizador (Video 2)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=XOkWZ8YTgFw}{\guillemotleft{}Transformaciones de cubierta - parte 2\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se demuestra que un cubriente es normal si y sólo si su subgrupo asociado es normal, y que el grupo de transformaciones de cubierta es el normalizador del subgrupo asociado módulo el subgrupo.
+\normalsize
+
+\subsection*{El enunciado}
+
+Este video es una continuación natural del anterior: se demuestra la siguiente proposición.
+
+\begin{prop}\label{prop:normalizador}
+Sea $p\colon(\tilde X,\tilde x_0)\to(X,x_0)$ un cubriente con $\tilde X$ arco-conexo y $X$ arco-conexo y localmente arco-conexo. Sea $H=p_*\pi_1(\tilde X,\tilde x_0)\le\pi_1(X,x_0)$. Entonces:
+\begin{itemize}
+  \item[a)] el cubriente es normal si y sólo si $H\trianglelefteq\pi_1(X,x_0)$;
+  \item[b)] $G(\tilde X)\cong N(H)/H$, donde $N(H)=\{\,g\in\pi_1(X,x_0)\ :\ g^{-1}Hg=H\,\}$.
+\end{itemize}
+\end{prop}
+
+El inciso a) dice exactamente en qué situación el cubriente es normal, de acuerdo con la definición del video anterior (Definición~3.29). Para el inciso b), recuérdese rápidamente qué es el normalizador $N(H)$: son todos los elementos del grupo que normalizan a $H$, es decir, que al conjugar $H$ con ellos se vuelve a obtener $H$. En particular, $H$ es normal en $N(H)$; $H$ podría no ser normal en el grupo completo, pero sin duda es normal en su normalizador. De hecho, el normalizador es el subgrupo más grande de $\pi_1(X,x_0)$ en el cual $H$ es normal.
+
+En particular,
+\[
+  G(\tilde X)\cong\pi_1(X,x_0)/H\quad\text{si }\tilde X\text{ es normal},
+\]
+que es lo que sucedió en los ejemplos del video anterior: si el cubriente es normal, por el inciso a) $H$ es normal en todo el grupo, así que todo el grupo es su normalizador. Aún más en particular, si $\tilde X\to X$ es el cubriente universal, entonces $H$ es trivial, el subgrupo trivial es normal, y
+\[
+  G(\tilde X)\cong\pi_1(X,x_0) .
+\]
+En resumidas cuentas, el grupo de transformaciones de cubierta del cubriente universal es el grupo fundamental o, dicho de otra forma, el grupo fundamental siempre está actuando en el cubriente universal. Este teorema da toda la conexión entre un espacio que tiene cubriente universal y su grupo fundamental, que está muy relacionado con ese cubriente.
+
+\subsection*{La demostración}
+
+\begin{proof}
+\emph{Una observación.} En la demostración del teorema de clasificación de cubrientes (Teorema~3.26) se vio lo siguiente: si $\tilde x_0,\tilde x_1\in p^{-1}(x_0)$ y $\tilde\gamma$ es un camino de $\tilde x_0$ a $\tilde x_1$, cuya imagen $p\tilde\gamma=\gamma$ es un lazo en $x_0$, entonces las imágenes bajo $p_*$ de los grupos fundamentales basados en esos dos puntos, que son subgrupos de $\pi_1(X,x_0)$, se comparan conjugando con $[\gamma]$:
+\[
+  p_*\pi_1(\tilde X,\tilde x_0)=[\gamma]\,p_*\pi_1(\tilde X,\tilde x_1)\,[\bar\gamma] .
+\]
+
+\medskip\noindent\emph{a)} Sea $[\gamma]\in\pi_1(X,x_0)$, sea $\tilde\gamma$ su levantamiento que empieza en $\tilde x_0$ y sea $\tilde x_1=\tilde\gamma(1)$. Por la observación, $[\gamma]$ está en el normalizador de $H$ si y sólo si
+\[
+  p_*\pi_1(\tilde X,\tilde x_0)=p_*\pi_1(\tilde X,\tilde x_1).
+\]
+Por el criterio de levantamiento (Proposición~3.11), aplicado a $p\colon(\tilde X,\tilde x_0)\to(X,x_0)$ y al cubriente $p\colon(\tilde X,\tilde x_1)\to(X,x_0)$, esto sucede si y sólo si existe un levantamiento $f\colon(\tilde X,\tilde x_0)\to(\tilde X,\tilde x_1)$ con $pf=p$, es decir, una transformación de cubierta de $\tilde X$ que lleva $\tilde x_0$ en $\tilde x_1$ (Proposición~3.24):
+\[
+  [\gamma]\in N(H)\iff\exists\,f\colon(\tilde X,\tilde x_0)\to(\tilde X,\tilde x_1),\ pf=p .
+\]
+Con esta condición equivalente, el normalizador es todo el grupo, es decir, $H\trianglelefteq\pi_1(X,x_0)$, si y sólo si el cubriente es normal. Esto demuestra el inciso a).
+
+\medskip\noindent\emph{b)} Se define una función
+\[
+  \varphi\colon N(H)\to G(\tilde X),\qquad [\gamma]\longmapsto f\colon(\tilde X,\tilde x_0)\to(\tilde X,\tilde x_1),
+\]
+que a un elemento del normalizador representado por un lazo $\gamma$ le asigna la transformación de cubierta que se encontró hace rato, la que manda $\tilde x_0$ en $\tilde x_1=\tilde\gamma(1)$ (está bien determinada por la Proposición~3.28).
+
+\emph{$\varphi$ es un homomorfismo.} Sea $[\gamma']\in N(H)$ otro elemento, con imagen $\varphi[\gamma']=f'\colon(\tilde X,\tilde x_0)\to(\tilde X,\tilde x_1')$, donde $\tilde x_1'=\tilde\gamma'(1)$. El lazo $\gamma\cdot\gamma'$ se levanta así: primero se levanta $\gamma$ a $\tilde\gamma$, que termina en $\tilde x_1$; ahí debe comenzar el levantamiento de $\gamma'$, y para obtenerlo basta tomar $\tilde\gamma'$ y trasladarlo con $f$. Así, $\gamma\cdot\gamma'$ se levanta a
+\[
+  \tilde\gamma\cdot f(\tilde\gamma'),
+\]
+que es un camino de $\tilde x_0$ a $f(\tilde x_1')=ff'(\tilde x_0)$. Así que $ff'$ es $\varphi[\gamma\cdot\gamma']$, y por lo tanto $\varphi$ es un homomorfismo.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[thick] (40,130) .. controls (60,90) and (90,60) .. (140,50); \node[font=\small] at (70,80) {$\tilde\gamma$};
+  \draw[thick,azul] (140,50) .. controls (190,40) and (230,30) .. (280,20); \node[azul,font=\small] at (210,22) {$f(\tilde\gamma')$};
+  \fill[extremo] (40,130) circle (3); \node[extremo,font=\small] at (25,140) {$\tilde x_0$};
+  \fill[extremo] (140,50) circle (3); \node[extremo,font=\small] at (145,70) {$\tilde x_1$};
+  \fill[extremo] (280,20) circle (3); \node[extremo,font=\small,anchor=west] at (290,22) {$f(\tilde x_1')=ff'(\tilde x_0)$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: el levantamiento de $\gamma\cdot\gamma'$ que empieza en $\tilde x_0$ es $\tilde\gamma$ seguido de la traslación $f(\tilde\gamma')$ del levantamiento de $\gamma'$.
+
+\emph{$\varphi$ es suprayectiva.} Si se toma una transformación de cubierta, esta manda un punto de la fibra de $x_0$ a otro punto de la fibra de $x_0$; se toma un camino que los une y se proyecta a $X$, lo que da un lazo en $X$ basado en $x_0$. Este lazo normaliza a $H$, y su imagen bajo $\varphi$ es la transformación de cubierta con la que se comenzó. Todos los detalles son como en la demostración del inciso a).
+
+\emph{El núcleo de $\varphi$ es $H$.} Un lazo $\gamma$ determina la transformación identidad si y sólo si su levantamiento $\tilde\gamma$ es un lazo arriba, basado en $\tilde x_0$. Los lazos que se levantan a lazos son exactamente los elementos de la imagen $p_*\pi_1(\tilde X,\tilde x_0)$, como ya se había demostrado (Proposición~3.8); y estos son exactamente los elementos de $H$. Entonces el núcleo es exactamente $H$, y por el primer teorema de isomorfismo $G(\tilde X)\cong N(H)/H$. Esto termina la demostración del inciso b).
+\end{proof}
+
+Este enunciado es sin duda uno de los resultados principales de la teoría de cubrientes.
+
+\begin{erratas}
+  \errata{290}{4:50}{En el pizarrón se escribe \guillemotleft{}$\exists\,f\colon(\tilde X,\tilde x_1)\to(\tilde X,\tilde x_0)$, $pf=f$\guillemotright{}; debe decir $f\colon(\tilde X,\tilde x_0)\to(\tilde X,\tilde x_1)$ con $pf=p$, como en el diagrama de al lado y en la definición de $\varphi$.}
+\end{erratas}
+
+\end{document}

@@ -8,7 +8,8 @@
   python3 tools/nueva-nota.py enganchar --slug S --tema "Título exacto del tema" [--video N]
       Agrega el campo "nb" al tema en cursos/topologia-algebraica.html (la nota queda visible
       en la página) y actualiza la tabla de CONVENCIONES.md. Usar SOLO después de que el autor
-      apruebe el borrador.
+      apruebe el borrador. Al final regenera el índice de búsqueda, la página de erratas y el PDF de
+      la unidad (tools/indice-curso.py --pdf U).
 """
 import argparse, json, os, re, sys
 
@@ -103,6 +104,11 @@ def enganchar(a):
     t = t[:ini] + "| " + " | ".join(c) + " |" + t[fin:]
     escribir(CONV, t)
     print("enganchada:", a.slug, "-> tema", a.tema, "(unidad %d); siguiente libre %d.%d" % (u, u, n + usadas))
+    # Índice de búsqueda, página de erratas y PDF de la unidad (tools/indice-curso.py)
+    import subprocess
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "indice-curso.py"), "--pdf", str(u)])
+    if r.returncode != 0:
+        sys.exit("Falló tools/indice-curso.py; revisar antes de subir")
 
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

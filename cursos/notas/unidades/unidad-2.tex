@@ -1,0 +1,980 @@
+% Generado por tools/indice-curso.py a partir de las notas de la unidad 2; no editar a mano.
+\documentclass[11pt]{article}
+\newcommand{\videoid}{}
+\input{../preambulo}
+
+\renewenvironment{erratas}{\subsection*{Observaciones y erratas del video}\begin{itemize}}{\end{itemize}}
+\title{Introducción a la topología algebraica\\[6pt]\large Unidad 2. Teorema de van Kampen}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+\begin{document}
+\maketitle
+\noindent\small Notas de los videos de la unidad 2 del curso, reunidas en un solo documento. Cada sección corresponde a un video; los minutos de las erratas enlazan al video correspondiente.\normalsize
+\tableofcontents
+
+% ---- grupos-libres ----
+\clearpage
+\renewcommand{\videoid}{N-8tx7lDRBY}
+\unidad{2}{1}
+\phantomsection\addcontentsline{toc}{section}{2.1\quad Grupos libres}
+\section*{2.1\quad Grupos libres}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=N-8tx7lDRBY}{\guillemotleft{}Grupos libres\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se construye el grupo libre $F_S$ en un conjunto $S$ a partir de palabras en el alfabeto $S\cup\bar S$, se definen las palabras reducidas y se enuncia la propiedad universal de los grupos libres.
+\normalsize
+
+\subsection*{Motivación}
+
+En álgebra lineal, todo espacio vectorial $V$ tiene una base, es decir, un conjunto de generadores $S\subseteq V$ con la siguiente propiedad: para definir una transformación lineal de $V$ en otro espacio vectorial $W$ basta decir a dónde va la base, y luego se extiende de manera lineal. Esa es la filosofía detrás de las bases.
+
+En el caso de grupos la cosa no es tan bonita: no cualquier grupo tiene una base. Pero sí se pueden construir ciertos grupos que tienen bases en ese sentido. Son los \emph{grupos libres}, que se denotan usualmente $F_S$, donde $S$ es el conjunto de generadores: para definir un homomorfismo de $F_S$ en algún otro grupo $G$ basta decir a dónde va $S$, y el homomorfismo se extiende a todo el grupo. En este video se construyen esos grupos.
+
+\subsection*{Palabras}
+
+Se comienza con un conjunto $S$, que será el conjunto de generadores. En el video se trabaja con un conjunto finito, solo para no complicar la notación, pero toda la construcción funciona para cualquier conjunto $S$, finito o infinito. Sea entonces
+\[
+  S=\{a_1,a_2,\dots,a_n\}.
+\]
+A partir de ahora los elementos de $S$ se consideran como \emph{letras} de un abecedario, es decir, como símbolos formales; la idea es concatenarlos para formar palabras. Antes de eso, se considera otro conjunto
+\[
+  \bar S=\{a_1^{-1},a_2^{-1},\dots,a_n^{-1}\},
+\]
+formado por los \emph{inversos formales} de los elementos de $S$, también como letras o símbolos formales. Al construir el grupo libre, estas letras van a servir tal cual como los inversos en el grupo, pero por ahora son solo símbolos formales.
+
+Una \emph{palabra} en el alfabeto $S\cup\bar S$ se obtiene de concatenar letras del alfabeto: se pueden concatenar las que se quiera, repitiendo las que se quiera, siempre y cuando sea un número finito de ellas. Algunos ejemplos:
+\begin{itemize}
+  \item La \emph{palabra vacía}, que no tiene ni una sola letra; se denota $\varnothing$.
+  \item Las palabras con una sola letra: $a_1$, $a_2$, $a_1^{-1}$, \dots
+  \item $a_1a_3a_1^{-1}a_1a_4a_4$. Note que se pueden repetir letras: $a_4$ aparece dos veces y $a_1$ también.
+  \item $a_1a_1a_1a_1a_1a_1$; la notación usual para esta palabra es $a_1^{6}$.
+  \item $a_2^{-1}a_2^{-1}a_2^{-1}a_2^{-1}$, que se denota $a_2^{-4}$.
+\end{itemize}
+
+Sea
+\[
+  P_S=\{\text{palabras en } S\cup\bar S\}
+\]
+el conjunto de todas las palabras; recuerde que todas son de longitud finita. En $P_S$ hay una operación binaria: la \emph{concatenación}. Si $w_1,w_2\in P_S$, su producto es la palabra $w_1w_2$, que consiste en $w_1$ seguida de $w_2$. Por ejemplo (suponiendo que el alfabeto tiene al menos cinco letras), el producto de $a_1a_2a_3$ y $a_1^{-1}a_4a_5$ es
+\[
+  a_1a_2a_3a_1^{-1}a_4a_5.
+\]
+Esta operación tiene un neutro, la palabra vacía, pues
+\[
+  w\varnothing=w,\qquad \varnothing w=w
+\]
+para toda palabra $w$, y claramente es asociativa.
+
+Con esto, $P_S$ tiene buenas posibilidades de ser un grupo. El problema es que no hay inversos: si $w$ es una palabra no vacía, al concatenarle otra palabra se le pegan más letras y nunca se obtiene la palabra vacía. Este problema se corrige fácilmente imponiendo una relación de equivalencia en $P_S$.
+
+\subsection*{El grupo libre}
+
+Se considera la relación de equivalencia en $P_S$ generada por
+\[
+  w_1\,a\,a^{-1}\,w_2\sim w_1w_2\qquad\text{para toda } a\in S,
+\]
+donde $w_1$ y $w_2$ son palabras. De manera intuitiva, en esta relación se puede cancelar una letra con su inverso formal: después de aplicar la relación, el inverso formal se convierte en un inverso de verdad.
+
+\begin{defn}[Grupo libre]\label{defn:grupo-libre}
+El \emph{grupo libre} en el conjunto $S$ es el conjunto de clases de equivalencia
+\[
+  F_S=P_S/{\sim}.
+\]
+\end{defn}
+
+En efecto, $F_S$ es un grupo:
+\begin{itemize}
+  \item La operación de $P_S$ se hereda a $F_S$: para multiplicar dos clases se multiplican (es decir, se concatenan) los representantes,
+  \[
+    [w_1][w_2]=[w_1w_2].
+  \]
+  \item Como la operación en $P_S$ es asociativa, la operación en $F_S$ también lo es: la asociatividad se hereda.
+  \item El neutro es la clase de la palabra vacía, $[\varnothing]$.
+  \item Ahora sí hay inversos. Si $s_1s_2\cdots s_m$ es una palabra, con cada $s_i$ una letra del alfabeto, su inverso es el que se usa siempre en teoría de grupos: se voltea la palabra y se invierte cada letra,
+  \[
+    [s_1s_2\cdots s_m]^{-1}=[s_m^{-1}\cdots s_2^{-1}s_1^{-1}].
+  \]
+  Esto es muy fácil de verificar: al multiplicar la palabra por su inverso, por la definición de la relación de equivalencia se pueden ir cancelando cada una de las letras, y al final queda la clase de la palabra vacía.
+\end{itemize}
+
+\subsection*{Ejemplos}
+
+\begin{itemize}
+  \item Si $S=\varnothing$, el alfabeto es vacío y la única palabra es la palabra vacía. Por lo tanto $F_S=\{1\}$ es el grupo con un solo elemento.
+  \item Si $S=\{a\}$ consiste de una sola letra, entonces $F_S\cong\mathbb{Z}$, el grupo cíclico infinito. Esto es porque todas las palabras que se pueden formar son, salvo equivalencia, potencias de $a$:
+  \[
+    F_S=\{[a^m] : m\in\mathbb{Z}\}.
+  \]
+\end{itemize}
+Con más letras ya es más difícil describir estos grupos; son un poco más misteriosos o exóticos.
+
+\subsection*{Palabras reducidas}
+
+\begin{defn}[Palabra reducida]\label{defn:reducida}
+Una palabra $w$ es \emph{reducida} si no tiene subpalabras de la forma $aa^{-1}$.
+\end{defn}
+
+Por ejemplo, la palabra $a_1a_2a_2^{-1}a_3$ no es reducida, porque en medio aparece una letra junto a su inverso. Para reducirla se cancelan esas dos letras y queda $a_1a_3$, que sí es reducida.
+
+\medskip\noindent\textbf{Ejercicio.} Toda palabra es equivalente a una única palabra reducida; es decir, todo elemento $[w]\in F_S$ tiene un único representante reducido.
+
+\subsection*{La propiedad universal}
+
+El video termina con otro ejercicio que en realidad es un teorema, y es una de las propiedades principales de los grupos libres.
+
+\medskip\noindent\textbf{Ejercicio.} $F_S$ satisface la siguiente propiedad universal. Dados un grupo $G$ y una \emph{función} $f\colon S\to G$, existe un único homomorfismo $\bar f\colon F_S\to G$ que extiende a $f$, es decir, tal que el siguiente diagrama conmuta:
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node (S) at (0,1.6) {$S$};
+  \node (G) at (2.2,1.6) {$G$};
+  \node (F) at (0,0) {$F_S$};
+  \draw[-{Stealth[length=5pt]}] (S) -- node[above] {\small $f$} (G);
+  \draw[{Hooks[right,length=3pt]}-{Stealth[length=5pt]}] (S) -- (F);
+  \draw[dashed,-{Stealth[length=5pt]}] (F) -- node[below right] {\small $\bar f$} (G);
+\end{tikzpicture}
+\end{center}
+Note que $f$ es solo una función: no se le pide absolutamente nada extra, ni siquiera tendría sentido pedir que sea un homomorfismo, porque $S$ es solamente un subconjunto.
+
+Esto es lo que se comentaba al inicio: dondequiera que se mande la base, es decir, el conjunto libre de generadores $S$, se puede extender a un homomorfismo. Para definir un homomorfismo de un grupo libre, lo único que hay que hacer es decir a dónde va la base.
+
+\begin{erratas}
+  \errata{405}{6:45}{La relación de equivalencia se escribe $w_1\,a\,a^{-1}\,w_2\sim w_1w_2$ para toda $a\in S$, pero debe ser para toda $a\in S\cup\bar S$, con la convención $(a^{-1})^{-1}=a$; es decir, también se cancela $a^{-1}a$. Si solo se cancelara $aa^{-1}$, la palabra $a^{-1}a$ no sería equivalente a la palabra vacía y $[a^{-1}]$ no tendría inverso; además, la fórmula del inverso $[s_1\cdots s_m]^{-1}=[s_m^{-1}\cdots s_1^{-1}]$ usa ambas cancelaciones.}
+  \errata{576}{9:36}{Se dice \guillemotleft{}si el conjunto generador consistiera de una sola palabra\guillemotright{}, pero debe decir \guillemotleft{}de una sola letra\guillemotright{} ($S=\{a\}$, como está en el pizarrón).}
+  \errata{625}{10:25}{Por la misma razón, en la definición de palabra reducida debe decir que $w$ no tiene subpalabras de la forma $aa^{-1}$ con $a\in S\cup\bar S$, es decir, ni $aa^{-1}$ ni $a^{-1}a$ con $a\in S$.}
+\end{erratas}
+
+% ---- productos-libres ----
+\clearpage
+\renewcommand{\videoid}{bZZU7kzLI1s}
+\unidad{2}{3}
+\phantomsection\addcontentsline{toc}{section}{2.2\quad Productos libres}
+\section*{2.2\quad Productos libres}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=bZZU7kzLI1s}{\guillemotleft{}Productos libres\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se define el producto libre de una colección de grupos como el conjunto de palabras reducidas con la concatenación, se ve que cada grupo de la colección vive dentro del producto libre y se enuncia su propiedad universal.
+\normalsize
+
+\subsection*{Motivación: el producto directo}
+
+En teoría de grupos ya se conocen algunas formas de construir grupos a partir de otros. Por ejemplo, si $G$ y $H$ son grupos, se puede formar el producto directo $G\times H$, que es otro grupo que contiene a $G$ y a $H$: $G$ se encaja en la primera coordenada, $g\mapsto(g,1)$, y $H$ en la segunda, $h\mapsto(1,h)$. Una de las propiedades principales del producto directo es que los elementos de $G$ y de $H$, vistos dentro de $G\times H$, conmutan entre ellos:
+\[
+  (g,1)(1,h)=(1,h)(g,1).
+\]
+
+En este video se define otro producto de dos grupos $G$ y $H$, el \emph{producto libre}, que se denota $G*H$. De nuevo $G$ y $H$ están metidos ahí, pero ahora sus elementos \emph{no} conmutan entre ellos, y esto da origen a un nuevo tipo de grupo.
+
+\subsection*{Un ejemplo: el grupo libre en dos letras}
+
+Antes de dar la definición, se ve el grupo libre $F_2$ como un producto libre de grupos cíclicos. Sean $\mathbb{Z}\langle a\rangle$ el grupo cíclico infinito generado por $a$, cuyos elementos son las potencias $a^n$ con $n\in\mathbb{Z}$, y $\mathbb{Z}\langle b\rangle$ el generado por $b$, cuyos elementos son las potencias $b^m$ con $m\in\mathbb{Z}$. Se piensa que el grupo libre $F_2$ está generado por las letras $a$ y $b$.
+
+Como se vio en el video anterior, todo elemento de $F_2$ es una clase de equivalencia $[w]$, donde $w$ es una palabra en $a$ y $b$, que incluso se puede tomar reducida. Por ejemplo, una palabra que empieza como $w=aabb\cdots$ se puede escribir como $w=a^2b^2\cdots$. En general, una forma de describir $w$ es como una palabra que alterna potencias: por ejemplo, se comienza con una potencia de $a$, luego una potencia de $b$, luego otra vez una potencia de $a$, y así hasta que se termina (o se comienza con una potencia de $b$). Pero cada potencia de $a$, como $a^2$, vive en el grupo cíclico $\mathbb{Z}\langle a\rangle$, y cada potencia de $b$ vive en $\mathbb{Z}\langle b\rangle$. Así, la palabra $w$ se puede repensar como una concatenación alternada de elementos de $\mathbb{Z}\langle a\rangle$ y de $\mathbb{Z}\langle b\rangle$.
+
+Esta es la idea: $F_2$ está construido a partir de $\mathbb{Z}\langle a\rangle$ y $\mathbb{Z}\langle b\rangle$ formando todas las palabras con elementos de uno y otro grupo, alternándolos. Es decir, se forma el producto libre
+\[
+  F_2=\mathbb{Z}\langle a\rangle*\mathbb{Z}\langle b\rangle.
+\]
+Este ejemplo da intuición para la definición, que se da de una vez para una cantidad arbitraria de grupos.
+
+\subsection*{El producto libre}
+
+\begin{defn}[Producto libre]\label{defn:producto-libre}
+Sea $\{G_\alpha\}_{\alpha\in I}$ una colección de grupos, indexada por un conjunto $I$. Como conjunto, el \emph{producto libre}
+\[
+  \mathop{\scalebox{1.4}{$*$}}_{\alpha\in I}G_\alpha
+\]
+consiste de las palabras $g_1g_2\cdots g_m$, con $m\in\mathbb{N}\cup\{0\}$, donde
+\begin{itemize}
+  \item cada $g_i$ pertenece a algún $G_\alpha$ y $g_i\neq1$, y
+  \item $g_i$ y $g_{i+1}$ pertenecen a grupos $G_\alpha$ diferentes; es decir, si $g_i\in G_\alpha$ y $g_{i+1}\in G_\beta$, entonces $\alpha\neq\beta$.
+\end{itemize}
+Una palabra $g_1g_2\cdots g_m$ con estas propiedades se llama \emph{palabra reducida}. La longitud $m=0$ corresponde a la palabra vacía. La operación binaria en el producto libre es la concatenación.
+\end{defn}
+
+Es decir, se forman palabras con elementos de los $G_\alpha$, ninguno de los cuales es la identidad, y no se permite que dos letras consecutivas pertenezcan al mismo grupo. Esta noción de palabra reducida es muy parecida a la que se tenía para los grupos libres. Los $G_\alpha$ pueden ser cualesquiera grupos.
+
+Como en el grupo libre, la operación es la concatenación: dadas dos palabras, se pegan. La palabra vacía es la identidad, la operación es asociativa y el inverso de una palabra se obtiene, de nuevo, volteándola e invirtiendo cada una de sus letras. Con esto el producto libre es un grupo.
+
+\medskip\noindent\textbf{Ejercicio.} La definición anterior es un poco diferente a la del grupo libre, donde primero se tomaban todas las palabras y luego una relación de equivalencia. Pero se puede dar una definición muy parecida: tomar el conjunto de \emph{todas} las palabras con letras en los $G_\alpha$ y la relación de equivalencia en la que, si dos letras consecutivas están en el mismo grupo, se pueden multiplicar en su respectivo grupo. Se obtiene el mismo grupo que antes, y con esta definición es muy fácil ver que la operación es asociativa y que hay inversos.
+
+Cuando solo hay dos grupos se escribe $G_\alpha*G_\beta$; con tres, $G_\alpha*G_\beta*G_\gamma$, y así.
+
+\medskip\noindent\textbf{Observación.} Para todo $\beta\in I$, el grupo $G_\beta$ está contenido en el producto libre:
+\[
+  G_\beta\hookrightarrow\mathop{\scalebox{1.4}{$*$}}_{\alpha\in I}G_\alpha,\qquad g\longmapsto g.
+\]
+Del lado izquierdo $g$ se piensa como un elemento de $G_\beta$, y del lado derecho como una palabra con una sola letra. Este homomorfismo es inyectivo, porque esencialmente por definición es una palabra reducida. Así, todos los grupos de la colección están incluidos en el producto libre, de modo parecido a lo que pasa en el producto directo o en la suma directa.
+
+\subsection*{La propiedad universal}
+
+El siguiente ejercicio es muy análogo a la propiedad universal del grupo libre.
+
+\medskip\noindent\textbf{Ejercicio.} El producto libre $\mathop{\scalebox{1.1}{$*$}}_{\alpha\in I}G_\alpha$ satisface la siguiente propiedad universal. Dados un grupo $H$ y homomorfismos $\varphi_\alpha\colon G_\alpha\to H$, existe un único homomorfismo
+\[
+  \varphi\colon\mathop{\scalebox{1.4}{$*$}}_{\alpha\in I}G_\alpha\to H
+\]
+que extiende a los $\varphi_\alpha$; es decir, para cada $\alpha$ el siguiente diagrama conmuta:
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node (G) at (0,1.6) {$G_\alpha$};
+  \node (H) at (2.4,1.6) {$H$};
+  \node (P) at (0,-0.1) {$\displaystyle\mathop{\scalebox{1.4}{$*$}}_{\alpha\in I}G_\alpha$};
+  \draw[-{Stealth[length=5pt]}] (G) -- node[above] {\small $\varphi_\alpha$} (H);
+  \draw[{Hooks[right,length=3pt]}-{Stealth[length=5pt]}] (G) -- (P);
+  \draw[dashed,-{Stealth[length=5pt]}] (P) -- node[below right] {\small $\varphi$} (H);
+\end{tikzpicture}
+\end{center}
+
+La propiedad se demuestra de manera muy análoga a la del grupo libre, usando palabras y que el producto es la concatenación; es un muy bonito ejercicio para ver si se está entendiendo bien la definición. Rapidísimamente, así se definiría $\varphi$: una palabra se descompone como $g_1\cdots g_m$, con $g_i\in G_{\alpha_i}$, y se hace lo usual:
+\[
+  \varphi(g_1\cdots g_m)=\varphi_{\alpha_1}(g_1)\cdots\varphi_{\alpha_m}(g_m).
+\]
+Solo hay que verificar todos los detalles: que en efecto es un homomorfismo bien definido, que los diagramas conmutan y que si hay dos homomorfismos de este estilo, entonces son iguales.
+
+Estas herramientas ayudarán a demostrar un teorema muy importante en la teoría del grupo fundamental: el teorema de van Kampen, que se verá en un video futuro.
+
+\begin{erratas}
+  \errata{14}{0:14}{Se dice \guillemotleft{}podemos definir el producto libre $G\times H$\guillemotright{}, pero debe decir \guillemotleft{}el producto \emph{directo} $G\times H$\guillemotright{}, como está en el pizarrón.}
+  \errata{407}{6:47}{Se dice que la operación es simplemente la concatenación, pero al pegar dos palabras reducidas el resultado puede no ser reducido: si la primera termina en $g\in G_\alpha$ y la segunda empieza en $g'\in G_\alpha$, hay que multiplicar $gg'$ en $G_\alpha$; si el producto es $1$, se borra esa letra y se repite el proceso con las letras que quedan juntas. La operación es \guillemotleft{}concatenar y luego reducir\guillemotright{}, que es justo lo que hace la definición con relación de equivalencia del ejercicio.}
+  \errata{423}{7:03}{Se dice \guillemotleft{}diferente al producto libre, porque el producto libre primero agarraba todas las palabras y luego hacía una relación de equivalencia\guillemotright{}, pero debe decir \guillemotleft{}grupo libre\guillemotright{} en ambos casos.}
+  \errata{526}{8:46}{En la inclusión $G_\beta\hookrightarrow\mathop{\scalebox{1.1}{$*$}}_{\alpha\in I}G_\alpha$, $g\mapsto g$, la identidad de $G_\beta$ no va a una palabra con una sola letra (las letras deben ser distintas de $1$), sino a la palabra vacía.}
+  \errata{607}{10:07}{Se dice \guillemotleft{}se demuestra de manera muy análoga a como se demuestra para el producto libre\guillemotright{}, pero debe decir \guillemotleft{}para el grupo libre\guillemotright{}.}
+\end{erratas}
+
+% ---- subgrupos-normalmente-generados ----
+\clearpage
+\renewcommand{\videoid}{Hcp4r8Opq-M}
+\unidad{2}{4}
+\phantomsection\addcontentsline{toc}{section}{2.3\quad Subgrupos normalmente generados}
+\section*{2.3\quad Subgrupos normalmente generados}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=Hcp4r8Opq-M}{\guillemotleft{}Subgrupos normalmente generados\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Después de recordar el subgrupo generado por un subconjunto, se define el subgrupo normalmente generado y se describe como intersección de subgrupos normales y como conjunto de productos de conjugados.
+\normalsize
+
+\subsection*{Recordatorio: el subgrupo generado por un conjunto}
+
+En un curso de teoría de grupos se define la noción de grupo y de subgrupo, y dado un subconjunto de un grupo siempre se puede definir el subgrupo generado por ese conjunto. Sea $G$ un grupo y sea $S\subseteq G$ un subconjunto, que no es necesariamente un subgrupo. El \emph{subgrupo generado por $S$}, $\langle S\rangle\leq G$, es por definición el subgrupo de $G$ más pequeño que contiene a $S$.
+
+Como la intersección de subgrupos es un subgrupo, se puede demostrar que
+\[
+  \langle S\rangle=\bigcap_{\substack{H\leq G\\ S\subseteq H}}H,
+\]
+la intersección de todos los subgrupos de $G$ que contienen a $S$. A su vez, también se puede demostrar que $\langle S\rangle$ es el conjunto de todos los posibles productos de elementos de $S$ o de inversos de elementos de $S$:
+\[
+  \langle S\rangle=\{s_1^{\varepsilon_1}\cdots s_m^{\varepsilon_m} : s_i\in S,\ \varepsilon_i=\pm1,\ m\in\mathbb{Z}\}.
+\]
+
+\subsection*{El subgrupo normalmente generado}
+
+Recuerde que un subgrupo $N$ de $G$ es \emph{normal}, $N\trianglelefteq G$, si es invariante bajo conjugación:
+\[
+  N\trianglelefteq G\iff gNg^{-1}=N\quad\text{para todo } g\in G.
+\]
+El elemento $gng^{-1}$ se llama el \emph{conjugado} de $n$ por el elemento $g$.
+
+\begin{defn}[Subgrupo normalmente generado]\label{defn:normalmente-generado}
+Sean $G$ un grupo y $S\subseteq G$ un subconjunto. El \emph{subgrupo normalmente generado por $S$}, que se denota
+\[
+  \langle\!\langle S\rangle\!\rangle\qquad\text{o}\qquad\langle S\rangle^{\trianglelefteq},
+\]
+es el subgrupo normal de $G$ más pequeño que contiene a $S$.
+\end{defn}
+
+En la segunda notación, el triangulito es el mismo que se usa para denotar subgrupos normales.
+
+\medskip\noindent\textbf{Ejercicio.} La intersección de subgrupos normales es normal.
+
+\medskip
+Con este ejercicio se tiene algo muy parecido a lo que pasaba con el subgrupo generado:
+\[
+  \langle\!\langle S\rangle\!\rangle=\bigcap_{\substack{H\trianglelefteq G\\ S\subseteq H}}H,
+\]
+la intersección de todos los subgrupos \emph{normales} de $G$ que contienen a $S$; aquí lo importante es que sean normales. También se puede dar una expresión en términos de productos. Ahora no solo se toman productos de elementos de $S$ y de sus inversos, sino productos de todos los conjugados de elementos de $S$ y de sus inversos:
+\[
+  \langle\!\langle S\rangle\!\rangle=\{g_1s_1^{\varepsilon_1}g_1^{-1}\cdots g_ms_m^{\varepsilon_m}g_m^{-1} : s_i\in S,\ \varepsilon_i=\pm1,\ m\in\mathbb{Z},\ g_i\in G\}.
+\]
+Es la misma expresión que para $\langle S\rangle$, pero con conjugados en lugar de solo elementos de $S$. Es importante que los elementos $g_i$ por los que se conjuga recorren \emph{todo} el grupo $G$, no solo $S$.
+
+\subsection*{Comparación con el subgrupo generado}
+
+\noindent\textbf{Observación.} Siempre se tiene
+\[
+  \langle S\rangle\leq\langle\!\langle S\rangle\!\rangle.
+\]
+Esto se ve de inmediato, por ejemplo, tanto de la expresión como intersección como de la expresión con productos: al conjugar se meten más elementos en el subgrupo normalmente generado.
+
+Además, el subgrupo normalmente generado puede ser muchísimo más grande que el subgrupo generado. Por ejemplo, sea $g$ un elemento (una palabra cualquiera) del grupo libre $F_2$. El subgrupo $\langle g\rangle$ es cíclico, generado por un solo elemento, e isomorfo a los enteros: aunque es infinito, es muy chiquito. En cambio, se puede demostrar que $\langle\!\langle g\rangle\!\rangle$ es muy grande; de hecho podría ser infinitamente generado. Cuando se estudie la teoría de espacios cubrientes se demostrará esto y también que todo subgrupo de un grupo libre es libre, de modo que $\langle\!\langle g\rangle\!\rangle$ podría ser isomorfo al grupo libre $F_\infty$ en una infinidad de generadores: un grupo súper grande.
+
+Este video solo establece la definición. Los subgrupos normalmente generados se usarán, por ejemplo, en el enunciado del teorema de van Kampen.
+
+\begin{erratas}
+  \errata{62}{1:02}{En la expresión $\langle S\rangle=\{s_1^{\varepsilon_1}\cdots s_m^{\varepsilon_m}:\dots,\ m\in\mathbb{Z}\}$ se escribe $m\in\mathbb{Z}$, pero $m$ es el número de factores, así que debe ser $m\in\mathbb{N}\cup\{0\}$ (con $m=0$ se obtiene el neutro).}
+  \errata{198}{3:18}{Lo mismo en la expresión de $\langle\!\langle S\rangle\!\rangle$ como productos de conjugados: debe ser $m\in\mathbb{N}\cup\{0\}$ en lugar de $m\in\mathbb{Z}$.}
+  \errata{278}{4:38}{Se dice que $\langle g\rangle$ es isomorfo a los enteros; esto vale para $g\neq1$. Si $g=1$, el subgrupo $\langle g\rangle$ es trivial.}
+\end{erratas}
+
+% ---- el-teorema-de-van-kampen ----
+\clearpage
+\renewcommand{\videoid}{GbrKtJxBENo}
+\unidad{2}{5}
+\phantomsection\addcontentsline{toc}{section}{2.4\quad El teorema de van Kampen (Video 1)}
+\section*{2.4\quad El teorema de van Kampen (Video 1)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=GbrKtJxBENo}{\guillemotleft{}El enunciado del teorema de van Kampen\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se plantea el problema de calcular el grupo fundamental de un espacio a partir de los de subespacios que lo cubren, se construye el homomorfismo del producto libre de sus grupos fundamentales al grupo fundamental del espacio y se enuncia el teorema de van Kampen, que dice que es suprayectivo y describe su núcleo.
+\normalsize
+
+\subsection*{Motivación}
+
+El teorema de van Kampen es uno de los resultados más importantes al estudiar el grupo fundamental. Supongamos que se quiere calcular el grupo fundamental de un espacio topológico $X$ con respecto a un punto base $x_0$, pero no se sabe cómo. Lo que sí se observa es que $X$ es la unión de subespacios cuyo grupo fundamental sí se sabe calcular; por ejemplo, $X=X_1\cup X_2\cup X_3\cup X_4$, donde todos los subespacios contienen al punto base (esto va a ser muy importante, y en realidad se necesitarán más hipótesis). La pregunta es: si ya se conocen los grupos fundamentales $\pi_1(X_i,x_0)$, $i=1,2,3,4$, ?`se pueden ensamblar de alguna manera para calcular $\pi_1(X,x_0)$? La respuesta es sí, y es el teorema de van Kampen: dice cómo calcular el grupo fundamental de un espacio grande si se descompone en espacios más pequeños cuyos grupos fundamentales ya se conocen.
+
+\subsection*{Los ingredientes}
+
+Los ingredientes, con los que se trabajará en este y en los próximos videos, son los siguientes:
+\begin{itemize}
+  \item un espacio topológico $X$ y un punto base $x_0\in X$;
+  \item $X=\bigcup_{\alpha\in I}A_\alpha$ es la unión de ciertos subespacios $A_\alpha$, y $x_0\in A_\alpha$ para todo $\alpha\in I$, es decir, $x_0$ está en la intersección de todos ellos;
+  \item cada $A_\alpha$ es arco-conexo.
+\end{itemize}
+
+Como $A_\alpha$ es un subespacio de $X$, la inclusión $A_\alpha\hookrightarrow X$ induce un homomorfismo entre grupos fundamentales,
+\[
+  j_\alpha\colon\pi_1(A_\alpha,x_0)\to\pi_1(X,x_0),\qquad\alpha\in I.
+\]
+Todos los grupos fundamentales se toman basados en $x_0$, y por eso es importante que $x_0$ esté en todos los $A_\alpha$: así estos homomorfismos están bien definidos. Como todos los $j_\alpha$ caen en el mismo grupo $\pi_1(X,x_0)$, por la propiedad universal del producto libre hay un homomorfismo
+\[
+  \Phi\colon \mathop{\scalebox{1.4}{$*$}}_{\alpha\in I}\pi_1(A_\alpha,x_0)\to\pi_1(X,x_0).
+\]
+El teorema de van Kampen da información precisamente sobre este homomorfismo. Resultará que es suprayectivo, pero no inyectivo, y el teorema dice exactamente quién es su núcleo; entonces, por el primer teorema de isomorfismo, el cociente del producto libre entre ese núcleo da la descripción buscada de $\pi_1(X,x_0)$.
+
+\subsection*{Qué hace el homomorfismo $\Phi$}
+
+En el dibujo, $X$ se cubre con cuatro subespacios $A_\alpha$, $A_\beta$, $A_\gamma$ y $A_\tau$ que contienen al punto base. Un lazo $f$ en $A_\alpha$ basado en $x_0$ representa un elemento $[f]\in\pi_1(A_\alpha,x_0)$, y su imagen bajo $j_\alpha$ es la misma clase, pero vista ahora como un lazo en $X$. Un elemento del producto libre es una palabra de clases de lazos, $[f_1][f_2]\cdots[f_m]$, donde cada $f_i$ es un lazo en alguno de los $A_\alpha$; por ejemplo, $f_1$ en $A_\alpha$, $f_2$ en $A_\beta$, $f_3$ de nuevo en $A_\alpha$, etc. El homomorfismo $\Phi$ toma esa palabra y la ve como el lazo concatenado $f_1\cdot f_2\cdots f_m$ en $X$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  \draw[thick] (20,20) rectangle (400,300);
+  \draw[gray] (30,30) rectangle (240,190);   % A_tau
+  \draw[gray] (180,30) rectangle (390,190);  % A_alpha
+  \draw[gray] (30,140) rectangle (240,290);  % A_gamma
+  \draw[gray] (180,140) rectangle (390,290); % A_beta
+  \draw[very thick] (210,165) .. controls (175,120) and (180,60) .. (210,60) .. controls (240,60) and (245,120) .. (210,165);
+  \fill[extremo] (210,165) circle (4);
+  \node[extremo] at (210,182) {\small $x_0$};
+  \node at (256,100) {\small $f$};
+  \node at (80,70) {$A_\tau$}; \node at (345,70) {$A_\alpha$};
+  \node at (80,255) {$A_\gamma$}; \node at (345,255) {$A_\beta$};
+  \node at (418,20) {$X$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: $X$ cubierto por $A_\alpha$, $A_\beta$, $A_\gamma$, $A_\tau$; el lazo $f$ basado en $x_0$ vive en $A_\alpha\cap A_\tau$.
+
+Que $\Phi$ sea suprayectivo, como se verá, dice que cualquier lazo en $X$ es homotópico a una concatenación de lazos, cada uno de los cuales vive en alguno de los $A_\alpha$. Por otro lado, hay palabras que no son el elemento trivial en el producto libre, pero que sí dan el lazo trivial en $\pi_1(X,x_0)$. Por ejemplo, si el lazo $f$ está en $A_\alpha\cap A_\tau$, como en el dibujo, su clase se puede ver en $\pi_1(A_\alpha,x_0)$ y también en $\pi_1(A_\tau,x_0)$, y lo mismo pasa con el lazo inverso $\bar f$. Si se piensa que $[f]$ vive en $\pi_1(A_\alpha,x_0)$ y $[\bar f]$ en $\pi_1(A_\tau,x_0)$, la palabra $[f][\bar f]$ es reducida en el producto libre, porque multiplica elementos de dos factores diferentes; por lo tanto es distinta de la identidad del producto libre. Sin embargo, al empujarla a $\pi_1(X,x_0)$ se concatena el lazo $f$ con su inverso, y eso sí es el elemento trivial. Así, $[f][\bar f]$ es un elemento no trivial del núcleo de $\Phi$, y $\Phi$ no tiene posibilidades de ser inyectivo. El teorema de van Kampen dice que elementos de este tipo son, fundamentalmente, los que generan normalmente el núcleo.
+
+\subsection*{Un poco más de notación}
+
+Si $\alpha,\beta\in I$, la inclusión $A_\alpha\cap A_\beta\hookrightarrow A_\alpha$ induce un homomorfismo
+\[
+  i_{\alpha\beta}\colon\pi_1(A_\alpha\cap A_\beta,x_0)\to\pi_1(A_\alpha,x_0).
+\]
+El orden de los índices es importante: el primer índice dice cuál es el codominio, y el segundo dice cuál es el dominio, la intersección de $A_\alpha$ con $A_\beta$.
+
+Con esta notación se formaliza el fenómeno anterior. Si $f$ es un lazo en $A_\alpha\cap A_\beta$, se empuja $[f]$ a $\pi_1(A_\alpha,x_0)$ y $[\bar f]$ a $\pi_1(A_\beta,x_0)$, y se obtiene el elemento
+\[
+  1\neq i_{\alpha\beta}[f]\,i_{\beta\alpha}[\bar f]\in \mathop{\scalebox{1.4}{$*$}}_{\alpha\in I} A_\alpha,
+\]
+que es no trivial en el producto libre; sin embargo, su imagen en $\pi_1(X,x_0)$ es $1$. Entonces este elemento está en el núcleo de $\Phi$. El teorema de van Kampen dice que elementos de este estilo generan normalmente el núcleo de $\Phi$.
+
+\subsection*{El enunciado}
+
+\begin{teo}[van Kampen]\label{teo:van-kampen}
+Sea $X=\bigcup_{\alpha\in I}A_\alpha$, con $A_\alpha$ arco-conexo y $x_0\in A_\alpha$ para todo $\alpha\in I$, y tal que $A_\alpha\cap A_\beta$ es arco-conexo para todos $\alpha,\beta\in I$. Entonces el homomorfismo
+\[
+  \Phi\colon \mathop{\scalebox{1.4}{$*$}}_{\alpha\in I}\pi_1(A_\alpha,x_0)\to\pi_1(X,x_0)
+\]
+es suprayectivo. Si además $A_\alpha\cap A_\beta\cap A_\gamma$ es arco-conexo para todos $\alpha,\beta,\gamma\in I$, entonces
+\[
+  \ker\Phi=\bigl\langle\!\bigl\langle\, i_{\alpha\beta}(\omega)\,i_{\beta\alpha}(\omega)^{-1} : \omega\in\pi_1(A_\alpha\cap A_\beta,x_0)\,\bigr\rangle\!\bigr\rangle.
+\]
+\end{teo}
+
+Es decir, se toman las clases $\omega$ de lazos en las intersecciones $A_\alpha\cap A_\beta$, con $\alpha$ y $\beta$ recorriendo todo $I$, y se forma la palabra $i_{\alpha\beta}(\omega)\,i_{\beta\alpha}(\omega)^{-1}$ en el producto libre: la primera letra es $\omega$ visto como un lazo en $A_\alpha$, y la segunda, su inverso visto como un lazo en $A_\beta$. Esa palabra no es trivial en el producto libre, pero sí es trivial en $\pi_1(X,x_0)$, así que está en el núcleo; el teorema dice que estos elementos generan normalmente todo el núcleo.
+
+En particular, por el primer teorema de isomorfismo,
+\[
+  \pi_1(X,x_0)\cong \mathop{\scalebox{1.4}{$*$}}_{\alpha\in I}\pi_1(A_\alpha,x_0)\big/\ker\Phi,
+\]
+y esto da una descripción del grupo fundamental de $X$ en términos de los grupos fundamentales de los $A_\alpha$.
+
+\begin{erratas}
+  \errata{434}{7:14}{Se dice que la palabra $[f][\bar f]$ (y, a las 10:06, $i_{\alpha\beta}[f]\,i_{\beta\alpha}[\bar f]$) es distinta de la identidad del producto libre. Esto solo vale si la clase de $f$ no es trivial en alguno de los dos grupos fundamentales: si, por ejemplo, $f$ es nulhomotópico tanto en $A_\alpha$ como en $A_\beta$, ambas letras son triviales y la palabra es la identidad.}
+  \errata{606}{10:06}{En el pizarrón se escribe $i_{\alpha\beta}[f]\,i_{\beta\alpha}[\bar f]\in\mathop{\scalebox{1.1}{$*$}}_{\alpha\in I}A_\alpha$, pero debe ser $\mathop{\scalebox{1.1}{$*$}}_{\alpha\in I}\pi_1(A_\alpha,x_0)$.}
+  \errata{651}{10:51}{En el enunciado del teorema falta la hipótesis de que cada $A_\alpha$ sea \emph{abierto} en $X$. En el video de la demostración se agrega al inicio, y el argumento de compacidad la usa fuertemente.}
+\end{erratas}
+
+% ---- el-teorema-de-van-kampen-2 ----
+\clearpage
+\renewcommand{\videoid}{QZ7msmYuT70}
+\unidad{2}{6}
+\phantomsection\addcontentsline{toc}{section}{2.4\quad El teorema de van Kampen (demostración) (Video 2)}
+\section*{2.4\quad El teorema de van Kampen (demostración) (Video 2)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=QZ7msmYuT70}{\guillemotleft{}La demostración del teorema de van Kampen\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se demuestra el teorema de van Kampen: primero la suprayectividad del homomorfismo $\Phi$, subdividiendo un lazo en pedazos contenidos en los abiertos, y luego que su núcleo es el subgrupo normalmente generado por los elementos $i_{\alpha\beta}(\omega)\,i_{\beta\alpha}(\omega)^{-1}$, subdividiendo una homotopía en cuadraditos.
+\normalsize
+
+\subsection*{Recordatorio: el contexto del teorema}
+
+Antes de la demostración se recuerda rapidísimamente qué se tiene para el teorema de van Kampen:
+\begin{itemize}
+  \item $X$ es un espacio topológico y $X=\bigcup_{\alpha\in J}A_\alpha$, donde $\alpha$ recorre un conjunto de índices $J$;
+  \item cada $A_\alpha$ es \emph{abierto};
+  \item la intersección de cualesquiera tres de los $A_\alpha$, $A_\alpha\cap A_\beta\cap A_\gamma$, es arco-conexa, para todos $\alpha,\beta,\gamma\in J$;
+  \item hay un punto base $x_0$, fijo a partir de ahora, que está en todos los $A_\alpha$.
+\end{itemize}
+A partir de ahora todos los grupos fundamentales están basados en $x_0$, aunque no se diga. Se tienen además los homomorfismos inducidos por las inclusiones $A_\alpha\cap A_\beta\hookrightarrow A_\alpha$,
+\[
+  i_{\alpha\beta}\colon\pi_1(A_\alpha\cap A_\beta)\to\pi_1(A_\alpha),\qquad [\gamma]\longmapsto[\gamma].
+\]
+Como es inducido por la inclusión, la clase del lazo $\gamma$ va a dar a la clase del mismo lazo $\gamma$. La única diferencia es que en la izquierda $\gamma$ se piensa como un lazo en $A_\alpha\cap A_\beta$, mientras que en la derecha se piensa como un lazo en $A_\alpha$. Es decir, $i_{\alpha\beta}[\gamma]$ es el lazo $\gamma$ de la intersección \emph{pensado como lazo en $A_\alpha$}. Esto es súper importante y se usará varias veces a lo largo de toda la demostración.
+
+Por otro lado se tiene el homomorfismo
+\[
+  \Phi\colon \mathop{\scalebox{1.4}{$*$}}_{\alpha\in J}\pi_1(A_\alpha)\to\pi_1(X),\qquad [f_1]\cdots[f_m]\longmapsto[f_1\cdots f_m],
+\]
+inducido por las inclusiones de cada $A_\alpha$ en $X$. Recuerde que $[f_1]\cdots[f_m]$ es una palabra formal en elementos de los grupos fundamentales de los $A_\alpha$; $\Phi$ la manda a la clase del lazo concatenado de los representantes, que es un lazo en $X$. En particular, si $[f]\in\pi_1(A_\alpha)$, entonces $\Phi[f]$ es la clase del mismo lazo $f$, pero ahora pensado como lazo en $X$.
+
+\noindent\textbf{Teorema 2.5 (van Kampen).} \textit{Con las hipótesis anteriores:}
+\begin{enumerate}
+  \item \textit{$\Phi$ es suprayectivo;}
+  \item \textit{$\ker\Phi=\bigl\langle\!\bigl\langle\, i_{\alpha\beta}[\gamma]\,i_{\beta\alpha}[\bar\gamma] : \alpha,\beta\in J,\ [\gamma]\in\pi_1(A_\alpha\cap A_\beta)\,\bigr\rangle\!\bigr\rangle$.}
+\end{enumerate}
+
+\subsection*{Parte 1: $\Phi$ es suprayectivo}
+
+Sea $[f]\in\pi_1(X)$. Se quiere ver que $[f]$ tiene alguna preimagen, es decir, que
+\[
+  f\simeq f_1\cdots f_m\ \mathrm{rel}\ \{0,1\},\qquad\text{con }[f_i]\in\pi_1(A_{\alpha_i})\text{ para ciertos }\alpha_i\in J.
+\]
+Un truco muy parecido ya se hizo en un video anterior, así que aquí solo se da la idea geométrica.
+
+\noindent\textbf{Comentario.} Es el truco de la demostración del Lema~1.27 (nota \guillemotleft{}El grupo fundamental de la $n$-esfera\guillemotright{}).
+
+\medskip
+Supongamos que $X$ está cubierto por cuatro abiertos $A_1,A_2,A_3,A_4$, todos con el punto base, y que $f$ empieza en $x_0$, pasea por cada uno de ellos y termina de nuevo en $x_0$. Se recorre $f$ desde el principio mientras se quede en $A_1$, y uno se detiene al llegar a la intersección con otro abierto, digamos $A_2$. El siguiente tramo queda completamente contenido en $A_2$, hasta que llega a la intersección con otro, digamos $A_4$; el siguiente está en $A_4$, y el último tramo queda completamente en $A_3$. Esto siempre se puede conseguir con un argumento de compacidad.
+
+Cada punto donde se cambió de tramo está en la intersección de dos de los abiertos, y por hipótesis la intersección de cualesquiera tres es arco-conexa; en particular, la intersección de cualesquiera dos también lo es. Entonces cada uno de esos puntos se puede conectar con $x_0$ por un camino dentro de esa intersección. Recorriendo cada tramo y regresando a $x_0$ por estos caminos, se obtienen lazos basados en $x_0$: el primero vive completamente en $A_1$, el segundo en $A_2$, el siguiente en $A_4$ y el último en $A_3$. Así, $f$ es homotópico a la concatenación de lazos, cada uno de los cuales vive en uno de los abiertos $A_\alpha$, que es lo que se quería. Escribirlo formalmente es cuestión de detalles, y con esto $\Phi$ es suprayectivo.
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  \draw[thick] (20,20) rectangle (420,300);
+  \draw[gray] (30,30) rectangle (250,180); \draw[gray] (190,30) rectangle (410,180);
+  \draw[gray] (30,130) rectangle (250,290); \draw[gray] (190,130) rectangle (410,290);
+  \draw[very thick] (220,155) .. controls (300,150) and (330,90) .. (300,70) .. controls (270,50) and (130,40) .. (110,90) .. controls (90,140) and (100,230) .. (150,240) .. controls (200,250) and (205,200) .. (220,155);
+  \fill (220,54) circle (3); \fill (100,152) circle (3); \fill (198,218) circle (3);
+  \draw[dashed,azul,thick] (220,155) -- (220,54); \draw[dashed,azul,thick] (220,155) -- (100,152); \draw[dashed,azul,thick] (220,155) -- (198,218);
+  \fill[extremo] (220,155) circle (4); \node[extremo] at (232,170) {\small $x_0$};
+  \node at (330,110) {\small $f$};
+  \node at (365,55) {$A_1$}; \node at (65,55) {$A_2$}; \node at (65,265) {$A_4$}; \node at (365,265) {$A_3$};
+  \node at (438,20) {$X$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: Los puntos donde se cambia de tramo se unen con $x_0$ (en azul, punteado) dentro de la intersección correspondiente; así $f$ es homotópico a una concatenación de lazos, cada uno en un solo $A_i$.
+
+\subsection*{Parte 2: el núcleo de $\Phi$}
+
+Sea $N$ el subgrupo del lado derecho de la igualdad en 2, es decir,
+\[
+  N=\bigl\langle\!\bigl\langle\, i_{\alpha\beta}[\gamma]\,i_{\beta\alpha}[\bar\gamma] : \alpha,\beta\in J,\ [\gamma]\in\pi_1(A_\alpha\cap A_\beta)\,\bigr\rangle\!\bigr\rangle.
+\]
+Se quiere demostrar que $N=\ker\Phi$. Nunca hay que perder de vista que ambos son subgrupos del producto libre $\mathop{\scalebox{1.4}{$*$}}_{\alpha\in J}\pi_1(A_\alpha)$: en todo lo que sigue se trabaja con palabras formales cuyas letras son elementos de los grupos fundamentales de los $A_\alpha$. Se demuestran las dos contenciones.
+
+\subsection*{$N\leq\ker\Phi$}
+
+Como el núcleo de cualquier homomorfismo es un subgrupo normal del dominio, $\ker\Phi\trianglelefteq \mathop{\scalebox{1.4}{$*$}}_{\alpha\in J}\pi_1(A_\alpha)$, y $N$ está normalmente generado por los elementos $i_{\alpha\beta}[\gamma]\,i_{\beta\alpha}[\bar\gamma]$, basta ver que estos generadores están en $\ker\Phi$, para todos $\alpha,\beta\in J$ y todo $[\gamma]\in\pi_1(A_\alpha\cap A_\beta)$.
+
+Esto se ve geométricamente muy rápido. Como $\Phi$ es un homomorfismo,
+\[
+  \Phi\bigl(i_{\alpha\beta}[\gamma]\,i_{\beta\alpha}[\bar\gamma]\bigr)=\Phi\bigl(i_{\alpha\beta}[\gamma]\bigr)\,\Phi\bigl(i_{\beta\alpha}[\bar\gamma]\bigr).
+\]
+En el primer factor, $i_{\alpha\beta}[\gamma]$ es $\gamma$ pensado como lazo en $A_\alpha$, y al aplicar $\Phi$ se piensa $\gamma$ como lazo en $X$. En el segundo pasa exactamente lo mismo, ahora con el lazo inverso $\bar\gamma$ pensado como lazo en $X$. Entonces el producto es $[\gamma\cdot\bar\gamma]=[c_{x_0}]=1\in\pi_1(X)$, y el generador está en $\ker\Phi$.
+
+\subsection*{$\ker\Phi\leq N$}
+
+Esta es la parte difícil de la demostración, la que va a costar un poco de trabajo. Sea $x\in\ker\Phi$. Como $\ker\Phi$ es un subgrupo del producto libre, $x$ se expresa como una palabra
+\[
+  x=[f_1]\cdots[f_m],
+\]
+donde cada $f_i$ es un lazo en algún $A_{\alpha_i}$. Que $\Phi(x)=1$ dice que la concatenación $f=f_1\cdots f_m$ es homotópica al lazo constante $c_{x_0}$ en $X$, relativa a los extremos. Sea $H\colon I\times I\to X$ dicha homotopía. La tapa de arriba del cuadrado $I\times I$ va al lazo $f$, y las otras tres tapas van a $x_0$: la de abajo porque $H$ es una homotopía entre $f$ y el lazo constante, y las de los lados porque es relativa a los extremos.
+
+\noindent\textbf{La cuadrícula.} Como $X$ está cubierto por los abiertos $A_\alpha$, un argumento de compacidad muy estándar, como el que se usó para el levantamiento de homotopías al calcular el grupo fundamental del círculo, permite subdividir $I\times I$ en cuadrados más pequeños de modo que cada cuadradito tenga imagen contenida en algún $A_\alpha$. Además la subdivisión se puede tomar suficientemente fina para que también subdivida la tapa de arriba en los pedazos que van a dar a $f_1,f_2,\dots,f_m$. Aquí es donde se usa fuertemente la hipótesis de que cada $A_\alpha$ es abierto.
+
+Después se perturba un poco cada uno de los segmentos verticales de la subdivisión, un poquito a la derecha o a la izquierda, de modo que cada cuadradito siga cayendo en alguno de los $A_\alpha$. Así, cada vértice de la nueva cuadrícula queda en a lo más tres cuadraditos, en vez de cuatro; esto es para poder usar la hipótesis de que la intersección de cualesquiera tres de los $A_\alpha$ es arco-conexa. Con menos cuadraditos, para no complicar el dibujo, la cuadrícula queda como en la figura.
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  \draw[gray] (120,200) -- (120,260);
+  \draw[gray] (200,200) -- (200,260);
+  \draw[gray] (280,200) -- (280,260);
+  \draw[gray] (88,140) -- (88,200);
+  \draw[gray] (168,140) -- (168,200);
+  \draw[gray] (248,140) -- (248,200);
+  \draw[gray] (120,80) -- (120,140);
+  \draw[gray] (200,80) -- (200,140);
+  \draw[gray] (280,80) -- (280,140);
+  \draw[gray] (88,20) -- (88,80);
+  \draw[gray] (168,20) -- (168,80);
+  \draw[gray] (248,20) -- (248,80);
+  \draw[gray] (40,80) -- (360,80);
+  \draw[gray] (40,140) -- (360,140);
+  \draw[gray] (40,200) -- (360,200);
+  \draw[very thick,extremo] (40,20) -- (40,260) -- (360,260) -- (360,20);
+  \draw[very thick] (40,20) -- (360,20);
+  \node at (80,230) {\small $A_{1}$};
+  \node at (160,230) {\small $A_{2}$};
+  \node at (240,230) {\small $A_{3}$};
+  \node at (320,230) {\small $A_{4}$};
+  \node at (240,110) {\small $A_{11}$};
+  \node at (320,110) {\small $A_{12}$};
+  \node at (304,50) {\small $A_{16}$};
+  \fill (280,80) circle (3.5); \node at (290,92) {\small $v$};
+  \node at (200,8) {\small $f$}; \node[extremo] at (200,276) {\small $c_{x_0}$};
+  \node at (8,140) {\small $I\times I$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: La cuadrícula después de perturbarla: la tapa de arriba va a $f$ y las otras tres tapas a $x_0$; cada vértice queda en a lo más tres cuadraditos, como $v$, rodeado por $A_{11}$, $A_{12}$ y $A_{16}$.
+
+\noindent\textbf{Notación.} Los cuadraditos se numeran $1,2,\dots,16$ (de izquierda a derecha y de abajo hacia arriba), y se renombran los abiertos: $A_i$ denota uno de los $A_\alpha$ que contiene la imagen del cuadradito $i$. En el dibujo, el cuadradito $i$ se etiqueta simplemente con $A_i$.
+
+\begin{itemize}
+  \item Para cada vértice $v$ de la cuadrícula se toma un camino $g_v$ en $X$ que une $x_0$ con $H(v)$, y tal que $g_v$ tiene imagen contenida en la intersección de los $A_i$ adyacentes a $v$. Por ejemplo, el vértice $v$ del dibujo está rodeado por $A_{11}$, $A_{12}$ y $A_{16}$, y $g_v$ es un camino en $A_{11}\cap A_{12}\cap A_{16}$. Como cada vértice tiene a lo más tres cuadraditos adyacentes, este camino existe por la hipótesis de que la intersección de cualesquiera tres de los $A_\alpha$ es arco-conexa.
+  \item Las aristas del cuadradito $A_i$ se etiquetan $A_i^n$, $A_i^s$, $A_i^e$, $A_i^o$, según estén al norte, al sur, al este o al oeste. Al restringir $H$ a cada arista se obtiene un camino en $X$, que se denota $f_i^\varepsilon=H|_{A_i^\varepsilon}$, con $\varepsilon\in\{n,s,e,o\}$.
+  \item Cada $f_i^\varepsilon$ no es un lazo, pero determina uno: si $v_1$ y $v_2$ son los vértices de la arista $A_i^\varepsilon$, el lazo
+  \[
+    (f_i^\varepsilon)_{x_0}=g_{v_1}\,f_i^\varepsilon\,\bar g_{v_2}
+  \]
+  está basado en $x_0$. El subíndice $x_0$ indica que el camino se completó a un lazo basado en $x_0$ usando los caminos $g_v$.
+  \item Más en general, si se toma un camino formado por aristas de la cuadrícula, como $f_{j_1}^{\varepsilon_1}\cdots f_{j_k}^{\varepsilon_k}$, se completa de la misma manera a un lazo basado en $x_0$, y se denota $(f_{j_1}^{\varepsilon_1}\cdots f_{j_k}^{\varepsilon_k})_{x_0}$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  \draw[very thick,azul,-{Stealth[length=6pt]}] (60,200) .. controls (40,140) and (70,90) .. (80,40);
+  \draw[very thick,-{Stealth[length=6pt]}] (80,40) .. controls (160,20) and (230,60) .. (300,80);
+  \draw[very thick,azul,-{Stealth[length=6pt]}] (300,80) .. controls (220,140) and (140,190) .. (64,200);
+  \fill[extremo] (60,200) circle (4); \fill (80,40) circle (3); \fill (300,80) circle (3);
+  \node[extremo] at (60,218) {\small $x_0$};
+  \node at (80,24) {\small $H(v_1)$}; \node at (328,78) {\small $H(v_2)$};
+  \node[azul] at (32,120) {\small $g_{v_1}$}; \node at (190,28) {\small $f_i^\varepsilon$}; \node[azul] at (215,160) {\small $\bar g_{v_2}$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: El lazo $(f_i^\varepsilon)_{x_0}=g_{v_1}\,f_i^\varepsilon\,\bar g_{v_2}$ basado en $x_0$.
+
+\noindent\textbf{Lo que se quiere ver.} Recordemos que $x=[f_1]\cdots[f_m]\in\ker\Phi\leq \mathop{\scalebox{1.4}{$*$}}_{\alpha\in J}\pi_1(A_\alpha)$ y que se quiere ver que $x\in N$. Como $N$ está normalmente generado por los elementos $i_{\alpha\beta}[f]\,i_{\beta\alpha}[\bar f]$, lo que se quiere es escribir $x$ como un producto de conjugados de estos elementos. Para encontrar esa factorización se describe un procedimiento, un algoritmo, del que se dan los primeros pasos; después el algoritmo se repite, de manera recursiva.
+
+\noindent\textbf{Paso 1.} Sea $h_1$ el camino que separa el cuadradito $A_1$ de todos los demás: se recorre la arista norte de $A_1$ y luego su arista este. Por construcción,
+\[
+  h_1=f_1^n\,f_1^e=(f_1^n\,f_1^e)_{x_0}\simeq(f_1^n)_{x_0}\,(f_1^e)_{x_0}.
+\]
+En efecto, $h_1$ empieza y termina en vértices del borde del cuadrado, que van a dar a $x_0$, así que ya es un lazo, y para esos vértices los caminos $g_v$ se pueden tomar constantes. Que $(f_1^nf_1^e)_{x_0}\simeq(f_1^n)_{x_0}(f_1^e)_{x_0}$ es un ejercicio sencillo, parecido a los que se han hecho: completar a un lazo cada tramo por separado y concatenar da un lazo homotópico al original.
+
+Ahora se usa un truco que se aplicará muchas veces a lo largo del algoritmo:
+\[
+  (f_1^n)_{x_0}\simeq(\bar f_1^e)_{x_0}\ \mathrm{rel}\ \{0,1\},
+\]
+donde la homotopía se obtiene de \emph{empujar} $(f_1^n)_{x_0}$ a través de $A_1$: como $H$ manda todo el cuadradito $A_1$ dentro del abierto $A_1$, la arista norte se deforma, a través del cuadradito, en la arista este recorrida en sentido contrario. Por lo tanto
+\[
+  h_1\simeq(\bar f_1^e)_{x_0}\,(f_1^e)_{x_0}.
+\]
+El lazo $(\bar f_1^e)_{x_0}$ se puede pensar en $A_1$, y el lazo $(f_1^e)_{x_0}$, que está en $A_1\cap A_2$, se puede pensar en $A_2$, donde está el cuadradito vecino. Así, la palabra que determina $h_1$ es
+\[
+  [h_1]=i_{12}\bigl[(\bar f_1^e)_{x_0}\bigr]\,i_{21}\bigl[(f_1^e)_{x_0}\bigr]\in N,
+\]
+que es un generador de $N$. Así se empieza a obtener una factorización en elementos de $N$.
+
+\noindent\textbf{La idea general.} En el paso $k$ se considera el lazo $h_k$ que separa los primeros $k$ cuadraditos del resto de la cuadrícula. El último de estos lazos es justamente la tapa de arriba, el lazo $f$ que representa a $x$. Si se logra ver, de manera recursiva, que cada $h_k$ determina un elemento de $N$, entonces se termina demostrando que $x\in N$.
+
+\noindent\textbf{Paso 2.} El lazo $h_2$ separa $A_1$ y $A_2$ del resto: es la concatenación $h_2=f_1^n\,f_2^n\,f_2^e$. Pero lo que interesa no es esta concatenación como elemento geométrico, sino el elemento que determina en el producto libre:
+\[
+  \bigl[(f_1^n)_{x_0}\bigr]\,\bigl[(f_2^n)_{x_0}\bigr]\,\bigl[(f_2^e)_{x_0}\bigr]\in \mathop{\scalebox{1.4}{$*$}}_{\alpha\in J}\pi_1(A_\alpha),
+\]
+donde el primer factor vive en el grupo fundamental de $A_1$ y los otros dos en el de $A_2$, así que en efecto es una palabra en los grupos fundamentales de los $A_\alpha$. Este elemento se puede escribir como
+\[
+  [h_1]\,\bigl[\bar f_1^e\cdot f_2^n\cdot f_2^e\bigr],
+\]
+es decir, primero $h_1$ y luego el lazo que rodea al cuadradito $A_2$. Como ya se sabe que $[h_1]\in N$, basta demostrar que $\bigl[\bar f_1^e\cdot f_2^n\cdot f_2^e\bigr]\in N$. Para esto se aplica un truco parecido al del paso 1: se empuja $(\bar f_1^e\,f_2^n)_{x_0}$ a través del cuadradito $A_2$ y se obtiene
+\[
+  (\bar f_1^e\,f_2^n)_{x_0}\simeq(\bar f_2^e)_{x_0}.
+\]
+Con esto, de nuevo como en el paso 1, el lazo se escribe como un producto de generadores de $N$ (algo como $i_{23}[\,\cdot\,]\,i_{32}[\,\cdot\,]$), y así $\bigl[\bar f_1^e\cdot f_2^n\cdot f_2^e\bigr]\in N$.
+
+\noindent\textbf{Y así sucesivamente.} Después se construye $h_3$, que rodea a $A_1,A_2,A_3$, y así hasta rodear todos los cuadraditos hasta $A_{16}$, que da la tapa de arriba. De esta manera se demuestra que la palabra determinada por la concatenación de las aristas de arriba se puede expresar como un producto de generadores o de conjugados de generadores de $N$, y así termina la demostración. Para convencerse de que es correcta, lo más sano es hacer por cuenta propia dos o tres pasos más del algoritmo.
+
+\subsection*{Recapitulación}
+
+La demostración es sin duda algo sofisticada: la suprayectividad se obtiene subdividiendo un lazo en pedazos contenidos en los abiertos, y la descripción del núcleo, subdividiendo una homotopía en cuadraditos y recorriendo la cuadrícula cuadradito por cuadradito. En los próximos videos se verán ejemplos de cómo se aplica el teorema de van Kampen, que es una herramienta computacional poderosa para calcular explícitamente grupos fundamentales.
+
+\begin{erratas}
+  \errata{807}{13:27}{Se dice que la subdivisión se toma de modo que cada cuadradito caiga \guillemotleft{}en uno y solamente en alguno\guillemotright{} de los $A_\alpha$, pero debe decir \guillemotleft{}en al menos uno\guillemotright{}: un cuadradito puede caer en varios de los $A_\alpha$.}
+  \errata{1955}{32:35}{En el pizarrón se escribe \guillemotleft{}aplicamos un truco parecido al del paso 2 para empujar $(\bar f_2^e f_2^n)_{x_0}$ a través del cuadro $A_2$\guillemotright{}, pero debe decir \guillemotleft{}al del paso 1\guillemotright{} y $(\bar f_1^e f_2^n)_{x_0}$: la arista oeste de $A_2$ es la arista este de $A_1$ recorrida al revés. Estas notas ya usan la versión corregida.}
+\end{erratas}
+
+% ---- todo-grupo-es-un-grupo-fundamental ----
+\clearpage
+\renewcommand{\videoid}{V3OboR_tSEM}
+\unidad{2}{6}
+\phantomsection\addcontentsline{toc}{section}{2.5\quad Presentaciones de grupos (Video 1)}
+\section*{2.5\quad Presentaciones de grupos (Video 1)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=V3OboR_tSEM}{\guillemotleft{}Presentaciones de grupos\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se ve que todo grupo es cociente de un grupo libre, se definen las presentaciones de grupos con varios ejemplos y se enuncia cómo definir homomorfismos desde un grupo dado por una presentación.
+\normalsize
+
+\subsection*{Todo grupo es cociente de un grupo libre}
+
+Una \emph{presentación} es una forma de describir un grupo usando generadores y algunas reglas que hay que seguir para multiplicar los elementos del grupo, concretamente los generadores.
+
+Sea $G$ un grupo. Recuerde que un subconjunto $S\subseteq G$ (no un subgrupo, solo un subconjunto) es un \emph{conjunto generador} de $G$ si $\langle S\rangle=G$. Esto se puede ver de dos formas: el subgrupo más pequeño que contiene a $S$ es todo $G$, o bien, todo elemento de $G$ se puede escribir como producto de elementos de $S$ y sus inversos. Para los fines de este video, la segunda descripción es la más útil.
+
+Por otro lado, considerando a $S$ solo como conjunto, se puede formar el grupo libre $F_S$ generado por $S$, es decir, todas las palabras en el alfabeto formado por $S$ y sus inversos. Por la propiedad universal de los grupos libres, la inclusión $S\hookrightarrow G$ se extiende a un homomorfismo $\varphi\colon F_S\to G$, de modo que el siguiente diagrama conmuta:
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node (S) at (0,1.6) {$S$};
+  \node (G) at (2.2,1.6) {$G$};
+  \node (F) at (0,0) {$F_S$};
+  \draw[{Hooks[right,length=3pt]}-{Stealth[length=5pt]}] (S) -- (G);
+  \draw[{Hooks[right,length=3pt]}-{Stealth[length=5pt]}] (S) -- (F);
+  \draw[dashed,-{Stealth[length=5pt]}] (F) -- node[below right] {\small $\varphi$} (G);
+\end{tikzpicture}
+\end{center}
+
+Además $\varphi$ es suprayectivo, porque su imagen es un subgrupo que contiene a $S$, y como $S$ es un conjunto generador, la imagen es todo $G$. Con esto se ha demostrado el siguiente teorema.
+
+\begin{teo}\label{teo:cociente-libre}
+Dado un grupo $G$, existe un grupo libre $F_S$ que se suprayecta en $G$. En particular, todo grupo es cociente de un grupo libre.
+\end{teo}
+
+\subsection*{Presentaciones}
+
+Extrayendo la información del homomorfismo suprayectivo $\varphi\colon F_S\to G$, por el primer teorema de isomorfismo se tiene
+\[
+  G\cong F_S/\ker\varphi,
+\]
+y $\ker\varphi$ es un subgrupo normal de $F_S$. Si además se tiene un conjunto $R\subseteq\ker\varphi$ que genera normalmente al núcleo, es decir, tal que $\langle\!\langle R\rangle\!\rangle=\ker\varphi$, entonces
+\[
+  G\cong F_S/\ker\varphi=F_S/\langle\!\langle R\rangle\!\rangle.
+\]
+
+\begin{defn}[Presentación]\label{defn:presentacion}
+En la situación anterior se dice que $G$ es el grupo generado por $S$ sujeto a las relaciones $R$, y se denota
+\[
+  G=\langle S\mid R\rangle.
+\]
+A esto se le llama una \emph{presentación} de $G$.
+\end{defn}
+
+Recapitulando, una presentación de $G$ es, esencialmente, un homomorfismo suprayectivo de un grupo libre en $G$ junto con un conjunto de generadores normales de su núcleo. Una presentación dice que todo elemento de $G$ se ve como producto de los elementos de $S$, es decir, como palabras en $S$, sujetas a las condiciones $R$. Como $R$ está contenido en $\ker\varphi$, que es un subgrupo de $F_S$, el conjunto $R$ también consiste de palabras en $S$.
+
+\subsection*{Ejemplos}
+
+\begin{enumerate}
+  \item \emph{Grupos libres.} Para el grupo libre en un conjunto $S$ se tiene la presentación $F_S=\langle S\rangle$: la identidad $F_S\to F_S$ es suprayectiva y su núcleo es trivial, así que no hay ninguna relación. Cuando $R$ es vacío, simplemente no se escribe. Por ejemplo, si $F_2$ está generado por dos elementos $a,b$, entonces $F_2=\langle a,b\rangle$. Así, los grupos libres son grupos generados sin ninguna relación.
+
+  Este ejemplo también muestra que las presentaciones no son únicas, porque hay muchas suprayecciones de grupos libres en un mismo grupo. Por ejemplo,
+  \[
+    F_2=\langle a,b\rangle=\langle a,b,c\mid c\rangle:
+  \]
+  se toma $F_3\to F_2$ con $a\mapsto a$, $b\mapsto b$ y $c\mapsto1$; el núcleo está generado (normalmente) por el elemento $c$, que se fue a $1$, y esa es la relación.
+
+  \item \emph{El grupo abeliano libre en dos generadores.} Si los generadores de $\mathbb{Z}^2$ son $a$ y $b$ (que se pueden pensar como la base canónica $(1,0)$ y $(0,1)$), entonces
+  \[
+    \mathbb{Z}^2=\langle a,b\mid aba^{-1}b^{-1}\rangle.
+  \]
+  Otras formas muy comunes de escribirlo, aunque no son tal cual la notación, son $\langle a,b\mid ab=ba\rangle$ y $\langle a,b\mid aba^{-1}b^{-1}=1\rangle$, solo para especificar que ese elemento se va a $1$. Esto quiere decir que hay una suprayección $\varphi\colon F_2\to\mathbb{Z}^2$ cuyo núcleo está normalmente generado por el elemento $aba^{-1}b^{-1}$.
+
+  \noindent\textbf{Ejercicio.} Verificar que el núcleo de $\varphi\colon F_2\to\mathbb{Z}^2$ está normalmente generado por $aba^{-1}b^{-1}$.
+
+  \item \emph{El grupo abeliano libre en $n$ generadores.} De manera más general,
+  \[
+    \mathbb{Z}^n=\langle a_1,a_2,\dots,a_n\mid a_ia_j=a_ja_i\ \ \forall i,j\rangle,
+  \]
+  es decir, se impone que todos los generadores conmuten entre sí. Aunque se escribe una sola expresión, en realidad hay más de una relación, una por cada par $i,j$.
+
+  \item \emph{El grupo cíclico de $n$ elementos.} El grupo $C_n$ está generado por un solo elemento, que es justamente la definición de cíclico. Entonces hay una suprayección $F_1=\mathbb{Z}\to C_n$ cuyo núcleo está generado por $n$ veces el generador, y así
+  \[
+    C_n=\langle a\mid a^n\rangle.
+  \]
+
+  \item \emph{Un ejemplo más interesante.} Sean $G_1=\langle S_1\mid R_1\rangle$ y $G_2=\langle S_2\mid R_2\rangle$. Nada impide definir el grupo
+  \[
+    G=\langle S_1\cup S_2\mid R_1\cup R_2\rangle;
+  \]
+  en realidad, cualquier conjunto de generadores y cualquier conjunto de relaciones dan un grupo. ?`Hay alguna forma de describir este grupo? Todo elemento de $G$ es una palabra en letras de $S_1$ y de $S_2$. Si hay varias letras de $S_1$ juntas, siempre se pueden aplicar las relaciones $R_1$, y lo mismo con las letras de $S_2$ y las relaciones $R_2$. Pero una letra de $S_1$ junto a una de $S_2$ no interactúan, porque las relaciones son palabras solo en $S_1$ o solo en $S_2$.
+
+  \noindent\textbf{Ejercicio.} $\langle S_1\cup S_2\mid R_1\cup R_2\rangle\cong G_1*G_2$, el producto libre definido en un video anterior.
+\end{enumerate}
+
+\subsection*{Homomorfismos desde una presentación}
+
+La siguiente proposición es consecuencia inmediata de la propiedad universal del cociente de grupos.
+
+\begin{prop}\label{prop:hom-presentacion}
+Sean $G=\langle S\mid R\rangle$, $K$ otro grupo y $f\colon S\to K$ una función (no un homomorfismo, una función cualquiera) tal que para toda relación $s_1\cdots s_m\in R$, con $s_i\in S$, se cumple
+\[
+  f(s_1)\cdots f(s_m)=1
+\]
+en $K$. Entonces existe un único homomorfismo $\bar f\colon G\to K$ tal que el siguiente diagrama conmuta:
+\end{prop}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node (S) at (0,1.6) {$S$};
+  \node (G) at (2.2,1.6) {$G$};
+  \node (K) at (0,0) {$K$};
+  \draw[-{Stealth[length=5pt]}] (S) -- (G);
+  \draw[-{Stealth[length=5pt]}] (S) -- node[left] {\small $f$} (K);
+  \draw[dashed,-{Stealth[length=5pt]}] (G) -- node[below right] {\small $\bar f$} (K);
+\end{tikzpicture}
+\end{center}
+
+Es decir, para definir un homomorfismo de un grupo dado por una presentación con generadores $S$ y relaciones $R$, basta mandar los generadores y verificar que las relaciones van a dar al elemento $1$; por decirlo de alguna manera, que las relaciones se respeten. Esto sale de ver a $G$ como el cociente del grupo libre $F_S$ entre el subgrupo normalmente generado por $R$.
+
+Esta es una introducción muy breve a las presentaciones de grupos, que se usarán para calcular grupos fundamentales con el teorema de van Kampen.
+
+\begin{erratas}
+  \errata{60}{1:00}{Se dice que todo elemento de $G$ es producto de elementos de $S$; debe decir producto de elementos de $S$ \emph{y de sus inversos} (así se escribe en estas notas).}
+  \errata{523}{8:43}{Para que $\langle S_1\cup S_2\mid R_1\cup R_2\rangle\cong G_1*G_2$ hay que suponer que $S_1$ y $S_2$ son disjuntos (o tomar la unión disjunta); si comparten letras, el grupo que resulta no es el producto libre.}
+  \errata{625}{10:25}{En la proposición se escriben las relaciones como $s_1\cdots s_m\in R$ con $s_i\in S$, pero las letras también pueden ser inversos de generadores (como en $aba^{-1}b^{-1}$): debe ser $s_i\in S\cup\bar S$, y si $s_i=s^{-1}$ con $s\in S$, entonces $f(s_i)$ se entiende como $f(s)^{-1}$.}
+\end{erratas}
+
+% ---- todo-grupo-es-un-grupo-fundamental-2 ----
+\clearpage
+\renewcommand{\videoid}{VTzBXDAMEn0}
+\unidad{2}{9}
+\phantomsection\addcontentsline{toc}{section}{2.5\quad Todo grupo es el grupo fundamental de algún espacio (Video 2)}
+\section*{2.5\quad Todo grupo es el grupo fundamental de algún espacio (Video 2)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=VTzBXDAMEn0}{\guillemotleft{}Todo grupo es el grupo fundamental de algún espacio\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Con el teorema de van Kampen se calcula el grupo fundamental de un espacio al que se le pegan discos, y con eso se construye, a partir de una presentación, un espacio cuyo grupo fundamental es un grupo dado.
+\normalsize
+
+\subsection*{Pegar un disco}
+
+En este video se demuestra que todo grupo es isomorfo al grupo fundamental de algún espacio topológico. Para esto se comienza con un lema.
+
+\begin{lema}\label{lema:un-disco}
+Sean $X$ un espacio topológico y $x_0\in X$ un punto base. Sea $f\colon S^1\to X$ una función tal que $f(1)=x_0$, y sea $Y=X\cup_f D^2$. Entonces
+\[
+  \pi_1(Y,x_0)\cong\pi_1(X,x_0)\big/\langle\!\langle[f]\rangle\!\rangle.
+\]
+\end{lema}
+
+La condición $f(1)=x_0$ dice que $f$ se puede pensar esencialmente como un lazo basado en $x_0$. El espacio $Y$ se obtiene de pegar un disco a $X$ usando $f$ como función de pegado: la frontera del disco se pega a lo largo de la imagen del lazo $f$. Aquí se abusa un poco de la notación al escribir $[f]$: aunque formalmente $f$ es una función del círculo en $X$ y no un lazo, se puede considerar fácilmente como un lazo.
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  \draw[thick] (20,90) rectangle (380,290);
+  \draw[very thick] (120,170) .. controls (110,130) and (180,120) .. (200,125) .. controls (250,120) and (300,135) .. (280,170) .. controls (260,195) and (140,200) .. (120,170);
+  \draw[thick,azul] (120,170) .. controls (110,40) and (290,40) .. (280,170);
+  \draw[gray,dashed] (130,140) .. controls (150,115) and (250,115) .. (270,140);
+  \fill[extremo] (120,170) circle (4); \node[extremo] at (110,186) {\small $x_0$};
+  \node at (230,205) {\small $f$}; \node[azul] at (295,70) {\small $D^2$};
+  \node at (40,110) {$X$}; \node at (70,45) {$Y=X\cup_f D^2$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: El disco $D^2$ (en azul) se pega a $X$ a lo largo del lazo $f$. La línea punteada es el circulito que se toma en el disco; entre él y $f$ queda la franja que se agrega a $X$ para formar $Z$.
+
+\begin{proof}
+Para usar el teorema de van Kampen hay que hacer un pequeño truco técnico. En el disco que se pegó se toma un circulito un poco más arriba que el lazo $f$, y se define $Z$ como $X$ unión la franja (la \guillemotleft{}franja blanca\guillemotright{} del dibujo) que queda entre el borde del disco y ese circulito. No es muy difícil notar que $X$ es un retracto por deformación de $Z$, así que ambos son homotópicamente equivalentes y tienen el mismo grupo fundamental.
+
+Ahora se aplica el teorema de van Kampen a $Z$ y al interior $\mathring{D}^2$ del disco, que son abiertos en $Y$. Se tiene el homomorfismo
+\[
+  \Phi\colon\pi_1(Z)*\pi_1(\mathring{D}^2)\to\pi_1(Y),
+\]
+que es suprayectivo por van Kampen. El dominio parece un producto libre, pero el segundo factor es el grupo trivial (es el grupo fundamental de un disco), así que el dominio es isomorfo a $\pi_1(Z)$, que a su vez es isomorfo a $\pi_1(X)$, porque $X$ es un retracto por deformación de $Z$. Así, $\pi_1(Y)$ es un cociente de $\pi_1(X)$.
+
+Falta ver quién es el núcleo. Por el teorema de van Kampen,
+\[
+  \ker\Phi=\bigl\langle\!\bigl\langle\, i_{\alpha\beta}[\gamma]\,i_{\beta\alpha}[\bar\gamma] : [\gamma]\in\pi_1(Z\cap\mathring{D}^2)\,\bigr\rangle\!\bigr\rangle.
+\]
+La intersección $Z\cap\mathring{D}^2$ es la franja, que es un círculo salvo homotopía, así que $\pi_1(Z\cap\mathring{D}^2)\cong\pi_1(S^1)\cong\mathbb{Z}$. En este caso concreto, $i_{\alpha\beta}$ es el homomorfismo inducido por la inclusión de la intersección en $Z$, e $i_{\beta\alpha}$ el inducido por la inclusión de la intersección en $\mathring{D}^2$:
+\[
+  i_{\alpha\beta}\colon\pi_1(Z\cap\mathring{D}^2)\to\pi_1(Z),\qquad i_{\beta\alpha}\colon\pi_1(Z\cap\mathring{D}^2)\to\pi_1(\mathring{D}^2)=0.
+\]
+Como $\pi_1(\mathring{D}^2)$ es trivial, toda imagen bajo $i_{\beta\alpha}$ es trivial, y el núcleo está normalmente generado por los elementos $i_{\alpha\beta}[\gamma]$, con $[\gamma]$ recorriendo $\pi_1(Z\cap\mathring{D}^2)\cong\mathbb{Z}$. No hacen falta tantos elementos: basta tomar $[\gamma]$ el generador. Por construcción, el generador es dar una vuelta a la franja, y al bajarlo a $Z$ (y luego a $X$) se obtiene esencialmente el lazo $f$ del principio. Por lo tanto $\ker\Phi=\langle\!\langle[f]\rangle\!\rangle$.
+\end{proof}
+
+\subsection*{Pegar muchos discos}
+
+Este primer lema se hizo pegando una sola $2$-célula porque conceptualmente y en notación es más sencillo. Pero se puede hacer exactamente lo mismo si desde el principio se pega una cantidad arbitraria de $2$-células, ni siquiera un número finito: el núcleo queda generado por todas las funciones de pegado, con exactamente el mismo argumento.
+
+\begin{lema}\label{lema:muchos-discos}
+Sean $X$ un espacio topológico, $x_0\in X$ y $f_\alpha\colon S^1\to X$, $\alpha\in I$, funciones tales que $f(1)=x_0$, y sea $Y=X\cup_{\{f_\alpha\}}\{D^2_\alpha\}$. Entonces
+\[
+  \pi_1(Y,x_0)\cong\pi_1(X)\big/\langle\!\langle[f_\alpha],\ \alpha\in I\rangle\!\rangle.
+\]
+\end{lema}
+
+El video no demuestra este lema; es un buen ejercicio, y la demostración puede basarse en la del lema anterior. La imagen con la que uno se puede quedar es que cada vez que se pegan $2$-células a $X$ se matan elementos del grupo fundamental: se van matando clases y el grupo fundamental se hace cada vez más pequeño.
+
+\medskip\noindent\textbf{Comentario (demostración del Lema~\ref{lema:muchos-discos}).} Para cada $\alpha\in I$ sea $A_\alpha$ la unión de $X$, todas las franjas y el interior de $D^2_\alpha$; es decir, $A_\alpha$ se parece a lo que se obtiene de $X$ pegando solamente el disco $D^2_\alpha$, y por la prueba del Lema~\ref{lema:un-disco}, $\pi_1(A_\alpha)\cong\pi_1(X)/\langle\!\langle[f_\alpha]\rangle\!\rangle$. Los $A_\alpha$ son abiertos arco-conexos que contienen a $x_0$, y toda intersección de dos o tres de ellos se retrae por deformación a $X$ (se omiten las partes de discos), así que es arco-conexa y tiene grupo fundamental $\pi_1(X)$. Por el teorema de van Kampen, $\pi_1(Y)$ es el cociente del producto libre de los $\pi_1(X)/\langle\!\langle[f_\alpha]\rangle\!\rangle$ que identifica las copias de cada elemento de $\pi_1(X)$; es decir, $\pi_1(X)$ módulo todos los $[f_\alpha]$ a la vez.
+
+
+\subsection*{El teorema principal}
+
+\begin{teo}\label{teo:todo-grupo}
+Sea $G$ un grupo. Entonces existe un espacio topológico $X$ tal que $\pi_1(X,x_0)\cong G$.
+\end{teo}
+
+\begin{proof}
+Recuerde que todo grupo tiene una presentación, esencialmente porque todo grupo es cociente de un grupo libre. Sea $G=\langle S\mid R\rangle$ una presentación de $G$. Se considera el espacio
+\[
+  Y=\bigvee_{s\in S}S^1,
+\]
+una cuña de círculos con un círculo por cada generador, así que $\pi_1(Y)\cong F_S$, como se vio en un video anterior.
+
+Una relación $r\in R$ es una palabra en los generadores y sus inversos,
+\[
+  r=s_1^{\varepsilon_1}s_2^{\varepsilon_2}\cdots s_m^{\varepsilon_m},\qquad s_i\in S,\ \varepsilon_i=\pm1.
+\]
+Esta palabra induce una función $S^1\to Y$, que por abuso de notación también se llama $r$: se divide el círculo en $m$ pedazos, etiquetados $1,2,\dots,m$, y el pedazo $i$, que es un intervalo, se manda a dar una vuelta al pétalo de la cuña etiquetado por el generador $s_i$, en un sentido si $\varepsilon_i=1$ y al revés si $\varepsilon_i=-1$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  \draw[very thick] (110,130) .. controls (144,60) and (76,60) .. (110,130);
+  \node at (110,52) {\small $s_1$};
+  \draw[very thick] (110,130) .. controls (32,136) and (66,194) .. (110,130);
+  \node at (42,169) {\small $s_2$};
+  \draw[very thick] (110,130) .. controls (154,194) and (188,136) .. (110,130);
+  \node at (178,169) {\small $s_3$};
+  \fill[extremo] (110,130) circle (4); \node at (30,40) {$Y$};
+  \draw[very thick,azul] (340,130) circle (60);
+  \draw[thick] (340,77) -- (340,63);
+  \node at (379,62) {\small $1$};
+  \draw[thick] (386,104) -- (398,96);
+  \node at (418,130) {\small $2$};
+  \draw[thick] (386,156) -- (398,164);
+  \node at (379,198) {\small $3$};
+  \draw[thick] (340,183) -- (340,197);
+  \node at (301,198) {\small $4$};
+  \draw[thick] (294,156) -- (282,164);
+  \node at (262,130) {\small $\dots$};
+  \draw[thick] (294,104) -- (282,96);
+  \node at (301,62) {\small $m$};
+  \draw[-{Stealth[length=6pt]}] (265,120) -- (205,120); \node at (235,105) {\small $r$}; \node[azul] at (340,40) {\small $S^1$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: La cuña de círculos $Y$ y la función $r\colon S^1\to Y$: el círculo se divide en $m$ pedazos y el pedazo $i$ da una vuelta al pétalo $s_i$.
+
+Ahora se define el espacio
+\[
+  X=Y\cup_{\{r\in R\}}D^2,
+\]
+pegándole a $Y$ una $2$-célula por cada relación $r\in R$. Por el Lema~\ref{lema:muchos-discos},
+\[
+  \pi_1(X)\cong F_S\big/\langle\!\langle R\rangle\!\rangle,
+\]
+que es justamente lo que denota $\langle S\mid R\rangle$. Así $\pi_1(X)\cong G$.
+\end{proof}
+
+\medskip\noindent\textbf{Comentario.} El isomorfismo $\pi_1(Y)\cong F_S$ que se usa aquí no se demuestra en un video anterior del curso. Sale del teorema de van Kampen: se toma $A_s$ igual al círculo $s$ unido con un pequeño entorno contraíble del punto base en los otros círculos; las intersecciones son contraíbles, así que el núcleo es trivial y $\pi_1(Y)\cong\mathop{\scalebox{1.4}{$*$}}_{s\in S}\pi_1(S^1)\cong\mathop{\scalebox{1.4}{$*$}}_{s\in S}\mathbb{Z}\cong F_S$.
+
+
+La demostración es muy constructiva: se toma una cuña de círculos, uno por cada generador de la presentación, y se pega una $2$-célula por cada relación. El grupo fundamental de ese espacio es isomorfo a $G$, y la demostración recae en una aplicación muy rápida del teorema de van Kampen.
+
+\begin{erratas}
+  \errata{15}{0:15}{En el enunciado del Lema 2.9 (pizarrón) falta la hipótesis de que $X$ sea arco-conexo; sin ella $Z$ no es arco-conexo y no se puede aplicar el teorema de van Kampen.}
+  \errata{136}{2:16}{Se aplica el teorema de van Kampen con el punto base $x_0\in X$, pero $x_0$ no está en el interior del disco, y el teorema pide que el punto base esté en ambos abiertos. Hay que tomar el punto base en la franja $Z\cap\mathring{D}^2$ y usar después el isomorfismo de cambio de punto base.}
+  \errata{389}{6:29}{En el enunciado del Lema 2.10 (pizarrón) se escribe $f(1)=x_0$, pero debe decir $f_\alpha(1)=x_0$ para cada $\alpha\in I$.}
+\end{erratas}
+
+% ---- el-grupo-fundamental-no-detecta-celulas-mayores ----
+\clearpage
+\renewcommand{\videoid}{92qAWfRY5KE}
+\unidad{2}{12}
+\phantomsection\addcontentsline{toc}{section}{2.6\quad El grupo fundamental no detecta células de dimensión mayor que 2}
+\section*{2.6\quad El grupo fundamental no detecta células de dimensión mayor que 2}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=92qAWfRY5KE}{\guillemotleft{}El grupo fundamental no detecta células de dimensión mayor que 2\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Con el teorema de van Kampen se muestra que pegarle a un espacio una célula de dimensión mayor que $2$ no cambia su grupo fundamental.
+\normalsize
+
+\subsection*{El enunciado}
+
+En este video se muestra que el grupo fundamental no detecta las células de dimensión mayor que $2$. Dicho así suena un poco ambiguo, así que se formaliza de la siguiente manera. Sean:
+\begin{itemize}
+  \item $X$ un espacio topológico conexo;
+  \item $e^n$ una célula de dimensión $n>2$, es decir, un espacio homeomorfo al disco cerrado $D^n$;
+  \item $f\colon S^{n-1}\to X$ una función definida en la frontera de la célula, que se usa como función de pegado;
+  \item $Y=X\cup_f e^n$, el espacio que resulta de pegarle a $X$ la célula $e^n$ por medio de $f$;
+  \item $x_0\in\operatorname{Im}(f)$ un punto base.
+\end{itemize}
+
+\begin{teo}\label{teo:no-detecta}
+La inclusión $i\colon X\hookrightarrow Y$ induce un isomorfismo
+\[
+  i_*\colon\pi_1(X,x_0)\to\pi_1(Y,x_0).
+\]
+\end{teo}
+
+La parte importante es que $i_*$ es un isomorfismo: si a $X$ se le pega una célula de dimensión mayor que $2$, el grupo fundamental ni se entera, es exactamente el mismo. Esto contrasta con lo que se demostró en el video anterior, donde al pegar una célula de dimensión $2$ (o incluso de dimensión $1$) el grupo fundamental sí se modifica.
+
+En pocas palabras, el grupo fundamental no detecta fenómenos de dimensión grande, es decir, por arriba de $2$: solo detecta lo que pasa en las dimensiones $0$, $1$ y $2$. Esto se va a formalizar más adelante, cuando se hable de los complejos CW, que son espacios que se arman pegando células: el grupo fundamental solamente detecta cuando se pegan células de dimensión $0$, $1$ y $2$, pero no las de dimensión más grande.
+
+\subsection*{La demostración}
+
+La demostración es muy análoga a la del video anterior; el video no da absolutamente todos los detalles, pero sí los puntos importantes. Se recuerda el dibujo: se tiene $X$, la imagen de $f$, que de manera aproximada (aunque no es del todo cierto) se puede pensar como una copia de $S^{n-1}$, y la célula pegada.
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  \draw[thick] (20,90) rectangle (380,290);
+  \draw[very thick] (120,170) .. controls (110,130) and (180,120) .. (200,125) .. controls (250,120) and (300,135) .. (280,170) .. controls (260,195) and (140,200) .. (120,170);
+  \draw[thick,azul] (120,170) .. controls (110,40) and (290,40) .. (280,170);
+  \draw[gray,dashed] (130,140) .. controls (150,115) and (250,115) .. (270,140);
+  \fill[extremo] (120,170) circle (4); \node[extremo] at (108,188) {\small $x_1$};
+  \node at (230,205) {\small $f$}; \node[azul] at (300,70) {\small $e^n$};
+  \node at (330,250) {\small $U_\alpha\simeq X$}; \node at (200,98) {\small $U_\beta\cong\mathring{D}^n$};
+  \node at (40,110) {$X$}; \node at (70,45) {$Y=X\cup_f e^n$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: La célula $e^n$ (en azul) se pega a $X$ por medio de $f$. La línea punteada separa los dos abiertos: $U_\alpha$ es $X$ más una franja de la célula y $U_\beta$ es el interior de la célula más una franja más pequeña; su intersección es una franja que se retrae por deformación a una copia de $S^{n-1}$.
+
+\begin{proof}
+Se toma en la célula una pequeña franja, que es una copia de $S^{n-1}\times(\text{intervalo})$, y en ella un punto base $x_1$. Se aplica el teorema de van Kampen a dos abiertos:
+\begin{itemize}
+  \item $U_\alpha$, que es $X$ unido con una franja, y que tiene a $X$ como retracto por deformación;
+  \item $U_\beta$, que es el disco abierto $\mathring{D}^n$ unido con una franja un poco más pequeña, así que es homeomorfo al disco abierto $\mathring{D}^n$.
+\end{itemize}
+La intersección $U_\alpha\cap U_\beta$ se retrae por deformación a una copia de $S^{n-1}$. Lo importante es que, como $n>2$, se tiene $n-1\geq 2$, y por lo tanto esta esfera es simplemente conexa: tiene grupo fundamental trivial.
+
+Por el teorema de van Kampen se tiene el homomorfismo
+\[
+  \Phi\colon\pi_1(U_\alpha)*\pi_1(U_\beta)\to\pi_1(Y),
+\]
+y se calculan los dos factores del dominio. Como $U_\alpha$ es homotópicamente equivalente a $X$, $\pi_1(U_\alpha)\cong\pi_1(X)$. Como $U_\beta$ es homeomorfo a un disco abierto, es contraíble y $\pi_1(U_\beta)$ es trivial. Entonces el producto libre es isomorfo a $\pi_1(X)$.
+
+Falta ver que $\Phi$ es inyectivo. Recuerde que
+\[
+  \ker\Phi=\bigl\langle\!\bigl\langle\, \iota_{\alpha\beta}[\gamma]\,\iota_{\beta\alpha}[\gamma]^{-1} : [\gamma]\in\pi_1(U_\alpha\cap U_\beta)\,\bigr\rangle\!\bigr\rangle,
+\]
+donde $\iota_{\alpha\beta}\colon\pi_1(U_\alpha\cap U_\beta)\to\pi_1(U_\alpha)$ e $\iota_{\beta\alpha}\colon\pi_1(U_\alpha\cap U_\beta)\to\pi_1(U_\beta)$ son los homomorfismos inducidos por las inclusiones. Como $U_\alpha\cap U_\beta$ es homotópicamente equivalente a $S^{n-1}$ con $n-1\geq 2$, su grupo fundamental es trivial. Así, el dominio de $\iota_{\alpha\beta}$ e $\iota_{\beta\alpha}$ es trivial, y todas sus imágenes lo son; por lo tanto todos los generadores de $\ker\Phi$ son triviales y $\ker\Phi$ es trivial. Entonces $\Phi$ es un isomorfismo, y se obtiene un isomorfismo $\pi_1(X)\to\pi_1(Y)$.
+
+Por último, si se revisa el enunciado del teorema de van Kampen, se ve que este isomorfismo es justamente el inducido por la inclusión. Esto demuestra el teorema.
+\end{proof}
+
+Fue una demostración muy parecida a la del video pasado, pero más sencilla. Es otra aplicación directa del teorema de van Kampen, y muestra que este teorema no solamente sirve para hacer cálculos explícitos de grupos fundamentales, sino que además da información sobre la estructura y el alcance del grupo fundamental. El video termina con una recomendación: para practicar y aprender a usar bien el teorema de van Kampen y a calcular grupos fundamentales, hay que hacer muchos ejemplos y muchos ejercicios.
+
+\begin{erratas}
+  \errata{15}{0:15}{En el pizarrón se pide que $X$ sea conexo; debe ser arco-conexo, que es lo que necesita el teorema de van Kampen.}
+  \errata{45}{0:45}{En el pizarrón el enunciado escribe $i_*\colon\pi_1(X,x_0)\to\pi_1(Y,y_0)$. Como $x_0\in\operatorname{Im}(f)$, el punto base de $Y$ es también $x_0$, así que debe decir $\pi_1(Y,x_0)$.}
+  \errata{383}{6:23}{Se aplica el teorema de van Kampen con el punto base $x_1$ en la franja, pero se concluye que el isomorfismo va de $\pi_1(X,x_0)$ a $\pi_1(Y,x_0)$. Falta usar el isomorfismo de cambio de punto base, que conmuta con el homomorfismo inducido por la inclusión.}
+\end{erratas}
+
+\end{document}

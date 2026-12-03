@@ -1,0 +1,1808 @@
+% Generado por tools/indice-curso.py a partir de las notas de la unidad 1; no editar a mano.
+\documentclass[11pt]{article}
+\newcommand{\videoid}{}
+\input{../preambulo}
+
+\renewenvironment{erratas}{\subsection*{Observaciones y erratas del video}\begin{itemize}}{\end{itemize}}
+\title{Introducción a la topología algebraica\\[6pt]\large Unidad 1. Grupo fundamental}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+\begin{document}
+\maketitle
+\noindent\small Notas de los videos de la unidad 1 del curso, reunidas en un solo documento. Cada sección corresponde a un video; los minutos de las erratas enlazan al video correspondiente.\normalsize
+\tableofcontents
+
+% ---- prerrequisitos-y-bibliografia ----
+\clearpage
+\renewcommand{\videoid}{p5wiMurVEsE}
+\unidad{1}{1}
+\phantomsection\addcontentsline{toc}{section}{1.1\quad Prerrequisitos y bibliografía}
+\section*{1.1\quad Prerrequisitos y bibliografía}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=p5wiMurVEsE}{\guillemotleft{}Topología algebraica - pre-requisitos y bibliografía\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Presentan qué se debe saber antes de empezar el curso y qué libros se usarán.
+\normalsize
+
+\subsection*{De qué trata el curso}
+
+El video abre una serie en la que se abordan los temas más básicos de la topología algebraica, como el grupo fundamental y los espacios cubrientes. Para poder seguirla se piden algunos conocimientos previos, de topología y de teoría de grupos.
+
+\subsection*{Prerrequisitos de topología}
+
+Se supone que ya se conocen, con algún grado de familiaridad, los siguientes conceptos y sus propiedades básicas:
+\begin{itemize}
+  \item la definición de espacio topológico;
+  \item la definición de función continua;
+  \item conexidad;
+  \item compacidad;
+  \item espacio producto;
+  \item espacio cociente.
+\end{itemize}
+Idealmente, todo esto se vio en un curso básico de topología donde se introducen los conceptos fundamentales de la disciplina.
+
+\subsection*{Prerrequisitos de teoría de grupos}
+
+También se piden los siguientes conceptos de teoría de grupos:
+\begin{itemize}
+  \item la definición de grupo y de homomorfismo;
+  \item subgrupos y generadores;
+  \item subgrupos normales y cocientes;
+  \item los teoremas de isomorfismo, con los que hay que estar bien familiarizados (en el video se les llama \guillemotleft{}poderosísimos\guillemotright{}).
+\end{itemize}
+Estas nociones se usarán a lo largo de todo el curso. Además, se profundizará en ellas: se estudiarán espacios topológicos muy concretos y, en teoría de grupos, por ejemplo los grupos libres y las presentaciones. Todo esto forma parte de los ingredientes necesarios para empezar a trabajar con la topología algebraica.
+
+\subsection*{Bibliografía}
+
+\noindent\textbf{Para repasar los prerrequisitos.}
+\begin{itemize}
+  \item Topología: J.\ R.\ Munkres, \emph{Topology}.
+  \item Grupos: J.\ J.\ Rotman, \emph{An Introduction to the Theory of Groups}.
+\end{itemize}
+
+\noindent\textbf{Para el curso de topología algebraica.}
+\begin{itemize}
+  \item A.\ Hatcher, \emph{Algebraic Topology}. Es la referencia que más se usará y está disponible para descarga libre en la página del autor (el enlace se deja en la descripción del video):
+        \url{https://pi.math.cornell.edu/~hatcher/AT/ATpage.html}.
+  \item M.\ J.\ Greenberg y J.\ R.\ Harper, \emph{Algebraic Topology: A First Course}.
+  \item W.\ S.\ Massey, \emph{A Basic Course in Algebraic Topology}.
+\end{itemize}
+
+% ---- que-estudiamos-en-topologia-algebraica ----
+\clearpage
+\renewcommand{\videoid}{h9I4SazsV6E}
+\unidad{1}{1}
+\phantomsection\addcontentsline{toc}{section}{1.2\quad ?`Qué estudiamos en topología algebraica?}
+\section*{1.2\quad ?`Qué estudiamos en topología algebraica?}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=h9I4SazsV6E}{\guillemotleft{}?`Qué estudiamos en topología algebraica?\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Explican la idea general de la topología algebraica: traducir problemas de topología a problemas de álgebra.
+\normalsize
+
+\subsection*{La pregunta y una primera respuesta}
+
+Si se quiere empezar a estudiar topología algebraica, una buena primera pregunta es qué se estudia en ella. Una primera respuesta es que se estudian \textbf{espacios topológicos y sus funciones}, igual que en un curso de topología. Lo novedoso es que, para estudiarlos, se usan \textbf{objetos algebraicos y sus funciones}.
+
+Dicho de otra manera, la topología algebraica toma un problema de topología (en el pizarrón, $\mathrm{Top}$) y lo \emph{traduce} a un problema de álgebra ($\mathrm{Alg}$).
+
+\subsection*{La traducción: un funtor}
+
+En términos más técnicos, del lado de la topología se tiene la \emph{categoría de espacios topológicos}: sus objetos son todos los espacios topológicos y sus funciones son las funciones continuas. Del lado del álgebra puede haber distintas categorías; en la primera parte del curso se usa la \emph{categoría de grupos y homomorfismos}, y otras posibles son las de anillos o de álgebras. La traducción es lo que se conoce como un \emph{funtor} de la categoría de espacios topológicos a una categoría algebraica.
+
+Concretamente, a cada espacio topológico $X$ se le asocia un objeto algebraico $F(X)$ (un grupo, un anillo, un álgebra, etc.), y a cada función continua $f\colon X\to Y$ se le asocia una función entre los objetos correspondientes,
+\[
+  X\ \rightsquigarrow\ F(X),\qquad
+  f\colon X\to Y\ \rightsquigarrow\ F(f)\colon F(X)\to F(Y).
+\]
+Si $F(X)$ y $F(Y)$ son grupos, entonces $F(f)$ es un homomorfismo de grupos, es decir, un morfismo en la categoría de grupos. Además, la asignación debe cumplir dos propiedades:
+\begin{enumerate}
+  \item La identidad se manda a la identidad: $F(\mathrm{id}_X)=\mathrm{id}_{F(X)}$.
+  \item Respeta composiciones: si $g\circ f$ tiene sentido, entonces $F(g\circ f)=F(g)\circ F(f)$.
+\end{enumerate}
+
+\subsection*{?`Y luego qué? Cómo se usa}
+
+El video da un ejemplo que no es tan concreto, pero ilustra la filosofía detrás de estas asignaciones. Con solo las dos propiedades anteriores es fácil ver que:
+\[
+  \text{si } f\colon X\to Y \text{ es un homeomorfismo, entonces } F(f)\colon F(X)\to F(Y) \text{ es un isomorfismo.}
+\]
+Por ejemplo, si $F(X)$ y $F(Y)$ son grupos, $F(f)$ es un isomorfismo de grupos.
+
+En consecuencia, para demostrar que dos espacios topológicos $X$ y $Y$ \emph{no} son homeomorfos basta verificar que $F(X)$ y $F(Y)$ \emph{no} son isomorfos (por ejemplo, que no son grupos isomorfos). En algunas ocasiones esto es bastante más sencillo que verificar directamente que los espacios no son homeomorfos.
+
+Así funciona, más o menos, la topología algebraica: se toma un problema de topología (aquí, decidir si $X$ y $Y$ son homeomorfos) y se traduce a un problema algebraico; si el problema algebraico no tiene solución, entonces el problema topológico tampoco la tiene. En los siguientes videos se verán varios ejemplos de esto.
+
+\subsection*{Ejemplos clásicos de estas asignaciones}
+
+Antes de terminar, el video menciona los ejemplos más clásicos de funtores $F$ en topología algebraica:
+\begin{itemize}
+  \item $\pi_1$, el \textbf{grupo fundamental}. Es el funtor que se estudiará en los siguientes videos y, en general, en este curso.
+  \item $\pi_n$, el \textbf{$n$-ésimo grupo de homotopía}. El subíndice $1$ de $\pi_1$ sugiere que hay más de uno de estos funtores.
+  \item $H_n$, el \textbf{$n$-ésimo grupo de homología}. Estos se estudian usualmente a continuación del grupo fundamental y de las propiedades más básicas de los grupos de homotopía.
+  \item $H^{*}$, el \textbf{anillo de cohomología}.
+\end{itemize}
+
+% ---- caminos-y-homotopias ----
+\clearpage
+\renewcommand{\videoid}{nStpLjYHEvc}
+\unidad{1}{1}
+\phantomsection\addcontentsline{toc}{section}{1.3\quad Caminos y homotopías (Video 1)}
+\section*{1.3\quad Caminos y homotopías (Video 1)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=nStpLjYHEvc}{\guillemotleft{}Caminos y homotopías | Grupo fundamental | Topología algebraica\guillemotright{}}
+(curso de Introducción a la Topología Algebraica, otoño 2020). Preparan la definición del grupo fundamental.
+\normalsize
+
+\subsection*{Notación y caminos}
+
+Se denota por $I$ al intervalo unitario $[0,1]\subset\mathbb{R}$. Además, $X$ es un espacio topológico cualquiera, fijo durante todo el texto.
+
+\begin{defn}[Camino]
+Un \emph{camino} en $X$ es una función continua
+\[
+  f\colon I\longrightarrow X .
+\]
+\end{defn}
+
+Gráficamente, $X$ se dibuja como una región y el camino manda el intervalo $I$ a una curva dentro de ella; a menudo se dibuja solo la imagen.
+
+\medskip\noindent\textbf{Observación.} Un camino es la función, no solo su imagen: lo que se tiene son caminos parametrizados. El dibujo de la curva es una forma cómoda de pensarlos.
+
+\subsection*{La idea: deformar caminos}
+
+La idea que viene de la topología algebraica, y que aparecerá una y otra vez, es \textbf{deformar un camino continuamente en un tiempo finito}. Se empieza con un camino (en el dibujo del video, el blanco) y se mueve como si fuera una cuerda, pasando por una sucesión de caminos intermedios (los amarillos) hasta llegar a otro camino (el rojo). Se dice entonces que el camino rojo se obtuvo del blanco mediante una deformación. Lo que sigue formaliza esta idea.
+
+\subsection*{Homotopía de caminos}
+
+\begin{defn}[Homotopía de caminos]
+Una \emph{homotopía de caminos} en $X$ es una familia de caminos
+\[
+  f_t\colon I\longrightarrow X,\qquad 0\le t\le 1,
+\]
+indexada por un parámetro $t$ en $I$ (el \guillemotleft{}tiempo\guillemotright{}), tal que la función asociada
+\[
+  F\colon I\times I\longrightarrow X,\qquad F(s,t)=f_t(s),
+\]
+es continua.
+\end{defn}
+
+\noindent\textbf{Cómo leer el cuadrado $I\times I$.} Cada línea horizontal del cuadrado ($t$ fijo) se manda al camino $f_t$, que es una etapa de la deformación. La línea de hasta arriba va al camino blanco, $f_0$; las líneas intermedias (por ejemplo $t=1/6$ o $t=1/2$) van a los caminos amarillos; y la línea de hasta abajo va al camino rojo, $f_1$. Así, $F$ recoge toda la deformación del blanco al rojo en una sola función continua.
+
+\subsection*{Homotopía relativa a los extremos}
+
+Ahora se complementa la definición. El video lo señala como un detalle técnico cuya importancia se verá muy rápido, al definir el grupo fundamental.
+
+\begin{defn}[Homotopía relativa a los extremos]
+Sean $x_0,x_1\in X$. La homotopía $F\colon I\times I\to X$ es \emph{relativa a los extremos}, denotado $\mathrm{rel}\ \{0,1\}$, si
+\[
+  F(0,t)=x_0\quad\text{para todo } t,
+  \qquad
+  F(1,t)=x_1\quad\text{para todo } t.
+\]
+\end{defn}
+
+Es decir: todos los caminos de las etapas de la deformación tienen el mismo punto inicial $x_0$ y el mismo punto final $x_1$. En el cuadrado, el lado izquierdo ($s=0$) se manda completo a $x_0$ y el lado derecho ($s=1$) se manda completo a $x_1$; el lado de arriba va al camino blanco y el de abajo al rojo.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,line cap=round]
+  % caminos en X
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (5,0);
+  \foreach \c in {1.35,0.1,-1.15}{%
+    \draw[gray!70,thin] (a) .. controls (1.2,\c) and (3.8,\c) .. (b);}
+  \draw[very thick] (a) .. controls (1.2,2.6) and (3.8,2.6) .. (b);
+  \draw[very thick,azul] (a) .. controls (1.2,-2.4) and (3.8,-2.4) .. (b);
+  \fill[extremo] (a) circle (2.5pt);
+  \fill[extremo] (b) circle (2.5pt);
+  \node[below left] at (a) {$x_0$};
+  \node[below right] at (b) {$x_1$};
+  \node at (2.5,2.3) {$f_0$};
+  \node[azul] at (2.5,-2.15) {$f_1$};
+  \node[gray] at (-0.3,2.3) {$X$};
+  % cuadrado I x I
+  \def\xl{8.2}\def\xr{11.2}\def\yt{1.8}\def\yb{-1.8}
+  \foreach \y in {0.9,0,-0.9}{\draw[gray!60,thin] (\xl,\y) -- (\xr,\y);}
+  \draw[very thick] (\xl,\yt) -- (\xr,\yt);
+  \draw[very thick,azul] (\xl,\yb) -- (\xr,\yb);
+  \draw[very thick,extremo] (\xl,\yt) -- (\xl,\yb);
+  \draw[very thick,extremo] (\xr,\yt) -- (\xr,\yb);
+  \node[above] at ({(\xl+\xr)/2},\yt) {$t=0\mapsto f_0$};
+  \node[below] at ({(\xl+\xr)/2},\yb) {$t=1\mapsto f_1$};
+  \node[gray,below] at ({(\xl+\xr)/2},{\yb-0.55}) {\small $I\times I$};
+  % flecha F
+  \draw[->] (7.9,1.0) -- (5.6,1.0) node[midway,above] {$F$};
+\end{tikzpicture}
+\par\smallskip
+\begin{minipage}{0.9\textwidth}\small\centering
+A la izquierda, los caminos de la deformación en $X$ ($f_0$ arriba, $f_1$ abajo) comparten los mismos extremos $x_0$ y $x_1$. A la derecha, el cuadrado $I\times I$ que $F$ manda a esa familia; los lados verticales (en verde) van a $x_0$ y a $x_1$.
+\end{minipage}
+\end{figure}
+
+\subsection*{Caminos homotópicos relativos a $\{0,1\}$}
+
+La última definición continúa la anterior, pero ahora se parte de dos caminos dados desde el principio, $f_0$ y $f_1$ en $X$, con los mismos puntos iniciales y los mismos puntos finales.
+
+\begin{defn}[Caminos homotópicos]
+Dos caminos $f_0$ y $f_1$ en $X$ son \emph{homotópicos relativos a $\{0,1\}$} si existe una homotopía entre ellos, es decir, una función continua $F\colon I\times I\to X$, relativa a los extremos, tal que
+\[
+  F(s,0)=f_0(s)\quad\text{y}\quad F(s,1)=f_1(s).
+\]
+\end{defn}
+
+En el dibujo, el camino de arriba (blanco) es $f_0$ y el de abajo (rojo) es $f_1$: $f_0$ se deforma de manera continua en el tiempo hasta $f_1$, siempre dejando fijos los extremos.
+
+\medskip\noindent\textbf{Notación.}
+\[
+  f_0\simeq f_1\ \ \mathrm{rel}\ \{0,1\}.
+\]
+
+% ---- caminos-y-homotopias-2 ----
+\clearpage
+\renewcommand{\videoid}{qFL_OneuFwI}
+\unidad{1}{5}
+\phantomsection\addcontentsline{toc}{section}{1.3\quad La homotopía de caminos es una relación de equivalencia (Video 2)}
+\section*{1.3\quad La homotopía de caminos es una relación de equivalencia (Video 2)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=qFL_OneuFwI}{\guillemotleft{}La homotopía de caminos rel 0,1 es una relación de equivalencia\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Demuestran que ser homotópicos relativo a los extremos es una relación de equivalencia en el conjunto de caminos.
+\normalsize
+
+\subsection*{El espacio de caminos y la relación}
+
+Sea $X$ un espacio topológico cualquiera, fijo durante todo el video. Se recuerda que un camino es una función continua del intervalo unitario $I$ en $X$.
+
+\begin{defn}[Espacio de caminos y la relación $\sim$]
+Se denota por $\Omega(X)$ al conjunto de todos los caminos en $X$,
+\[
+  \Omega(X)=\{\,f\colon I\to X\ \mid\ f \text{ es continua}\,\}.
+\]
+Para $f_1,f_2\in\Omega(X)$ se dice que $f_1$ está relacionado con $f_2$, y se escribe $f_1\sim f_2$, si
+\[
+  f_1\simeq f_2\ \ \mathrm{rel}\ \{0,1\},
+\]
+es decir, si son homotópicos relativos a los extremos.
+\end{defn}
+
+El teorema principal del video es que esta relación es en realidad una relación de equivalencia.
+
+\begin{prop}
+La relación $\sim$ en $\Omega(X)$ es una relación de equivalencia.
+\end{prop}
+
+Para demostrarlo hay que probar que es reflexiva, simétrica y transitiva. Se procede por partes.
+
+\begin{proof}[Reflexividad]
+Se quiere ver que cualquier camino $f$ en $X$ cumple $f\simeq f\ \mathrm{rel}\ \{0,1\}$. Intuitivamente, un camino se puede deformar a sí mismo dejando fijos los extremos sin deformarlo: basta tomar la deformación que es el camino quieto todo el tiempo. Formalmente, la homotopía $F\colon I\times I\to X$ dada por
+\[
+  F(s,t)=f(s)
+\]
+manda cada horizontal del cuadrado (cada $t$ fijo) al mismo camino $f$. Además, los extremos siempre quedan fijos, pues $F(0,t)=f(0)$ y $F(1,t)=f(1)$ para todo $t$. Así, $F$ es una homotopía de $f$ en $f$ relativa a $\{0,1\}$.
+\end{proof}
+
+\begin{proof}[Simetría]
+Se quiere ver que si $f\simeq g\ \mathrm{rel}\ \{0,1\}$, entonces $g\simeq f\ \mathrm{rel}\ \{0,1\}$.
+
+Antes de la demostración formal, la idea: si se puede deformar $f$ en $g$ dejando fijos los extremos, también se puede empezar con $g$ y deformar en $f$; basta tomar esa deformación pero al revés. En el cuadrado $I\times I$, esto es reflejarlo: la homotopía que se tiene empieza con $f$ arriba y va deformando hasta $g$ abajo, y al reflejar el cuadrado se empieza con $g$ y se termina con $f$, y los extremos siguen fijos aunque se vaya de abajo hacia arriba.
+
+Formalmente, sea $F\colon I\times I\to X$ una homotopía de $f$ a $g$ relativa a los extremos. Se define $G\colon I\times I\to X$ como
+\[
+  G(s,t)=F(s,1-t),
+\]
+es decir, se cambia $t$ por $1-t$, lo que \guillemotleft{}voltea\guillemotright{} la homotopía. El video deja como un ejercicio muy bonito verificar que $G$ es, en efecto, una homotopía de $g$ a $f$ relativa a los extremos.
+\end{proof}
+
+\begin{proof}[Transitividad]
+Se quiere ver que si $f\simeq g\ \mathrm{rel}\ \{0,1\}$ y $g\simeq h\ \mathrm{rel}\ \{0,1\}$, entonces $f\simeq h\ \mathrm{rel}\ \{0,1\}$.
+
+La idea: se puede deformar $f$ en $g$ dejando fijos los extremos y luego deformar $g$ en $h$ dejando fijos los extremos; basta pegar las dos deformaciones, primero deformando $f$ hasta llegar a $g$ y luego siguiendo de largo hasta $h$. Esquemáticamente, se pegan los dos cuadrados de las homotopías, uno encima del otro (figura). El único detalle es que al pegarlos se obtiene un rectángulo de tamaño $2\times1$ y no el cuadrado unitario, por lo que hay que reescalar para que la nueva homotopía salga de $I\times I$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,line cap=round]
+  \def\w{3.2}\def\hh{3.2}
+  \draw[very thick] (0,{\hh}) -- (\w,{\hh});
+  \draw[thick,gray] (0,{\hh/2}) -- (\w,{\hh/2});
+  \draw[very thick,azul] (0,0) -- (\w,0);
+  \draw[very thick,extremo] (0,0) -- (0,{\hh});
+  \draw[very thick,extremo] (\w,0) -- (\w,{\hh});
+  \node at ({\w/2},{3*\hh/4}) {$F$};
+  \node at ({\w/2},{\hh/4}) {$G$};
+  \node[left] at (0,{\hh}) {$t=0\mapsto f$};
+  \node[left] at (0,{\hh/2}) {$t=\tfrac12\mapsto g$};
+  \node[left,azul] at (0,0) {$t=1\mapsto h$};
+  \node[gray,below] at ({\w/2},-0.45) {\small $I\times I$};
+\end{tikzpicture}
+\par\smallskip
+\begin{minipage}{0.9\textwidth}\small\centering
+La parte de arriba es la homotopía $F$ de $f$ a $g$ y la de abajo es la homotopía $G$ de $g$ a $h$; los lados verticales (en verde) van a los extremos.
+\end{minipage}
+\end{figure}
+
+Formalmente, sean $F\colon I\times I\to X$ y $G\colon I\times I\to X$ homotopías de $f$ a $g$ y de $g$ a $h$, respectivamente, ambas relativas a los extremos. Se define $H\colon I\times I\to X$ por casos como
+\[
+  H(s,t)=
+  \begin{cases}
+    F(s,2t) & \text{si } t\in[0,\tfrac12],\\[2pt]
+    G(s,2t-1) & \text{si } t\in[\tfrac12,1].
+  \end{cases}
+\]
+El video deja como un muy buen ejercicio verificar que $H$ es una homotopía de $f$ a $h$ relativa a los extremos: hay que revisar con cuidado las definiciones y evaluar.
+\end{proof}
+
+\subsection*{Conclusión}
+
+Con esto queda demostrado que la relación de homotopía relativa a los extremos es una relación de equivalencia en el conjunto de todos los caminos de $X$. Este es un paso más hacia la definición del grupo fundamental.
+
+\begin{erratas}
+  \errata{110}{1:50}{En la reflexividad se escribe $F(s,t)=f(t)$, pero debe decir $F(s,t)=f(s)$ (con $f(t)$ los extremos no quedan fijos).}
+  \errata{255}{4:15}{En la simetría se define $G(s,t)=F(1-s,t)$, pero debe decir $G(s,t)=F(s,1-t)$ (así $G$ va de $g$ a $f$; con $F(1-s,t)$ solo se recorre cada camino al revés).}
+\end{erratas}
+
+% ---- definicion-de-grupo-fundamental ----
+\clearpage
+\renewcommand{\videoid}{fTB5eN1axOI}
+\unidad{1}{7}
+\phantomsection\addcontentsline{toc}{section}{1.4\quad Definición del grupo fundamental (Video 1)}
+\section*{1.4\quad Definición del grupo fundamental (Video 1)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=fTB5eN1axOI}{\guillemotleft{}Definición del grupo fundamental\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Definen la concatenación de caminos, los lazos basados en un punto y, finalmente, el conjunto que será el grupo fundamental.
+\normalsize
+
+\subsection*{Clases de homotopía de caminos}
+
+Como en los videos anteriores, $X$ es un espacio topológico cualquiera, que ahora se deja fijo durante todo el video. Se recuerda que $\Omega(X)$ es el conjunto de todos los caminos en $X$; por ahora se piensa solo como un conjunto, pues no se le ha definido ninguna topología (se le podría definir una). Sobre $\Omega(X)$ se tiene la relación de homotopía relativa a los extremos, $\simeq\ \mathrm{rel}\ \{0,1\}$, que ya se demostró que es una relación de equivalencia.
+
+\medskip\noindent\textbf{Notación.} Para $f\in\Omega(X)$ se denota por $[f]$ su clase de equivalencia, y se le llama la \emph{clase de homotopía de $f$ relativa a los extremos}. Es decir, $[f]$ es el conjunto de todos los caminos a los que $f$ se puede deformar dejando fijos los extremos de $f$.
+
+\subsection*{Concatenación de caminos}
+
+Sean $f$ y $g$ dos caminos en $X$ tales que $g$ comienza donde $f$ termina: se recorre primero $f$ y luego $g$, y así se forma un nuevo camino, que se denota $f\cdot g$ como si se estuvieran multiplicando. Para poder hacerlo se pide desde el principio que uno empiece donde termina el otro.
+
+Como un camino es una función definida en el intervalo unitario, hay que definir $f\cdot g$ como una función de $I$ en $X$. Si se recorriera $f$ en una unidad de tiempo y luego $g$ en otra, se usarían dos unidades de tiempo. Para que sea un camino de verdad, se recorre primero $f$ al doble de velocidad y luego $g$ también al doble de velocidad, cada uno en media unidad de tiempo, de modo que el camino concatenado se recorre en una unidad.
+
+\begin{defn}[Concatenación de caminos]
+Sean $f,g\colon I\to X$ caminos tales que $f(1)=g(0)$. La \emph{concatenación} de $f$ y $g$ es el camino $f\cdot g\colon I\to X$ dado por
+\[
+  (f\cdot g)(s)=
+  \begin{cases}
+    f(2s) & \text{si } s\in[0,\tfrac12],\\[2pt]
+    g(2s-1) & \text{si } s\in[\tfrac12,1].
+  \end{cases}
+\]
+\end{defn}
+
+El factor $2s$ indica que $f$ se recorre al doble de velocidad, y lo mismo con $g$. Con esto se tiene una función bien definida que sale de $I$ y cae en $X$; es decir, $f\cdot g\in\Omega(X)$.
+
+\subsection*{La concatenación respeta las clases de homotopía}
+
+\begin{prop}
+Sean $f,g\in\Omega(X)$ con $f(1)=g(0)$. Si $f\simeq f_1\ \mathrm{rel}\ \{0,1\}$ y $g\simeq g_1\ \mathrm{rel}\ \{0,1\}$, entonces
+\[
+  f\cdot g\simeq f_1\cdot g_1\ \ \mathrm{rel}\ \{0,1\}.
+\]
+Dicho con clases de equivalencia: si $[f]=[f_1]$ y $[g]=[g_1]$, entonces $[f\cdot g]=[f_1\cdot g_1]$.
+\end{prop}
+
+\begin{proof}[Idea de la demostración]
+El video da una razón geométrica y deja como ejercicio escribir las homotopías de manera formal, de modo muy parecido a lo hecho en el video anterior.
+
+Como $f\simeq f_1\ \mathrm{rel}\ \{0,1\}$, hay una homotopía $F$ de $f$ a $f_1$, y como $g\simeq g_1\ \mathrm{rel}\ \{0,1\}$, hay una homotopía $G$ de $g$ a $g_1$. Los caminos $f$ y $f_1$ tienen los mismos extremos, y lo mismo $g$ y $g_1$; además $f$ termina donde $g$ comienza. En los cuadrados de $F$ y de $G$, el lado donde se pegan (el lado derecho del cuadrado de $F$ y el izquierdo del de $G$) se manda completo al mismo punto, el punto donde terminan $f$ y $f_1$ y comienzan $g$ y $g_1$. Por eso las dos homotopías se pueden pegar a lo largo de esos lados, y lo que se obtiene es una homotopía que deforma la concatenación de arriba, $f\cdot g$, en la concatenación de abajo, $f_1\cdot g_1$. Los extremos siguen fijos.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,line cap=round]
+  \def\w{2.6}\def\hh{2.4}
+  % cuadrado de F
+  \draw[very thick] (0,\hh) -- (\w,\hh);
+  \draw[very thick,azul] (0,0) -- (\w,0);
+  % cuadrado de G
+  \draw[very thick] ({\w+1.2},\hh) -- ({2*\w+1.2},\hh);
+  \draw[very thick,azul] ({\w+1.2},0) -- ({2*\w+1.2},0);
+  % lados verticales
+  \draw[very thick,extremo] (0,0) -- (0,\hh);
+  \draw[very thick,extremo] (\w,0) -- (\w,\hh);
+  \draw[very thick,extremo] ({\w+1.2},0) -- ({\w+1.2},\hh);
+  \draw[very thick,extremo] ({2*\w+1.2},0) -- ({2*\w+1.2},\hh);
+  \draw[<->,gray] ({\w+0.15},{\hh/2}) -- ({\w+1.05},{\hh/2}) node[midway,above] {\small pegar};
+  \node at ({\w/2},{\hh/2}) {$F$};
+  \node at ({\w+1.2+\w/2},{\hh/2}) {$G$};
+  \node[above] at ({\w/2},\hh) {$f$};
+  \node[above] at ({\w+1.2+\w/2},\hh) {$g$};
+  \node[below,azul] at ({\w/2},0) {$f_1$};
+  \node[below,azul] at ({\w+1.2+\w/2},0) {$g_1$};
+\end{tikzpicture}
+\par\smallskip
+\begin{minipage}{0.9\textwidth}\small\centering
+Los cuadrados de las homotopías $F$ (de $f$ a $f_1$) y $G$ (de $g$ a $g_1$) se pegan a lo largo de los lados comunes, que se mandan al mismo punto. Los lados verticales (en verde) van a los extremos.
+\end{minipage}
+\end{center}
+\end{proof}
+
+\subsection*{Lazos basados en un punto}
+
+Para lo que sigue se fija un punto $x_0\in X$, cualquiera, que ya no se mueve (igual que $X$, que se tomó desde el principio). Ahora solo se consideran caminos cuyo punto inicial y cuyo punto final son exactamente $x_0$.
+
+\begin{defn}[Lazo basado en $x_0$]
+Un camino $f\colon I\to X$ con $f(0)=f(1)=x_0$ se llama un \emph{lazo basado en $x_0$}. Se denota por
+\[
+  \Omega(X,x_0)=\{\,f\colon I\to X\ \mid\ f(0)=f(1)=x_0\,\}\subseteq\Omega(X)
+\]
+al conjunto de todos los lazos basados en $x_0$.
+\end{defn}
+
+Gráficamente, son caminos que salen de $x_0$, dan alguna vuelta y regresan eventualmente a $x_0$.
+
+Notemos que la relación de equivalencia $\simeq\ \mathrm{rel}\ \{0,1\}$ se restringe a $\Omega(X,x_0)$: si se deforma un lazo dejando fijos los extremos, se está deformando a través de lazos. Por eso se puede hablar de las clases de equivalencia de este conjunto de lazos basados en $x_0$.
+
+\subsection*{El grupo fundamental}
+
+\begin{defn}[Grupo fundamental]
+El \emph{grupo fundamental de $X$ basado en $x_0$} es el conjunto de clases de equivalencia de lazos basados en $x_0$ módulo la homotopía relativa a los extremos:
+\[
+  \pi_1(X,x_0)=\Omega(X,x_0)\big/\!\simeq\ \mathrm{rel}\ \{0,1\}.
+\]
+\end{defn}
+
+Por ahora no se sabe que esto sea un grupo, pues ni siquiera se ha definido la operación; eso se demuestra en el siguiente video, donde se define la operación (la concatenación ya definida) y se prueba que, en efecto, $\pi_1(X,x_0)$ es un grupo en el sentido de la teoría de grupos.
+
+Lo que sí hay que notar es que un elemento de $\pi_1(X,x_0)$ es una clase de equivalencia $[f]$ de lazos basados en $x_0$. Siempre que se quiera tomar un elemento del grupo fundamental, hay que pensar que está representado por un lazo $f$ en $X$ que comienza y termina en $x_0$.
+
+\begin{erratas}
+  \errata{17}{0:17}{Se dice que $\Omega(X)$ es el \guillemotleft{}espacio de lazos\guillemotright{}, pero debe decir espacio de \emph{caminos} (los lazos basados en $x_0$ se definen más adelante, en 9:26).}
+  \errata{253}{4:13}{Se escribe $f\cdot g(t)$ del lado izquierdo y $f(2s)$, $g(2s-1)$ del derecho; la variable debe ser la misma en los dos lados, es decir, $(f\cdot g)(s)$.}
+\end{erratas}
+
+% ---- definicion-de-grupo-fundamental-2 ----
+\clearpage
+\renewcommand{\videoid}{q9YDDtvI7fI}
+\unidad{1}{11}
+\phantomsection\addcontentsline{toc}{section}{1.4\quad El grupo fundamental es, en efecto, un grupo (Video 2)}
+\section*{1.4\quad El grupo fundamental es, en efecto, un grupo (Video 2)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=q9YDDtvI7fI}{\guillemotleft{}El grupo fundamental es, en efecto, un grupo\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Definen el producto en el grupo fundamental (la concatenación de lazos) y demuestran que, con esa operación, es un grupo.
+\normalsize
+
+\subsection*{El producto en el grupo fundamental}
+
+Este video continúa el anterior. Allí se definió el grupo fundamental solo como conjunto: es el conjunto de clases de equivalencia de lazos basados en $x_0$, módulo la homotopía relativa a los extremos,
+\[
+  \pi_1(X,x_0)=\Omega(X,x_0)\big/\!\simeq\ \mathrm{rel}\ \{0,1\}.
+\]
+Se le llama \guillemotleft{}grupo\guillemotright{}, pero todavía no se ha dado una operación (más o menos sí, porque por eso se habló primero de la concatenación de caminos). La operación será concatenar lazos, lo cual tiene sentido: dos lazos basados en $x_0$ siempre se pueden concatenar, pues uno termina donde comienza el otro.
+
+\medskip\noindent\textbf{Observación.} Si $[f],[g]\in\pi_1(X,x_0)$, se pueden tomar representantes $f$ y $g$, que son lazos basados en $x_0$, y concatenarlos. Como $f$ termina en $x_0$ y $g$ comienza en $x_0$, la concatenación $f\cdot g$ tiene sentido; además comienza y termina en $x_0$, así que es de nuevo un lazo, y su clase $[f\cdot g]$ es un elemento de $\pi_1(X,x_0)$. Es decir, la concatenación da un producto en el grupo fundamental.
+
+\begin{teo}
+$\pi_1(X,x_0)$ es un grupo con la operación
+\[
+  [f][g]=[f\cdot g].
+\]
+\end{teo}
+
+El resto del video se dedica a demostrar que esta operación satisface los axiomas de grupo; por eso a $\pi_1(X,x_0)$ se le llama el grupo fundamental de $X$ basado en $x_0$.
+
+\begin{proof}
+Hay que ver que el producto está bien definido, que es asociativo, que existe un elemento neutro y que existen inversos.
+
+\medskip\noindent\textit{El producto está bien definido.}
+Como se multiplican clases de equivalencia usando representantes, hay que verificar que el resultado no depende de los representantes elegidos. Esto es consecuencia de la Proposición~1.8 del video anterior: si $[f]=[f_1]$ y $[g]=[g_1]$, entonces $[f\cdot g]=[f_1\cdot g_1]$. Además, como se vio arriba, el producto de dos lazos es un lazo.
+
+\medskip\noindent\textit{Asociatividad.}
+Se quiere ver que
+\[
+  \bigl([f][g]\bigr)[h]=[f]\bigl([g][h]\bigr),
+\]
+donde $f$, $g$ y $h$ son lazos arbitrarios basados en $x_0$. Por definición, esto es $[(f\cdot g)\cdot h]=[f\cdot(g\cdot h)]$.
+
+En el dibujo los dos lazos se ven iguales, pero los lazos no son solo su imagen: son funciones parametrizadas, y para que dos lazos sean iguales tienen que coincidir como funciones. Hay que tener cuidado con lo que significan las concatenaciones. En $(f\cdot g)\cdot h$, en la primera mitad del tiempo se recorre $f\cdot g$ y en la segunda mitad se recorre $h$; como $f\cdot g$ se recorre en media unidad de tiempo, $f$ se recorre en un cuarto de tiempo y $g$ en otro cuarto. En $f\cdot(g\cdot h)$, en la primera mitad del tiempo se recorre $f$ y en la segunda mitad $g\cdot h$, así que $g$ y $h$ se recorren cada uno en un cuarto de tiempo (figura). Las imágenes y los recorridos coinciden, pero las parametrizaciones son distintas (por ejemplo, en el primero $f$ se recorre muy rápido y en el segundo no); por lo tanto, los lazos no son iguales.
+
+\begin{center}
+\begin{tikzpicture}[line cap=round]
+  \def\W{8}
+  % (f.g).h
+  \node[left] at (-0.2,1.3) {$(f\cdot g)\cdot h$};
+  \draw[very thick] (0,1.3) -- ({\W/4},1.3);
+  \draw[very thick,azul] ({\W/4},1.3) -- ({\W/2},1.3);
+  \draw[very thick,gray] ({\W/2},1.3) -- (\W,1.3);
+  \node at ({\W/8},1.65) {\small $f$}; \node at ({3*\W/8},1.65) {\small $g$}; \node at ({3*\W/4},1.65) {\small $h$};
+  % f.(g.h)
+  \node[left] at (-0.2,0) {$f\cdot(g\cdot h)$};
+  \draw[very thick] (0,0) -- ({\W/2},0);
+  \draw[very thick,azul] ({\W/2},0) -- ({3*\W/4},0);
+  \draw[very thick,gray] ({3*\W/4},0) -- (\W,0);
+  \node at ({\W/4},0.35) {\small $f$}; \node at ({5*\W/8},0.35) {\small $g$}; \node at ({7*\W/8},0.35) {\small $h$};
+  % marcas del intervalo
+  \foreach \x/\l in {0/0,2/{1/4},4/{1/2},6/{3/4},8/1}{\draw (\x,-0.15) -- (\x,-0.05); \node[below,gray] at (\x,-0.15) {\small $\l$};}
+\end{tikzpicture}
+\par\smallskip
+\begin{minipage}{0.9\textwidth}\small\centering
+Las dos concatenaciones recorren los mismos tres lazos, pero en tiempos distintos: la primera dedica un cuarto del tiempo a $f$, otro a $g$ y la mitad a $h$; la segunda, la mitad a $f$ y un cuarto a cada uno de $g$ y $h$.
+\end{minipage}
+\end{center}
+
+Lo que sí sucede es que estos dos lazos son homotópicos relativos a los extremos, y con eso se obtiene la igualdad de las clases. La homotopía es fácil de imaginar: se reparametriza, estirando el pedazo de $f$ hasta que ocupe la mitad del intervalo, desplazando el pedazo de $g$ y achicando el de $h$ hasta que quede de tamaño un cuarto. Formalmente, se quiere ver que $(f\cdot g)\cdot h\simeq f\cdot(g\cdot h)\ \mathrm{rel}\ \{0,1\}$; para ello se define $F\colon I\times I\to X$ como
+\[
+  F(s,t)=
+  \begin{cases}
+    f\!\left(\dfrac{4s}{t+1}\right) & \text{si } s\in\bigl[0,\tfrac{t+1}{4}\bigr],\\[8pt]
+    g(4s-t-1) & \text{si } s\in\bigl[\tfrac{t+1}{4},\tfrac{t+2}{4}\bigr],\\[8pt]
+    h\!\left(\dfrac{4s-t-2}{2-t}\right) & \text{si } s\in\bigl[\tfrac{t+2}{4},1\bigr].
+  \end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[line cap=round]
+  \draw[very thick] (0,3.6) -- (3.6,3.6);
+  \draw[very thick,azul] (0,0.0) -- (3.6,0.0);
+  \draw[very thick,extremo] (0,0.0) -- (0,3.6);
+  \draw[very thick,extremo] (3.6,0.0) -- (3.6,3.6);
+  \draw[thick,gray] (0.9,3.6) -- (1.8,0.0);
+  \draw[thick,gray] (1.8,3.6) -- (2.7,0.0);
+  \node[left] at (-0.1,3.6) {$(f\cdot g)\cdot h$};
+  \node[left,azul] at (-0.1,0.0) {$f\cdot(g\cdot h)$};
+  \node[above] at (0.45,3.6) {\small $f$};
+  \node[above] at (1.35,3.6) {\small $g$};
+  \node[above] at (2.7,3.6) {\small $h$};
+  \node[below,azul] at (0.9,0.0) {\small $f$};
+  \node[below,azul] at (2.25,0.0) {\small $g$};
+  \node[below,azul] at (3.15,0.0) {\small $h$};
+  \node[gray!80!black] at (0.504,1.8) {\small $f$};
+  \node[gray!80!black] at (1.8,1.8) {\small $g$};
+  \node[gray!80!black] at (3.024,1.8) {\small $h$};
+\end{tikzpicture}
+\par\smallskip
+\begin{minipage}{0.9\textwidth}\small\centering
+Cuadrado de la homotopía de asociatividad: arriba ($t=0$) está $(f\cdot g)\cdot h$ y abajo ($t=1$) está $f\cdot(g\cdot h)$. Las dos diagonales siguen cómo se desplazan los puntos donde terminan $f$ y $g$: de $\tfrac14$ y $\tfrac12$ arriba a $\tfrac12$ y $\tfrac34$ abajo. Los lados verticales (en verde) van a $x_0$.
+\end{minipage}
+\end{center}
+
+El video deja como un ejercicio muy divertido verificar que $F$ es, en efecto, una homotopía relativa a los extremos entre esos dos lazos.
+
+\medskip\noindent\textit{Elemento neutro.}
+Se quiere ver que existe un elemento $[c]\in\pi_1(X,x_0)$ tal que
+\[
+  [f][c]=[c][f]=[f]\qquad\text{para todo } [f]\in\pi_1(X,x_0).
+\]
+Este lazo misterioso es el \emph{lazo constante} $c\colon I\to X$, dado por $c(s)=x_0$ para todo $s\in I$: comienza en $x_0$, nunca se mueve y termina en $x_0$. El video verifica solo una de las igualdades, $[f\cdot c]=[f]$, es decir, que $f\cdot c\simeq f\ \mathrm{rel}\ \{0,1\}$. La idea es similar a la anterior: se toma el pedazo de $f$ y se estira hasta que ocupe todo el intervalo, mientras el lazo constante queda completamente comprimido a un punto del lado derecho; siempre se respetan los extremos. Formalmente, la homotopía $F\colon I\times I\to X$ es
+\[
+  F(s,t)=
+  \begin{cases}
+    f\!\left(\dfrac{2s}{t+1}\right) & \text{si } s\in\bigl[0,\tfrac{t+1}{2}\bigr],\\[8pt]
+    x_0 & \text{si } s\in\bigl[\tfrac{t+1}{2},1\bigr].
+  \end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[line cap=round]
+  \draw[very thick] (0,3.6) -- (3.6,3.6);
+  \draw[very thick,azul] (0,0.0) -- (3.6,0.0);
+  \draw[very thick,extremo] (0,0.0) -- (0,3.6);
+  \draw[very thick,extremo] (3.6,0.0) -- (3.6,3.6);
+  \draw[thick,gray] (1.8,3.6) -- (3.6,0.0);
+  \node[left] at (-0.1,3.6) {$f\cdot c$};
+  \node[left,azul] at (-0.1,0.0) {$f$};
+  \node[above] at (0.9,3.6) {\small $f$};
+  \node[above] at (2.7,3.6) {\small $c$};
+  \node[below,azul] at (1.8,0.0) {\small $f$};
+  \node[gray!80!black] at (1.08,1.62) {\small $f$};
+  \node[gray!80!black] at (2.88,2.7) {\small $x_0$};
+\end{tikzpicture}
+\par\smallskip
+\begin{minipage}{0.9\textwidth}\small\centering
+Cuadrado de la homotopía del neutro: arriba ($t=0$) está $f\cdot c$ y abajo ($t=1$) está $f$. La diagonal sigue el punto donde termina $f$: va de $\tfrac12$ arriba a $1$ abajo, de modo que el lazo constante queda comprimido a un punto en el lado derecho. Los lados verticales (en verde) van a $x_0$.
+\end{minipage}
+\end{center}
+
+Con esto $[c]$ es un neutro para la multiplicación.
+
+\medskip\noindent\textit{Inversos.}
+Se quiere ver que para cada $[f]\in\pi_1(X,x_0)$ existe $[\bar f]\in\pi_1(X,x_0)$ tal que
+\[
+  [f][\bar f]=[\bar f][f]=[c].
+\]
+La idea: $\bar f$ es el mismo lazo $f$ parametrizado al revés, con la misma imagen pero recorrido en la dirección opuesta. Entonces $f\cdot\bar f$ es ir y regresar por el mismo camino, y eso se puede contraer al lazo constante, como si se aventara una cuerda y luego se fuera recogiendo: cada vez se regresa un poco antes, hasta que solo queda $x_0$. Es esencial que en ningún momento se muevan los extremos; si se movieran, ya no se estaría respetando la relación de equivalencia.
+
+Formalmente, se define $\bar f\colon I\to X$ por
+\[
+  \bar f(s)=f(1-s),
+\]
+y se define $F\colon I\times I\to X$ por
+\[
+  F(s,t)=
+  \begin{cases}
+    f(2s) & \text{si } 2s\in[0,t],\\[2pt]
+    f(t) & \text{si } 2s\in[t,2-t],\\[2pt]
+    \bar f(2s-1) & \text{si } 2s\in[2-t,2].
+  \end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[line cap=round]
+  \draw[very thick] (0,3.6) -- (3.6,3.6);
+  \draw[very thick,azul] (0,0.0) -- (3.6,0.0);
+  \draw[very thick,extremo] (0,0.0) -- (0,3.6);
+  \draw[very thick,extremo] (3.6,0.0) -- (3.6,3.6);
+  \draw[thick,gray] (0.0,3.6) -- (1.8,0.0);
+  \draw[thick,gray] (3.6,3.6) -- (1.8,0.0);
+  \node[left] at (-0.1,3.6) {$c$};
+  \node[left,azul] at (-0.1,0.0) {$f\cdot\bar f$};
+  \node[below,azul] at (0.9,0.0) {\small $f$};
+  \node[below,azul] at (2.7,0.0) {\small $\bar f$};
+  \node[gray!80!black] at (0.504,1.08) {\small $f$};
+  \node[gray!80!black] at (1.8,2.52) {\small $f(t)$};
+  \node[gray!80!black] at (3.096,1.08) {\small $\bar f$};
+\end{tikzpicture}
+\par\smallskip
+\begin{minipage}{0.9\textwidth}\small\centering
+Cuadrado de la homotopía de los inversos: arriba ($t=0$) está el lazo constante $c$ y abajo ($t=1$) está $f\cdot\bar f$. Las dos diagonales parten de las esquinas de arriba y se juntan en el punto medio de abajo: a la izquierda se recorre $f$ cada vez más lejos, a la derecha $\bar f$, y en el triángulo del centro el lazo se queda quieto en $f(t)$. Los lados verticales (en verde) van a $x_0$.
+\end{minipage}
+\end{center}
+
+Con esta fórmula, $F(s,0)=c(s)$ y $F(s,1)=(f\cdot\bar f)(s)$: la tapa de arriba va al lazo constante, la de abajo a la concatenación de $f$ con $\bar f$ (figura), y los lados del cuadrado van a $x_0$. El video invita a comprobar que $F$ es una homotopía relativa a los extremos entre esos dos lazos. Por lo tanto $f\cdot\bar f\simeq c\ \mathrm{rel}\ \{0,1\}$ (como $\simeq$ es simétrica, da lo mismo en qué sentido se lea), es decir, $[f][\bar f]=[c]$, y así existen inversos.
+
+\medskip
+Se demostró que el producto está bien definido, que es asociativo, que hay neutro y que hay inversos; por lo tanto $\pi_1(X,x_0)$ es un grupo.
+\end{proof}
+
+El video cierra señalando que ya se tiene el grupo fundamental, con el que se trabajará en los siguientes videos.
+
+\begin{erratas}
+  \errata{1045}{17:25}{Se dice que la tapa de arriba va a $f\cdot\bar f$ y la de abajo al lazo constante, pero con la fórmula escrita se tiene $F(s,0)=c$ y $F(s,1)=f\cdot\bar f$: arriba va el lazo constante y abajo $f\cdot\bar f$.}
+\end{erratas}
+
+% ---- cambio-de-punto-base ----
+\clearpage
+\renewcommand{\videoid}{8tnjx0tEn4g}
+\unidad{1}{12}
+\phantomsection\addcontentsline{toc}{section}{1.5\quad Cambio de punto base}
+\section*{1.5\quad Cambio de punto base}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=8tnjx0tEn4g}{\guillemotleft{}Cambio de punto base para el grupo fundamental\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Estudian qué pasa con el grupo fundamental al cambiar el punto base: puede cambiar si los puntos no se pueden unir por un camino, pero si se pueden unir los grupos son isomorfos.
+\normalsize
+
+\subsection*{La pregunta}
+
+Hasta ahora se tiene un espacio topológico cualquiera $X$, fijo, y un punto arbitrario pero fijo $x_0\in X$. El grupo fundamental de $X$ basado en $x_0$ es el conjunto de lazos basados en $x_0$ módulo la homotopía relativa a los extremos,
+\[
+  \pi_1(X,x_0)=\Omega(X,x_0)\big/\!\simeq\ \mathrm{rel}\ \{0,1\}.
+\]
+Lo primero que se observa en esta definición es que el grupo fundamental no solo depende de $X$, sino también del punto base. Entonces surge la pregunta natural:
+\[
+  ?`\pi_1(X,x_0)=\pi_1(X,x_1)\ \text{para otro punto } x_1\in X?
+\]
+Es decir, si se cambia de punto base, ?`se obtiene otro grupo o el mismo? Esa es la pregunta que se contesta en este video.
+
+\subsection*{Un ejemplo: el punto base sí importa}
+
+Sea $X=S^1\sqcup\{y\}$, la unión disjunta de un círculo y un punto, y sean $x_0\in S^1$ y $x_1=y$ como puntos base. Entonces
+\[
+  \pi_1(X,x_0)=\pi_1(S^1,x_0)\neq 1,
+  \qquad
+  \pi_1(X,x_1)=\pi_1(\{y\},y)=1.
+\]
+El video no demuestra todavía que $\pi_1(S^1,x_0)$ es no trivial (lo anuncia para los próximos videos, y pide creerlo por ahora); en cambio, el grupo fundamental de un punto se verifica fácilmente: solo hay un lazo, el trivial. Por lo tanto estos dos grupos no son iguales (ni isomorfos), y el grupo fundamental sí depende del punto base.
+
+La razón es que el grupo fundamental solo reconoce lo que pasa en la componente conexa, y en realidad arco-conexa (esto se verá con más detalle después), en la que vive el punto base. Aquí los dos puntos base están en componentes distintas, y cada grupo solo \guillemotleft{}ve\guillemotright{} la suya.
+
+\medskip\noindent\textbf{Respuesta parcial.} Si los puntos base viven en componentes arco-conexas diferentes, es decir, si no se pueden conectar por un camino, entonces los grupos fundamentales podrían ser diferentes.
+
+Queda la otra situación: ?`qué pasa si los dos puntos base sí se pueden conectar por un camino? Aquí está la respuesta.
+
+\subsection*{El teorema}
+
+\begin{teo}[Cambio de punto base]
+Si $x_0,x_1\in X$ se pueden conectar por un camino, entonces
+\[
+  \pi_1(X,x_0)\cong\pi_1(X,x_1).
+\]
+\end{teo}
+
+Antes de demostrarlo, conviene pensar geométricamente qué está pasando. Se dibujan $X$, los puntos $x_0$ y $x_1$ y un camino $h$ que los conecta. Se quiere definir un morfismo de grupos entre $\pi_1(X,x_0)$ y $\pi_1(X,x_1)$; ni siquiera es claro cómo definir una función entre ellos. Un elemento de $\pi_1(X,x_0)$ es la clase de un lazo $f$ basado en $x_0$, y se necesita un lazo basado en $x_1$. La idea es la siguiente: se comienza en $x_1$, se recorre $h$ hasta llegar a $x_0$, se recorre $f$ y luego se recorre $h$ al revés para regresar a $x_1$. Aquí $\bar h$ denota $h$ parametrizado en la dirección contraria: $\bar h(s)=h(1-s)$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.0165cm,y=-0.0165cm,line cap=round]
+  \draw[gray,rounded corners=12pt] (10,10) rectangle (470,210);
+  \node at (448,34) {$X$};
+  \draw[very thick] (120,140) .. controls (90,60) and (30,100) .. (45,150) .. controls (55,185) and (105,185) .. (120,140);
+  \node at (22,118) {$f$};
+  \draw[very thick,azul,-{Stealth[length=7pt]}] (390,60) .. controls (320,30) and (260,130) .. (120,140);
+  \node[azul] at (292,66) {$h$};
+  \fill[extremo] (120,140) circle (4);
+  \fill[extremo] (390,60) circle (4);
+  \node at (140,162) {$x_0$};
+  \node at (404,44) {$x_1$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: el camino $h$ va de $x_1$ a $x_0$ y $f$ es un lazo basado en $x_0$. El lazo $h\cdot f\cdot\bar h$ comienza en $x_1$, recorre $h$, luego $f$ y regresa a $x_1$ por $\bar h$.
+
+\medskip\noindent\textbf{Observación sobre el sentido de $h$.} Para que la concatenación $h\cdot f\cdot\bar h$ tenga sentido, $h$ debe ser un camino que comienza en $x_1$ y termina en $x_0$: así $h$ termina donde comienza $f$, y $\bar h$ comienza donde termina $f$. En lo que sigue, $h$ es un camino de $x_1$ a $x_0$ (si $x_0$ y $x_1$ se conectan por un camino en un sentido, se conectan en el otro por el camino inverso).
+
+\medskip\noindent\textbf{Comentario.} Como en el video, se escribe $h\cdot f\cdot\bar h$ sin paréntesis. Cualquier manera de poner los paréntesis da la misma clase de homotopía relativa a los extremos, porque la concatenación es asociativa salvo homotopía; la homotopía que se usó para la asociatividad en el video anterior (Teorema~1.11) funciona igual para caminos que no son lazos. Del mismo modo, $\bar h\cdot h\simeq c_{x_0}$ y $h\cdot\bar h\simeq c_{x_1}$ rel $\{0,1\}$ se obtienen con la homotopía de los inversos de ese video, que solo usa que $h$ es un camino.
+
+\begin{defn}[cambio de punto base]
+Sea $h$ un camino de $x_1$ a $x_0$. Se define
+\[
+  \beta_h\colon \pi_1(X,x_0)\longrightarrow\pi_1(X,x_1),
+  \qquad
+  [f]\longmapsto[h\cdot f\cdot\bar h].
+\]
+\end{defn}
+
+\begin{proof}
+Se prueba que $\beta_h$ es un isomorfismo. Para concluir hay que verificar tres cosas: (1) $\beta_h$ está bien definida; (2) $\beta_h$ es un homomorfismo de grupos; (3) $\beta_h$ es biyectiva.
+
+\medskip\noindent\textit{(1) $\beta_h$ está bien definida.}
+Hay que ver que el resultado no depende del representante elegido de la clase de $f$. Sea $f'$ otro lazo basado en $x_0$ con $f'\simeq f\ \mathrm{rel}\ \{0,1\}$. Como la concatenación respeta la homotopía relativa a los extremos (Proposición~1.8, vista en un video anterior), se obtiene
+\[
+  h\cdot f'\cdot\bar h\simeq h\cdot f\cdot\bar h\ \mathrm{rel}\ \{0,1\},
+  \qquad\text{es decir,}\qquad
+  [h\cdot f'\cdot\bar h]=[h\cdot f\cdot\bar h].
+\]
+En el pizarrón esto se escribe de manera más general: si $h'\simeq h$, $\bar h'\simeq\bar h$ y $f'\simeq f$ rel $\{0,1\}$, entonces $h'\cdot f'\cdot\bar h'\simeq h\cdot f\cdot\bar h$ rel $\{0,1\}$. Así, la clase no depende de los representantes elegidos ni de nada más, y $\beta_h$ está bien definida como función.
+
+\medskip\noindent\textit{(2) $\beta_h$ es un homomorfismo.}
+Sean $[f],[g]\in\pi_1(X,x_0)$. Por definición de $\beta_h$,
+\[
+  \beta_h([f][g])=\beta_h[f\cdot g]=[h\cdot f\cdot g\cdot\bar h].
+\]
+Ahora se hace el viejo truco de multiplicar por $\bar h\cdot h$ en medio:
+\[
+  [h\cdot f\cdot g\cdot\bar h]
+  =[h\cdot f\cdot\bar h\cdot h\cdot g\cdot\bar h]
+  =[h\cdot f\cdot\bar h]\,[h\cdot g\cdot\bar h]
+  =\beta_h[f]\,\beta_h[g].
+\]
+?`Por qué es legal el truco? Porque es muy geométrico. El lazo $h\cdot f\cdot g\cdot\bar h$ recorre $h$, luego $f$, luego $g$ y finalmente $h$ al revés. El otro lazo, $h\cdot f\cdot\bar h\cdot h\cdot g\cdot\bar h$, recorre $h$, $f$, luego $h$ hacia atrás, luego $h$ hacia adelante, luego $g$ y de nuevo $h$ hacia atrás. Cuando se recorre $\bar h$ y luego $h$ se forma una especie de lacito en medio, que se puede ir recogiendo y contraer hasta el punto $x_0$. Es decir, $\bar h\cdot h\simeq c_{x_0}$ rel $\{0,1\}$, donde $c_{x_0}$ es el lazo constante en $x_0$, y entonces los dos lazos son homotópicos relativamente a los extremos; basta contraer el pedacito de en medio. Esto da la primera igualdad. La segunda es la definición del producto en $\pi_1(X,x_1)$.
+
+\medskip\noindent\textit{(3) $\beta_h$ es biyectiva.}
+Para esto se da una inversa. Se define el mismo morfismo pero ahora con el camino $\bar h$, que va en sentido contrario ($\bar h$ va de $x_0$ a $x_1$):
+\[
+  \beta_{\bar h}\colon\pi_1(X,x_1)\longrightarrow\pi_1(X,x_0),
+  \qquad
+  [f]\longmapsto[\bar h\cdot f\cdot h].
+\]
+Se afirma que $\beta_{\bar h}$ es inversa de $\beta_h$. Para $[f]\in\pi_1(X,x_1)$,
+\[
+  \beta_h\beta_{\bar h}[f]
+  =\beta_h[\bar h\cdot f\cdot h]
+  =[h\cdot\bar h\cdot f\cdot h\cdot\bar h]
+  =[f],
+\]
+porque $h\cdot\bar h$ y $c_{x_1}$ son homotópicos relativamente a los extremos, igual que en el dibujo de hace rato (el video invita a convencerse geométricamente). Análogamente se demuestra que $\beta_{\bar h}\beta_h[f]=[f]$ para $[f]\in\pi_1(X,x_0)$. Por lo tanto $\beta_h$ y $\beta_{\bar h}$ son inversas una de la otra, y $\beta_h$ es biyectiva.
+
+Con esto $\beta_h$ es un homomorfismo biyectivo, es decir, un isomorfismo entre el grupo fundamental de $X$ basado en $x_0$ y el basado en $x_1$.
+\end{proof}
+
+\begin{erratas}
+  \errata{217}{3:37}{Se dice que $h$ es un camino que comienza en $x_0$ y termina en $x_1$, pero para que $h\cdot f\cdot\bar h$ sea un lazo basado en $x_1$ (con $f$ basado en $x_0$), $h$ debe comenzar en $x_1$ y terminar en $x_0$, que es lo que se usa después.}
+\end{erratas}
+
+% ---- el-grupo-fundamental-del-circulo ----
+\clearpage
+\renewcommand{\videoid}{P4kudEdU4mE}
+\unidad{1}{14}
+\phantomsection\addcontentsline{toc}{section}{1.6\quad El grupo fundamental del círculo (parte 1) (Video 1)}
+\section*{1.6\quad El grupo fundamental del círculo (parte 1) (Video 1)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=P4kudEdU4mE}{\guillemotleft{}El grupo fundamental del círculo -- parte 1\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Comienza el primer cálculo explícito del grupo fundamental, el del círculo: se presentan la función exponencial $\varphi\colon\mathbb{R}\to S^1$ y los dos lemas de levantamiento que se usarán en el siguiente video.
+\normalsize
+
+\subsection*{El círculo y la función exponencial}
+
+En este video y en los que siguen, el círculo es
+\[
+  S^1=\{z\in\mathbb{C}\mid |z|=1\},
+\]
+los números complejos de norma $1$. Como $S^1$ es conexo, por el video anterior (cambio de punto base) no importa qué punto base se tome para calcular el grupo fundamental: se obtienen grupos isomorfos. Por eso se toma $x_0=1\in S^1$ (el número $1$ es un elemento de $S^1$), y toda la cuenta será respecto de ese punto base.
+
+Además se considera la función
+\[
+  \varphi\colon\mathbb{R}\longrightarrow S^1,
+  \qquad
+  \varphi(x)=e^{2\pi i x}.
+\]
+Esta función será muy importante: es el primer ejemplo de lo que se conoce como una \emph{función cubriente}, que se estudiará más adelante. Tiene dos propiedades que se usarán constantemente.
+
+\begin{prop}
+Para $\varphi\colon\mathbb{R}\to S^1$, $\varphi(x)=e^{2\pi i x}$:
+\begin{enumerate}
+  \item Cualquier intervalo abierto $(a,b)$ de longitud menor que $1$ se manda homeomorfamente sobre su imagen; es decir, $\varphi$ es un homeomorfismo local.
+  \item Todo punto $x\in S^1$ tiene una vecindad $U$ tal que $\varphi^{-1}(U)$ es una unión disjunta de intervalos $\bigsqcup_n U_n$ de modo que la restricción $\varphi|_{U_n}\colon U_n\to U$ es un homeomorfismo para cada $n$.
+\end{enumerate}
+\end{prop}
+
+\noindent\textbf{Comentario.} El video enuncia estas propiedades sin demostrarlas y solo las ilustra con el dibujo de la figura.
+
+\medskip
+El dibujo es el siguiente. Se piensa en $\mathbb{R}$ no como una recta derecha sino enrollada como una espiral sobre el círculo, y la función $\varphi$ es la proyección de la espiral al círculo. Si se toma un punto $x\in S^1$ y una vecindad $U$ no demasiado grande, su preimagen son varios intervalos disjuntos (los $U_n$), cada uno de los cuales se proyecta homeomórficamente sobre $U$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  \draw[thick] plot[smooth] coordinates {(310.0,150.0) (309.6,147.9) (308.5,145.8) (306.6,143.7) (303.9,141.6) (300.6,139.7) (296.6,137.8) (292.0,136.0) (286.8,134.3) (281.1,132.7) (275.0,131.2) (268.5,129.9) (261.6,128.7) (254.6,127.6) (247.3,126.7) (240.0,126.0) (232.7,125.4) (225.4,125.0) (218.4,124.7) (211.5,124.5) (205.0,124.5) (198.9,124.7) (193.2,124.9) (188.0,125.3) (183.4,125.8) (179.4,126.3) (176.1,127.0) (173.4,127.7) (171.5,128.4) (170.4,129.2) (170.0,130.0) (170.4,130.8) (171.5,131.6) (173.4,132.3) (176.1,133.0) (179.4,133.7) (183.4,134.2) (188.0,134.7) (193.2,135.1) (198.9,135.3) (205.0,135.5) (211.5,135.5) (218.4,135.3) (225.4,135.0) (232.7,134.6) (240.0,134.0) (247.3,133.3) (254.6,132.4) (261.6,131.3) (268.5,130.1) (275.0,128.8) (281.1,127.3) (286.8,125.7) (292.0,124.0) (296.6,122.2) (300.6,120.3) (303.9,118.4) (306.6,116.3) (308.5,114.2) (309.6,112.1) (310.0,110.0) (309.6,107.9) (308.5,105.8) (306.6,103.7) (303.9,101.6) (300.6,99.7) (296.6,97.8) (292.0,96.0) (286.8,94.3) (281.1,92.7) (275.0,91.2) (268.5,89.9) (261.6,88.7) (254.6,87.6) (247.3,86.7) (240.0,86.0) (232.7,85.4) (225.4,85.0) (218.4,84.7) (211.5,84.5) (205.0,84.5) (198.9,84.7) (193.2,84.9) (188.0,85.3) (183.4,85.8) (179.4,86.3) (176.1,87.0) (173.4,87.7) (171.5,88.4) (170.4,89.2) (170.0,90.0) (170.4,90.8) (171.5,91.6) (173.4,92.3) (176.1,93.0) (179.4,93.7) (183.4,94.2) (188.0,94.7) (193.2,95.1) (198.9,95.3) (205.0,95.5) (211.5,95.5) (218.4,95.3) (225.4,95.0) (232.7,94.6) (240.0,94.0) (247.3,93.3) (254.6,92.4) (261.6,91.3) (268.5,90.1) (275.0,88.8) (281.1,87.3) (286.8,85.7) (292.0,84.0) (296.6,82.2) (300.6,80.3) (303.9,78.4) (306.6,76.3) (308.5,74.2) (309.6,72.1) (310.0,70.0) (309.6,67.9) (308.5,65.8) (306.6,63.7) (303.9,61.6) (300.6,59.7) (296.6,57.8) (292.0,56.0) (286.8,54.3) (281.1,52.7) (275.0,51.2) (268.5,49.9) (261.6,48.7) (254.6,47.6) (247.3,46.7) (240.0,46.0) (232.7,45.4) (225.4,45.0) (218.4,44.7) (211.5,44.5) (205.0,44.5) (198.9,44.7) (193.2,44.9) (188.0,45.3) (183.4,45.8) (179.4,46.3) (176.1,47.0) (173.4,47.7) (171.5,48.4) (170.4,49.2) (170.0,50.0) (170.4,50.8) (171.5,51.6) (173.4,52.3) (176.1,53.0) (179.4,53.7) (183.4,54.2) (188.0,54.7) (193.2,55.1) (198.9,55.3) (205.0,55.5) (211.5,55.5) (218.4,55.3) (225.4,55.0) (232.7,54.6) (240.0,54.0) (247.3,53.3) (254.6,52.4) (261.6,51.3) (268.5,50.1) (275.0,48.8) (281.1,47.3) (286.8,45.7) (292.0,44.0) (296.6,42.2) (300.6,40.3) (303.9,38.4) (306.6,36.3) (308.5,34.2) (309.6,32.1) (310.0,30.0)};
+  \draw[thick] (240,250) ellipse (70 and 14);
+  \draw[very thick,azul] plot[smooth] coordinates {(273.9,129.0) (276.7,128.4) (279.5,127.8) (282.1,127.1) (284.7,126.4) (287.1,125.6) (289.5,124.9) (291.8,124.1) (293.9,123.3) (295.9,122.5) (297.8,121.7) (299.6,120.9) (301.2,120.0)};
+  \draw[very thick,azul] plot[smooth] coordinates {(273.9,89.0) (276.7,88.4) (279.5,87.8) (282.1,87.1) (284.7,86.4) (287.1,85.6) (289.5,84.9) (291.8,84.1) (293.9,83.3) (295.9,82.5) (297.8,81.7) (299.6,80.9) (301.2,80.0)};
+  \draw[very thick,azul] plot[smooth] coordinates {(273.9,49.0) (276.7,48.4) (279.5,47.8) (282.1,47.1) (284.7,46.4) (287.1,45.6) (289.5,44.9) (291.8,44.1) (293.9,43.3) (295.9,42.5) (297.8,41.7) (299.6,40.9) (301.2,40.0)};
+  \draw[very thick,azul] plot[smooth] coordinates {(273.9,262.2) (276.7,261.9) (279.5,261.6) (282.1,261.2) (284.7,260.8) (287.1,260.4) (289.5,259.9) (291.8,259.4) (293.9,258.9) (295.9,258.4) (297.8,257.9) (299.6,257.3) (301.2,256.8)};
+  \draw[gray,dashed] (289.5,128.9) -- (289.5,255.9);
+  \draw[gray,dashed] (289.5,88.9) -- (289.5,255.9);
+  \draw[gray,dashed] (289.5,48.9) -- (289.5,255.9);
+  \draw[-{Stealth[length=7pt]}] (400,120) -- (400,215);
+  \node at (418,168) {$\varphi$};
+  \node at (400,36) {$\mathbb{R}$};
+  \node at (340,252) {$S^1$};
+  \node[azul] at (303.5,285.9) {$U$};
+  \node[azul] at (325.5,130.9) {\small $U_0$};
+  \node[azul] at (325.5,90.9) {\small $U_1$};
+  \node[azul] at (325.5,50.9) {\small $U_2$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: $\mathbb{R}$ enrollada como una espiral sobre $S^1$. Un abierto $U$ del círculo y su preimagen $\bigsqcup_n U_n$ (en azul).
+
+\begin{defn}[vecindad normal]
+Una \emph{vecindad normal} de un punto de $S^1$ es una vecindad $U$ como en el inciso~2 de la Proposición~1.14: $\varphi^{-1}(U)$ es una unión disjunta de intervalos $U_n$ y cada restricción $\varphi|_{U_n}\colon U_n\to U$ es un homeomorfismo.
+\end{defn}
+
+Así, la propiedad 2 dice que todo punto de $S^1$ tiene una vecindad normal. (Más adelante se definirá una proyección cubriente justamente como una función con esta propiedad.)
+
+\subsection*{El lema de levantamiento}
+
+\begin{lema}[Lema de levantamiento]
+Si $f\colon I\to S^1$ es un camino con $f(0)=1$, existe un único camino $\tilde f\colon I\to\mathbb{R}$ tal que $\tilde f(0)=0$ y $\varphi\circ\tilde f=f$.
+\end{lema}
+
+Se le llama lema del levantamiento porque lo que se hace es levantar el camino $f$ de $S^1$ a $\mathbb{R}$, y se afirma que el levantamiento existe, que es único y que comienza en $0$.
+
+\begin{proof}[Demostración (existencia)]
+La demostración es muy geométrica y así se hace en el video. Como $I$ es compacto y $f$ es continua, se puede subdividir el intervalo unitario en subintervalos de modo que la imagen de $f$ restringida a cada uno esté contenida en una vecindad normal: un pedacito suficientemente pequeño de $I$ no hace cosas raras, sino que su imagen se queda dentro de una vecindad normal de cualquiera de sus puntos.
+
+Se levanta cada subintervalo, uno tras otro. Para el primero, $f$ comienza en $1$, y se toma una vecindad normal $U$ de $1$. El $0$ está en alguno de los intervalos $U_n$ de $\varphi^{-1}(U)$, y $\varphi|_{U_n}\colon U_n\to U$ es un homeomorfismo, así que se puede componer con su inversa para levantar el primer pedazo de $f$ a $U_n$, comenzando en $0$. Para el siguiente subintervalo se toma una vecindad normal que lo contenga y se levanta al intervalo de su preimagen que contiene el punto donde terminó el levantamiento anterior, y así sucesivamente. Como los subintervalos son una cantidad finita, el proceso termina en tiempo finito y da el levantamiento $\tilde f$. El video no escribe todos los detalles, solo deja esta idea geométrica.
+\end{proof}
+
+\begin{proof}[Demostración (unicidad)]
+Supongamos que existe otro levantamiento $\tilde f'$ con las mismas características: $\tilde f'(0)=0$ y $\varphi\circ\tilde f'=f$. Se quiere ver que $\tilde f'=\tilde f$, siendo $\tilde f$ el levantamiento construido. Se usa un truco muy recurrente en topología: definir el conjunto de puntos del dominio donde las funciones coinciden y el de los puntos donde son diferentes,
+\[
+  A=\{s\in I\mid \tilde f(s)=\tilde f'(s)\},
+  \qquad
+  B=\{s\in I\mid \tilde f(s)\neq\tilde f'(s)\}.
+\]
+Como $\tilde f(0)=0=\tilde f'(0)$ (esta condición es muy importante), $0\in A$, así que $A\neq\emptyset$. Se prueba que $A$ y $B$ son abiertos; como $I$ es conexo y $I=A\sqcup B$, esto fuerza $B=\emptyset$.
+
+Para ver que $A$ es abierto, sea $y\in A$ y sea $U$ una vecindad normal de $\varphi(\tilde f(y))$. Como $\tilde f(y)=\tilde f'(y)$ es un elemento de $\mathbb{R}$, vive en alguno de los intervalos $U_n$ asociados a $U$. Las preimágenes de $U_n$ bajo $\tilde f$ y $\tilde f'$ dan una vecindad abierta $V$ de $y$ con $\tilde f(V)\subset U_n$ y $\tilde f'(V)\subset U_n$. Como $\varphi|_{U_n}$ es un homeomorfismo (en particular, inyectiva) y $\varphi\circ\tilde f=\varphi\circ\tilde f'$ en $V$, resulta $\tilde f=\tilde f'$ en $V$, es decir, $V\subset A$. Por lo tanto $A$ es abierto. El argumento para $B$ es completamente análogo (en ese caso $\tilde f(y)$ y $\tilde f'(y)$ viven en intervalos distintos y disjuntos de la preimagen de la vecindad normal). Con esto, los levantamientos son únicos.
+\end{proof}
+
+\subsection*{El lema de levantamiento de homotopías}
+
+\begin{lema}[Lema de levantamiento de homotopías]
+Sean $f,g$ caminos en $S^1$ con $f(0)=g(0)=1$ tales que $f\simeq g\ \mathrm{rel}\ \{0,1\}$ vía una homotopía $F\colon I\times I\to S^1$. Entonces existe una única $\tilde F\colon I\times I\to\mathbb{R}$ que es una homotopía entre los levantamientos $\tilde f$ y $\tilde g$ (los del Lema~1.16) relativa a los extremos, y tal que el diagrama conmuta, es decir, $\varphi\circ\tilde F=F$.
+\end{lema}
+
+Este lema dice que no solo se pueden levantar caminos de $S^1$ a $\mathbb{R}$, sino que si hay una homotopía relativa a los extremos entre dos caminos, también se puede levantar la homotopía a los levantamientos de cada uno de los caminos.
+
+\begin{proof}[Idea de la demostración]
+Sorprendentemente, la demostración es casi idéntica a la del lema anterior. Para la existencia, en el lema anterior se dividía el intervalo en intervalos más chicos, cada uno con imagen en una vecindad normal. Ahora la función $F$ está definida en el cuadrado $I\times I$, y se hace exactamente lo mismo pero dividiendo el cuadrado en subcuadritos de una cuadrícula, de modo que cada subcuadrito caiga en una vecindad normal; se levantan los cuadritos con mucho cuidado de manera que se vayan pegando bien. Para la unicidad, de nuevo se definen los conjuntos $A$ y $B$ donde las funciones coinciden y donde difieren, se demuestra que ambos son abiertos y que uno de ellos es no vacío, y por lo tanto coinciden. El video deja la demostración como un buen ejercicio, pues es exactamente la misma.
+\end{proof}
+
+Estos dos lemas serán las herramientas principales para calcular el grupo fundamental del círculo, lo cual se completa en el siguiente video.
+
+% ---- el-grupo-fundamental-del-circulo-2 ----
+\clearpage
+\renewcommand{\videoid}{-dMbSPakLgw}
+\unidad{1}{18}
+\phantomsection\addcontentsline{toc}{section}{1.6\quad El grupo fundamental del círculo (parte 2) (Video 2)}
+\section*{1.6\quad El grupo fundamental del círculo (parte 2) (Video 2)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=-dMbSPakLgw}{\guillemotleft{}El grupo fundamental del círculo -- parte 2\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se termina el cálculo: $\pi_1(S^1)\cong\mathbb{Z}$.
+\normalsize
+
+\subsection*{Un corolario de los lemas de levantamiento}
+
+Se recuerda lo visto en el video anterior. La función $\varphi\colon\mathbb{R}\to S^1$, $\varphi(x)=e^{2\pi i x}$, enrolla $\mathbb{R}$ sobre $S^1$, y todo camino de $S^1$ que comienza en $1$ se puede levantar a $\mathbb{R}$ comenzando en $0$ (Lema~1.16); además, cualquier homotopía relativa a los extremos entre dos caminos se puede levantar (Lema~1.17). Con esto se obtiene un corolario inmediato.
+
+\begin{cor}
+Sean $f,g\colon I\to S^1$ caminos con $f(0)=g(0)=1$ que son homotópicos relativamente a los extremos, $f\simeq g\ \mathrm{rel}\ \{0,1\}$. Entonces sus levantamientos $\tilde f,\tilde g\colon I\to\mathbb{R}$ (con punto inicial $0$) son homotópicos relativamente a los extremos. En particular, $\tilde f(1)=\tilde g(1)$.
+\end{cor}
+
+\noindent\textbf{Comentario.} En el pizarrón el corolario se enuncia para $f,g\colon I\to S^1$ homotópicos rel $\{0,1\}$; la condición $f(0)=g(0)=1$ es la de los lemas de levantamiento, y la segunda afirmación es la que el video dice \guillemotleft{}en particular\guillemotright{}.
+
+\medskip
+La idea es la siguiente. Se tienen dos caminos en $S^1$ con los mismos extremos y una deformación de uno en el otro que deja los extremos fijos. Al levantarlos (con punto inicial $0$), no se sabe cómo quedan, pero independientemente de eso los levantamientos son de nuevo homotópicos relativamente a los extremos. Como esa deformación deja los extremos fijos, ambos levantamientos tienen el mismo punto inicial, el $0$, y el mismo punto final, que no se sabe cuál es pero sigue siendo el mismo para ambos.
+
+\subsection*{El teorema}
+
+\begin{teo}[El grupo fundamental del círculo]
+$\pi_1(S^1)\cong\mathbb{Z}$ como grupos abelianos. Es decir, el grupo fundamental del círculo es un grupo cíclico infinito.
+\end{teo}
+
+\begin{proof}
+Se define una función del grupo fundamental del círculo en los enteros: a la clase de $f$ se le asigna el punto final de su levantamiento,
+\[
+  \Phi\colon\pi_1(S^1,1)\longrightarrow\mathbb{Z},
+  \qquad
+  [f]\longmapsto\tilde f(1).
+\]
+\textbf{Comentario.} En el pizarrón se usa la misma letra $\varphi$ para esta función y para la función exponencial $\mathbb{R}\to S^1$; aquí se escribe $\Phi$ para el homomorfismo, para no confundirlas. Además, $\tilde f(1)$ es en efecto un entero: $\varphi(\tilde f(1))=f(1)=1$ y $e^{2\pi i x}=1$ si y solo si $x\in\mathbb{Z}$.
+
+Hay que demostrar que $\Phi$ está bien definida (los elementos del dominio son clases de equivalencia, así que hay que ver que no depende del representante), que es un homomorfismo y que es biyectiva.
+
+\medskip\noindent\textit{$\Phi$ está bien definida.}
+Si $[f]=[g]$, por definición de la relación de equivalencia $f\simeq g\ \mathrm{rel}\ \{0,1\}$. Por el Corolario~1.18, los puntos finales de los levantamientos son iguales:
+\[
+  \Phi[f]=\tilde f(1)=\tilde g(1)=\Phi[g].
+\]
+
+\medskip\noindent\textit{$\Phi$ es un homomorfismo.}
+Sean $[f],[g]\in\pi_1(S^1,1)$ y sean $m=\tilde f(1)$ y $n=\tilde g(1)$ los puntos finales de sus levantamientos. Se define el camino $f'\colon I\to\mathbb{R}$ como $\tilde f$ desplazado $n$ unidades (a la derecha o a la izquierda según el signo de $n$):
+\[
+  f'(s)=\tilde f(s)+n.
+\]
+Entonces $\tilde g$ va de $0$ a $n$ y $f'$ va de $n$ a $n+m$ (figura), de modo que $\tilde g\cdot f'$ tiene sentido.
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  \draw[gray] (20,70) -- (460,70);
+  \draw[very thick] (60,70) -- (220,70);
+  \draw[very thick,azul] (220,70) -- (380,70);
+  \fill[extremo] (60,70) circle (4);
+  \fill (220,70) circle (4);
+  \fill[azul] (380,70) circle (4);
+  \node at (140,45) {$\tilde g$};
+  \node[azul] at (300,45) {$f'$};
+  \node at (60,96) {\small $0$};
+  \node at (220,96) {\small $n$};
+  \node at (380,96) {\small $n+m$};
+  \node at (452,48) {$\mathbb{R}$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: el camino $f'$ está diseñado para poder concatenarse con $\tilde g$.
+
+\medskip
+Se verifica fácilmente que $\tilde g\cdot f'$ es el levantamiento de $g\cdot f$, el producto de los dos lazos: comienza en $0$ y su composición con $\varphi$ es $g\cdot f$, pues $\varphi(x+n)=\varphi(x)$ para $n\in\mathbb{Z}$. Por lo tanto el punto final de ese levantamiento es $\Phi([g][f])$, y se tiene
+\[
+  \Phi([g][f])=(\tilde g\cdot f')(1)=n+m=\Phi[g]+\Phi[f].
+\]
+Esto dice que $\Phi$ es un homomorfismo.
+
+\medskip\noindent\textit{$\Phi$ es suprayectiva.}
+Sea $n\in\mathbb{Z}$. Se define $\tilde f\colon I\to\mathbb{R}$ por $\tilde f(s)=ns$, el camino que va de $0$ a $n$, y se proyecta al círculo: $f=\varphi\circ\tilde f\colon I\to S^1$. Este es un lazo basado en $1$ (pues $f(0)=1$ y $f(1)=e^{2\pi i n}=1$). Como el levantamiento es único, $\tilde f$ es el levantamiento de $f$ que comienza en $0$, así que $\Phi[f]=\tilde f(1)=n$.
+
+\medskip\noindent\textit{$\Phi$ es inyectiva.}
+Para esto basta ver que el núcleo es trivial. Sea $[f]\in\pi_1(S^1,1)$ con $\Phi[f]=0$. Entonces $\tilde f(1)=0$, y como $\tilde f(0)=0$, el camino $\tilde f$ es un lazo en $\mathbb{R}$ basado en $0$. Como ejercicio sencillo, $\tilde f$ es homotópico rel $\{0,1\}$ al camino constante en $0$ (por ejemplo, con la homotopía lineal). Proyectando esa homotopía a $S^1$ con $\varphi$ se obtiene una homotopía relativa a los extremos de $f$ al lazo constante en $1$. Es decir, $f$ se puede deformar rel $\{0,1\}$ al lazo constante, y por lo tanto $[f]$ es el neutro de $\pi_1(S^1,1)$. Así el núcleo es trivial y $\Phi$ es inyectiva.
+
+Como $\Phi$ es un homomorfismo biyectivo, es un isomorfismo, y esto demuestra el teorema.
+\end{proof}
+
+Este es el primer cálculo explícito de un grupo fundamental y, de manera sorprendente, no fue tan complicado. Tiene varias aplicaciones, y en los siguientes videos se verán tres de ellas.
+
+% ---- teorema-fundamental-del-algebra ----
+\clearpage
+\renewcommand{\videoid}{9Pb5F2l8Rhc}
+\unidad{1}{20}
+\phantomsection\addcontentsline{toc}{section}{1.7\quad Aplicaciones: el teorema fundamental del álgebra}
+\section*{1.7\quad Aplicaciones: el teorema fundamental del álgebra}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=9Pb5F2l8Rhc}{\guillemotleft{}Demostración del teorema fundamental del álgebra usando el grupo fundamental del círculo\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Primera aplicación del cálculo $\pi_1(S^1)\cong\mathbb{Z}$: todo polinomio complejo no constante tiene una raíz compleja.
+\normalsize
+
+\subsection*{El enunciado}
+
+En este video se demuestra el teorema fundamental del álgebra usando el hecho del video anterior de que el grupo fundamental del círculo es isomorfo a $\mathbb{Z}$ (Teorema~1.19).
+
+\begin{teo}[Teorema fundamental del álgebra]
+Todo polinomio no constante con coeficientes en $\mathbb{C}$ tiene una raíz en $\mathbb{C}$.
+\end{teo}
+
+Es decir, si $p$ es un polinomio con coeficientes complejos, existe $z_0\in\mathbb{C}$ tal que $p(z_0)=0$.
+
+\subsection*{La idea de la demostración}
+
+Se fija un polinomio
+\[
+  p(z)=z^n+a_1z^{n-1}+\cdots+a_n,\qquad n\ge 1,
+\]
+y se procede por contradicción. (\textbf{Comentario.} En el pizarrón el polinomio es mónico; esto no pierde generalidad, pues dividir un polinomio no constante entre su coeficiente principal no cambia sus raíces.)
+
+La idea es la siguiente. Sea
+\[
+  w_n\colon I\to S^1,\qquad w_n(s)=e^{2\pi i n s},
+\]
+el lazo que le da $n$ vueltas al círculo; aquí $n$ es el grado del polinomio. Se va a demostrar que $w_n$ es homotópico relativamente a los extremos al lazo constante, de modo que $w_n$ representa el elemento trivial de $\pi_1(S^1,1)$. Pero esto es una contradicción: por el video anterior, $w_n$ representa al elemento $n\in\mathbb{Z}\cong\pi_1(S^1,1)$ (su levantamiento es $s\mapsto ns$, que termina en $n$), y $n\neq 0$.
+
+Para construir la homotopía se supone que $p$ no tiene ninguna raíz en $\mathbb{C}$, y se hace en dos pasos:
+\begin{itemize}
+  \item \textbf{Paso 1.} Se construye un lazo $f_r$ en $S^1$ usando el polinomio $p$, con $r$ un parámetro, y se ve que $f_r\simeq c\ \mathrm{rel}\ \{0,1\}$, donde $c$ es el lazo constante.
+  \item \textbf{Paso 2.} Se muestra que $f_r\simeq w_n\ \mathrm{rel}\ \{0,1\}$ para $r$ suficientemente grande.
+\end{itemize}
+Con los dos pasos, $w_n\simeq f_r\simeq c$ rel $\{0,1\}$, que es la contradicción buscada.
+
+\subsection*{Paso 1: $f_r$ es homotópico al lazo constante}
+
+Como se está suponiendo que $p$ no tiene raíces, para cada $r\in\mathbb{R}$ se puede definir el lazo
+\[
+  f_r(s)=\frac{p(re^{2\pi i s})/p(r)}{\bigl|p(re^{2\pi i s})/p(r)\bigr|}.
+\]
+Está bien definido precisamente porque $p$ no se anula. Geométricamente, lo que hace es lo siguiente (figura). El polinomio transforma $\mathbb{C}$ en $\mathbb{C}$. Se toma el círculo de radio $r$; su imagen bajo $p$ es un lazo en algún lugar de $\mathbb{C}$, que no toca al origen. Se divide entre $p(r)$, que manda $p(r)$ a $1$, de modo que el lazo comienza en $1$. Finalmente se proyecta radialmente el lazo al círculo unitario, y el resultado es $f_r$, un lazo en $S^1$ basado en $1$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  % izquierda: plano complejo con el círculo de radio r
+  \draw[gray] (30,115) -- (190,115); \draw[gray] (110,35) -- (110,195);
+  \draw[very thick] (110,115) circle (70);
+  \fill[extremo] (180,115) circle (4);
+  \node at (196,134) {\small $r$};
+  \node at (50,45) {$\mathbb{C}$};
+  % flecha P
+  \draw[-{Stealth[length=7pt]}] (225,115) -- (285,115);
+  \node at (255,98) {$p$};
+  % derecha: imagen, círculo unitario y lazo proyectado
+  \draw[gray] (330,125) -- (475,125); \draw[gray] (400,100) -- (400,195);
+  \draw[thick,gray] (400,125) circle (55);
+  \draw[thick,azul] (470,85) .. controls (480,30) and (400,20) .. (360,60) .. controls (330,90) and (380,100) .. (420,95) .. controls (450,92) and (460,95) .. (470,85);
+  \fill[azul] (470,85) circle (3);
+  \node[azul] at (500,80) {\small $p(r)$};
+  \draw[very thick,red!80!black] (455,125) arc (0:-150:55);
+  \node[red!80!black] at (338,92) {\small $f_r$};
+  \node at (500,35) {$\mathbb{C}$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: construcción de $f_r$ (esquema).
+
+\medskip
+Usando esta interpretación geométrica se ve que, al aplicar la construcción con radios $r$ cada vez más pequeños, el lazo se va deformando, hasta que finalmente se obtiene el lazo constante. Es decir, $f_r\simeq c\ \mathrm{rel}\ \{0,1\}$. Con esto termina el paso 1.
+
+\medskip\noindent\textbf{Comentario.} Una manera de escribir esta deformación: como $p$ no tiene raíces (en particular $p(0)=a_n\neq 0$), la fórmula de $f_r$ tiene sentido para todo $r\ge 0$, depende continuamente de $r$ y para $r=0$ da el lazo constante en $1$; además $f_r(0)=f_r(1)=1$ para todo $r$. El video solo describe la idea.
+
+\subsection*{Paso 2: $f_r$ es homotópico a $w_n$}
+
+Este paso es más largo. Se fija $r\in\mathbb{R}$ con $r>1$ y $r>|a_1|+\cdots+|a_n|$. Entonces, para $|z|=r$ se tiene
+\[
+  |z^n|>\bigl(|a_1|+\cdots+|a_n|\bigr)|z^{n-1}|
+  \ge |a_1z^{n-1}|+\cdots+|a_n|
+  \ge |a_1z^{n-1}+\cdots+a_n|.
+\]
+(La primera desigualdad sale de $r>|a_1|+\cdots+|a_n|$ y la segunda de $r>1$ y de la desigualdad del triángulo.) De aquí se sigue que el polinomio
+\[
+  P_t(z)=z^n+t\bigl(a_1z^{n-1}+\cdots+a_n\bigr),\qquad 0\le t\le 1,
+\]
+que depende del parámetro $t$, no tiene raíces en el círculo $|z|=r$: el segundo término es demasiado pequeño para contrarrestar a $z^n$, y por eso $P_t$ no se puede anular allí para ningún $t\in[0,1]$.
+
+Ahora sí se puede definir la homotopía de $f_r$ a $w_n$:
+\[
+  f_{r,t}(s)=\frac{P_t(re^{2\pi i s})/P_t(r)}{\bigl|P_t(re^{2\pi i s})/P_t(r)\bigr|}.
+\]
+\textbf{Comentario.} En el pizarrón el denominador es $p(r)$, en vez de $P_t(r)$. Aquí se escribe $P_t(r)$, que es el que hace que $f_{r,t}(0)=f_{r,t}(1)=1$ para todo $t$ (homotopía relativa a los extremos) y que $f_{r,0}=w_n$.
+
+Se puede verificar a mano que $f_{r,0}=w_n$ y que $f_{r,1}=f_r$: en efecto, $P_0(z)=z^n$, así que $f_{r,0}(s)=r^ne^{2\pi i n s}/r^n=e^{2\pi i n s}$ (de módulo $1$), y $P_1=p$. Entonces, al variar $t$ de $0$ a $1$, se tiene una homotopía que conecta $f_r$ con $w_n$.
+
+\subsection*{Conclusión}
+
+Por el paso 1, $f_r\simeq c$ rel $\{0,1\}$, y por el paso 2, $f_r\simeq w_n$ rel $\{0,1\}$. Entonces $w_n\simeq c$ rel $\{0,1\}$, así que $[w_n]$ es el neutro de $\pi_1(S^1,1)$. Pero por el Teorema~1.19, $[w_n]$ corresponde al entero $n\neq 0$. Esta contradicción demuestra que $p$ sí tiene una raíz en $\mathbb{C}$.
+
+\begin{erratas}
+  \errata{475}{7:55}{En la homotopía $f_{r,t}$ el denominador debe ser $P_t(r)$ y no $p(r)$: con $p(r)$ fijo, $f_{r,0}$ es $w_n$ multiplicado por la constante unitaria $|p(r)|/p(r)$, que en general no es $1$, y la homotopía no fija el punto $1$. Además, donde se escribe $f_{r,1}=w_n$ debe decir $f_{r,1}=f_r$.}
+\end{erratas}
+
+% ---- teorema-del-punto-fijo-de-brouwer ----
+\clearpage
+\renewcommand{\videoid}{Ba1E9TC3dKA}
+\unidad{1}{21}
+\phantomsection\addcontentsline{toc}{section}{1.8\quad Aplicaciones: el teorema del punto fijo de Brouwer en dimensión 2}
+\section*{1.8\quad Aplicaciones: el teorema del punto fijo de Brouwer en dimensión 2}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=Ba1E9TC3dKA}{\guillemotleft{}El teorema del punto fijo de Brouwer en dimensión 2\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Segunda aplicación del cálculo $\pi_1(S^1)\cong\mathbb{Z}$: toda función continua del disco en sí mismo tiene un punto fijo.
+\normalsize
+
+\subsection*{Notación y enunciado}
+
+Se denota por $D^n$ el disco unitario en $\mathbb{R}^n$,
+\[
+  D^n=\{x\in\mathbb{R}^n\mid \|x\|\le 1\},
+\]
+es decir, los puntos de norma menor o igual que $1$. Como es estándar, su frontera es la esfera de dimensión $n-1$: $\partial D^n=S^{n-1}$.
+
+\begin{teo}[Teorema del punto fijo de Brouwer en dimensión 2]
+Toda función continua $h\colon D^2\to D^2$ tiene un punto fijo, es decir, existe $x\in D^2$ tal que $h(x)=x$.
+\end{teo}
+
+\noindent\textbf{Comentario.} El video señala que si se cambia $2$ por $n$ el enunciado sigue siendo cierto, pero su demostración requiere otro tipo de invariante; aquí solo se usa el grupo fundamental del círculo, que alcanza para dimensión $2$. Se espera demostrar el caso general en un video posterior.
+
+\subsection*{La demostración}
+
+La demostración es muy geométrica y es por contradicción. Supongamos que $h$ no tiene ningún punto fijo, es decir, $h(x)\neq x$ para todo $x\in D^2$.
+
+\medskip\noindent\textit{La función $r\colon D^2\to S^1$.}
+Se define una función del disco en su frontera como sigue. Dado $x\in D^2$, como $h(x)\neq x$ tiene sentido hablar de la recta que comienza en $h(x)$ y pasa por $x$; se sigue derecho y en algún momento choca contra la frontera de $D^2$, que es el círculo $S^1$. Ese punto de la frontera es, por definición, $r(x)$: se proyecta $x$ a la frontera usando la recta que parte de $h(x)$ y pasa por $x$ (figura).
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  \draw[very thick,azul] (240,150) circle (120);
+  \draw[thick,extremo] (272.0,82.0) -- (123.1,177.1);
+  \draw[thick,extremo] (302.1,126.9) -- (354.1,112.9);
+  \fill (272.0,82.0) circle (3.5); \fill (200.0,128.0) circle (3.5);
+  \fill[extremo] (123.1,177.1) circle (4); \fill[azul] (354.1,112.9) circle (4); \fill (302.1,126.9) circle (3.5);
+  \node at (298.0,74.0) {\small $h(x)$};
+  \node at (204.0,144.0) {\small $x$};
+  \node[extremo] at (140.1,200.1) {\small $r(x)$};
+  \node[azul] at (400.1,104.9) {\small $y=r(y)$};
+  \node at (298.1,144.9) {\small $h(y)$};
+  \node[azul] at (400,60) {$S^1$};
+  \node at (240,150) {\small $D^2$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: construcción de $r(x)$ y observación de que $r(y)=y$ para $y\in S^1$.
+
+Hay dos observaciones sobre $r$:
+\begin{enumerate}
+  \item \emph{$r$ es continua.} Si se toman puntos cercanos a $x$, sus imágenes bajo $h$ son cercanas a $h(x)$ (pues $h$ es continua), y al proyectarlos a la frontera con las rectas correspondientes se obtienen puntos cercanos; es un asunto de topología básica. Una manera de verlo con todo detalle es escribir una fórmula para $r$, lo cual el video no hace y propone como un bonito ejercicio.
+  \item \emph{$r|_{S^1}=\mathrm{Id}_{S^1}$.} Si $y\in S^1$, para formar $r(y)$ se comienza en $h(y)$, se recorre la recta hasta llegar a $y$, que ya está en la frontera; por lo tanto $r(y)=y$.
+\end{enumerate}
+
+\begin{defn}[retracción]
+Una función continua $r\colon D^2\to S^1$ con $r|_{S^1}=\mathrm{Id}_{S^1}$ se llama una \emph{retracción} de $D^2$ en $S^1$.
+\end{defn}
+
+\noindent\textbf{Comentario.} El video dice que esto es pura notación, para darle un nombre. Se numera como definición para facilitar las referencias.
+
+\medskip\noindent\textit{La contradicción.}
+Con esta retracción se llega a una contradicción: se toma un lazo cualquiera en $S^1$ y se ve que se puede deformar al lazo constante, lo cual es una contradicción porque entonces $\pi_1(S^1)$ sería trivial, y ya se demostró (Teorema~1.19) que $\pi_1(S^1)\cong\mathbb{Z}$ es cíclico infinito, en particular no trivial.
+
+Sea $f_0$ un lazo en $S^1$, basado en un punto $x_0\in S^1$. Se puede considerar también como un lazo en $D^2$, pues $S^1\subset D^2$. En $D^2$ el lazo $f_0$ se puede contraer al lazo constante: el lazo $f_0$ puede dar muchas vueltas, pero se va empujando hasta el centro del disco, y eso da una homotopía $f_t$, $t\in I$, de $f_0$ a un lazo constante en $D^2$.
+
+\medskip\noindent\textbf{Comentario.} En el video el lazo se empuja radialmente al centro (el lazo constante en $0$), como en el dibujo del pizarrón. Si se quiere que la homotopía sea relativa a los extremos, como exige la definición de $\pi_1$, hay que contraerlo al lazo constante en el punto base: por ejemplo $f_t(s)=(1-t)f_0(s)+t\,x_0$, que está en $D^2$ por convexidad y deja fijo $f_t(0)=f_t(1)=x_0$. Así se escribe aquí.
+
+\medskip
+Ahora cada una de las etapas de esta contracción se empuja a $S^1$ con la retracción $r$: se toma la composición $r\circ f_t$ para cada $t\in I$. Esta es una homotopía de $f_0$ al lazo constante, porque $r$ es la identidad en $S^1$, y por lo tanto $r\circ f_0=f_0$. Así, $f_0$ se puede deformar (relativamente a los extremos) al lazo constante en $S^1$, es decir, $[f_0]$ es el neutro de $\pi_1(S^1,x_0)$.
+
+Como $f_0$ era un lazo cualquiera, esto dice que $\pi_1(S^1,x_0)$ es trivial, lo cual contradice el Teorema~1.19. Por lo tanto $h$ tiene un punto fijo, y esto termina la demostración.
+
+\begin{erratas}
+  \errata{308}{5:08}{La contracción de $f_0$ en $D^2$ se hace radialmente hasta el centro, es decir, a un lazo constante en $0$; pero esa homotopía mueve los extremos del lazo, así que $r\circ f_t$ no es una homotopía relativa a los extremos, y para concluir que $[f_0]$ es trivial en $\pi_1(S^1)$ se necesita que lo sea. Basta contraer al lazo constante en el punto base, por ejemplo con $f_t(s)=(1-t)f_0(s)+t\,x_0$.}
+\end{erratas}
+
+% ---- teorema-de-borsuk-ulam ----
+\clearpage
+\renewcommand{\videoid}{HlZCNLpj8qw}
+\unidad{1}{23}
+\phantomsection\addcontentsline{toc}{section}{1.9\quad Aplicaciones: el teorema de Borsuk--Ulam en dimensión 2}
+\section*{1.9\quad Aplicaciones: el teorema de Borsuk--Ulam en dimensión 2}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=HlZCNLpj8qw}{\guillemotleft{}El teorema de Borsuk--Ulam en dimensión 2\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Tercera aplicación del cálculo $\pi_1(S^1)\cong\mathbb{Z}$: para toda función continua de la esfera $S^2$ en el plano hay dos puntos antípodas con la misma imagen.
+\normalsize
+
+\subsection*{Enunciado}
+
+\begin{teo}[Teorema de Borsuk--Ulam en dimensión 2]
+Para toda función continua $f\colon S^2\to\mathbb{R}^2$ existe $x\in S^2$ tal que $f(x)=f(-x)$. Es decir, existe un par de puntos antípodas de $S^2$ con exactamente la misma imagen bajo $f$.
+\end{teo}
+
+El enunciado no es nada obvio. Un ejemplo muy rápido de cómo aplicarlo: se piensa que la Tierra es una esfera y que a cada punto se le asocian su temperatura y su presión atmosférica; uno puede convencerse de que esto es una función continua con valores en $\mathbb{R}^2$. El teorema dice entonces que siempre hay dos puntos antípodas del planeta que tienen la misma temperatura y la misma presión atmosférica, lo cual es sorprendente (bajo el supuesto, claro, de que la Tierra no es plana).
+
+\subsection*{La demostración}
+
+\begin{proof}
+La demostración es por contradicción. Supongamos que existe $f\colon S^2\to\mathbb{R}^2$ continua tal que $f(x)\neq f(-x)$ para todo $x\in S^2$, es decir, dos puntos antípodas cualesquiera tienen imágenes distintas.
+
+\medskip\noindent\textit{La función $g\colon S^2\to S^1$.}
+Bajo esta suposición se define
+\[
+  g(x)=\frac{f(x)-f(-x)}{\lVert f(x)-f(-x)\rVert}.
+\]
+Está bien definida porque el denominador nunca se anula, y se divide entre la norma del numerador para que $g$ caiga en $S^1$. Además $g$ es continua.
+
+\medskip\noindent\textit{La idea.}
+Se define un lazo $h$ en $S^1$ que, al mismo tiempo, será contraíble y no contraíble; esa es la contradicción. Falta entonces definir el lazo $h$ y demostrar las dos cosas.
+
+\medskip\noindent\textit{El lazo $h$.}
+Primero se define un lazo $\eta$ en $S^2$ que da una vuelta al ecuador (figura):
+\[
+  \eta(s)=(\cos 2\pi s,\ \sin 2\pi s,\ 0),\qquad s\in I.
+\]
+(La fórmula no es lo importante; sirve para tener claro cómo está definido $\eta$.) El lazo $h$ es el que se obtiene empujando $\eta$ a $S^1$ con $g$:
+\[
+  h=g\circ\eta\colon I\to S^1.
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  \draw[thick] (240,150) circle (110);
+  \draw[thick,azul,dashed] (130.0,150.0) -- (130.2,148.4) -- (130.6,146.9) -- (131.4,145.3) -- (132.4,143.8) -- (133.7,142.2) -- (135.4,140.7) -- (137.3,139.2) -- (139.5,137.8) -- (142.0,136.4) -- (144.7,135.0) -- (147.7,133.7) -- (151.0,132.4) -- (154.5,131.1) -- (158.3,129.9) -- (162.2,128.8) -- (166.4,127.7) -- (170.8,126.7) -- (175.3,125.7) -- (180.1,124.8) -- (185.0,124.0) -- (190.1,123.3) -- (195.3,122.6) -- (200.6,122.0) -- (206.0,121.5) -- (211.5,121.0) -- (217.1,120.7) -- (222.8,120.4) -- (228.5,120.2) -- (234.2,120.0) -- (240.0,120.0) -- (245.8,120.0) -- (251.5,120.2) -- (257.2,120.4) -- (262.9,120.7) -- (268.5,121.0) -- (274.0,121.5) -- (279.4,122.0) -- (284.7,122.6) -- (289.9,123.3) -- (295.0,124.0) -- (299.9,124.8) -- (304.7,125.7) -- (309.2,126.7) -- (313.6,127.7) -- (317.8,128.8) -- (321.7,129.9) -- (325.5,131.1) -- (329.0,132.4) -- (332.3,133.7) -- (335.3,135.0) -- (338.0,136.4) -- (340.5,137.8) -- (342.7,139.2) -- (344.6,140.7) -- (346.3,142.2) -- (347.6,143.8) -- (348.6,145.3) -- (349.4,146.9) -- (349.8,148.4) -- (350.0,150.0);
+  \draw[very thick,azul] (350.0,150.0) -- (349.8,151.6) -- (349.4,153.1) -- (348.6,154.7) -- (347.6,156.2) -- (346.3,157.8) -- (344.6,159.3) -- (342.7,160.8) -- (340.5,162.2) -- (338.0,163.6) -- (335.3,165.0) -- (332.3,166.3) -- (329.0,167.6) -- (325.5,168.9) -- (321.7,170.1) -- (317.8,171.2) -- (313.6,172.3) -- (309.2,173.3) -- (304.7,174.3) -- (299.9,175.2) -- (295.0,176.0) -- (289.9,176.7) -- (284.7,177.4) -- (279.4,178.0) -- (274.0,178.5) -- (268.5,179.0) -- (262.9,179.3) -- (257.2,179.6) -- (251.5,179.8) -- (245.8,180.0) -- (240.0,180.0) -- (234.2,180.0) -- (228.5,179.8) -- (222.8,179.6) -- (217.1,179.3) -- (211.5,179.0) -- (206.0,178.5) -- (200.6,178.0) -- (195.3,177.4) -- (190.1,176.7) -- (185.0,176.0) -- (180.1,175.2) -- (175.3,174.3) -- (170.8,173.3) -- (166.4,172.3) -- (162.2,171.2) -- (158.3,170.1) -- (154.5,168.9) -- (151.0,167.6) -- (147.7,166.3) -- (144.7,165.0) -- (142.0,163.6) -- (139.5,162.2) -- (137.3,160.8) -- (135.4,159.3) -- (133.7,157.8) -- (132.4,156.2) -- (131.4,154.7) -- (130.6,153.1) -- (130.2,151.6) -- (130.0,150.0);
+  \draw[thick,extremo] (310.7,173.0) -- (169.3,127.0);
+  \fill[extremo] (310.7,173.0) circle (4); \fill[extremo] (169.3,127.0) circle (4);
+  \fill (240.0,40.0) circle (3.5);
+  \node[extremo] at (318.7,197.0) {\small $\eta(s)$};
+  \node[extremo] at (183.3,103.0) {\small $\eta(s+\tfrac12)$};
+  \node at (240.0,22.0) {\small polo norte};
+  \node[azul] at (390,160) {\small $\eta$};
+  \node at (90,90) {$S^2$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: el lazo $\eta$ (el ecuador de $S^2$) y dos puntos antípodas $\eta(s)$ y $\eta(s+\tfrac12)$.
+
+\medskip\noindent\textbf{Primera parte: $h$ no es contraíble.}
+Primero se observa que
+\[
+  g(-x)=-g(x)\qquad\text{para todo }x\in S^2,
+\]
+lo cual se ve de inmediato de la fórmula de $g$: al cambiar $x$ por $-x$ se cambia el signo del numerador y el denominador no cambia. Esta observación dice que $g$ manda puntos antípodas de $S^2$ en puntos antípodas de $S^1$.
+
+Como $\eta(s)$ y $\eta(s+\tfrac12)$ son puntos antípodas (figura) y $h=g\circ\eta$, se obtiene
+\begin{equation}\label{eq:antipoda}
+  h\bigl(s+\tfrac12\bigr)=-h(s)\qquad\text{para todo }s\in\bigl[0,\tfrac12\bigr].
+\end{equation}
+Esta ecuación solo tiene sentido para esos valores de $s$, pues son los únicos para los que $s+\tfrac12$ sigue en el intervalo $I$.
+
+Como al calcular $\pi_1(S^1)$, el lazo $h$ en $S^1$ se levanta a un camino $\tilde h\colon I\to\mathbb{R}$ con $\tilde h(0)=0$ y $\varphi\circ\tilde h=h$, donde $\varphi(x)=e^{2\pi i x}$ es la proyección cubriente (la espiral). La ecuación~\eqref{eq:antipoda} implica que
+\begin{equation}\label{eq:q}
+  \tilde h\bigl(s+\tfrac12\bigr)=\tilde h(s)+\frac{q}{2}\qquad\text{con }q\text{ un entero impar,}
+\end{equation}
+donde, en principio, $q$ depende de $s$. En efecto, si se toma una preimagen de $h(s)$ y una preimagen de $h(s+\tfrac12)=-h(s)$ bajo $\varphi$, estas difieren por $\tfrac12$ módulo un entero, y es de esa diferencia entera de donde sale $q$: para pasar de una preimagen a la otra hay que avanzar una cantidad entera y en algún momento dar un brinquito de $\tfrac12$. (Convencerse de esto con la imagen de la espiral es un buen ejercicio.)
+
+\noindent\textbf{Comentario.} Como en el cálculo de $\pi_1(S^1)$, se toma el levantamiento con punto inicial $0$, lo cual supone $h(0)=1$. Si no fuera así, se puede componer $g$ con una rotación $\rho$ de $S^1$ que mande $h(0)$ a $1$; como $\rho(-z)=-\rho(z)$, la propiedad $g(-x)=-g(x)$ se conserva y nada de lo anterior cambia.
+
+\medskip
+\textit{$q$ no depende de $s$.} De la ecuación~\eqref{eq:q} se puede despejar $q=2\bigl(\tilde h(s+\tfrac12)-\tilde h(s)\bigr)$, que es una función continua de $s\in[0,\tfrac12]$ (pues $\tilde h$ lo es). Como $q$ toma valores enteros y $[0,\tfrac12]$ es conexo, $q$ es constante por continuidad. (También es un buen ejercicio.)
+
+\medskip
+\textit{Cálculo de $\tilde h(1)$.} Se evalúa la ecuación~\eqref{eq:q} en $s=0$ y en $s=\tfrac12$:
+\[
+  \tilde h\bigl(\tfrac12\bigr)=\tilde h(0)+\frac q2,\qquad
+  \tilde h(1)=\tilde h\bigl(\tfrac12\bigr)+\frac q2 .
+\]
+Sustituyendo la primera en la segunda se obtiene $\tilde h(1)=\tilde h(0)+q=q$. Es decir, el levantamiento de $h$ empieza en $0$ y termina en $q$, de modo que $h$ es homotópico (relativamente a los extremos) al lazo en $S^1$ que da $q$ vueltas, y por el Teorema~1.19 su clase en $\pi_1(S^1)\cong\mathbb{Z}$ es $[h]=q$. Como $q$ es impar, $q\neq 0$; por lo tanto $h$ \emph{no es homotópico al lazo constante}. Esto demuestra la primera afirmación.
+
+\medskip\noindent\textbf{Segunda parte: $h$ sí es contraíble.}
+Ahora se demuestra que $h$ también se puede contraer al lazo constante. Recuérdese que $h$ se obtiene de dar una vuelta al ecuador con $\eta$ y empujar con $g$. El lazo $\eta$ se puede ir contrayendo al polo norte de $S^2$: se empuja hacia el polo norte (por los paralelos) y eventualmente se llega al lazo constante en el polo norte. Si cada uno de los lazos de esta deformación se empuja a $S^1$ con $g$, se obtiene una deformación de $h$ al lazo constante.
+
+\medskip\noindent\textbf{Comentario.} Como en la demostración del teorema de Brouwer, esta homotopía deforma $\eta$ al lazo constante en el polo norte, y al hacerlo \emph{mueve el punto base}: los extremos de $\eta_t$ recorren un meridiano desde $\eta(0)=(1,0,0)$ hasta el polo norte. Entonces $g\circ\eta_t$ es una homotopía libre de $h$ a un lazo constante, no relativa a los extremos. Esto basta: si $c(t)=g(\eta_t(0))$ es el camino que recorre el punto base, una homotopía libre de lazos da $[h]=\beta_c([k])$, donde $k$ es el lazo constante final y $\beta_c$ es el isomorfismo de cambio de punto base (Definición~1.13, Teorema~1.12), y como $[k]$ es el neutro, también lo es $[h]$. Así se completa la segunda afirmación.
+
+\medskip\noindent\textit{La contradicción.}
+Hemos demostrado que $h$ es no contraíble (primera parte) y contraíble (segunda parte), lo cual es una contradicción. Por lo tanto, no puede existir una $f$ con $f(x)\neq f(-x)$ para todo $x$: existe $x\in S^2$ con $f(x)=f(-x)$, y esto demuestra el teorema.
+\end{proof}
+
+\begin{erratas}
+  \errata{643}{10:43}{Se contrae $\eta$ al polo norte y se concluye que $h$ es homotópico al lazo constante; pero esa homotopía mueve los extremos del lazo, así que no es relativa a los extremos y no basta para contradecir $[h]=q\neq 0$ en $\pi_1(S^1)$. Basta observar que una homotopía libre de $h$ a un lazo constante da $[h]=\beta_c([k])$, que es el neutro (cambio de punto base).}
+\end{erratas}
+
+% ---- el-grupo-fundamental-de-un-producto ----
+\clearpage
+\renewcommand{\videoid}{lvDPAcjvnvE}
+\unidad{1}{24}
+\phantomsection\addcontentsline{toc}{section}{1.10\quad El grupo fundamental de un producto}
+\section*{1.10\quad El grupo fundamental de un producto}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=lvDPAcjvnvE}{\guillemotleft{}El grupo fundamental de un producto\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). El grupo fundamental de un producto de espacios es el producto de los grupos fundamentales; como ejemplo, se calcula el grupo fundamental del $n$-toro.
+\normalsize
+
+\subsection*{Enunciado}
+
+En este video se calcula el grupo fundamental de un producto de espacios topológicos.
+
+\begin{teo}\label{teo:producto}
+Sean $X$ y $Y$ espacios topológicos, $x_0\in X$ y $y_0\in Y$. Entonces
+\[
+  \pi_1\bigl(X\times Y,(x_0,y_0)\bigr)\cong\pi_1(X,x_0)\times\pi_1(Y,y_0).
+\]
+\end{teo}
+
+Es decir, el grupo fundamental del producto, respecto del punto base $(x_0,y_0)$, es isomorfo al producto de los grupos fundamentales: primero el de $X$ respecto de $x_0$ y luego el de $Y$ respecto de $y_0$. Así, el grupo fundamental se comporta bien con los productos de espacios topológicos.
+
+\subsection*{La demostración}
+
+Una primera observación: cuando se habla de un producto, por ejemplo de $X\times Y$, se piensa que tiene la topología de espacio producto, como en el curso básico de topología. Se usarán además un par de propiedades que usualmente no se ven en un primer curso de topología; no se demuestran aquí, se dan por hechas.
+
+\begin{proof}
+Se comienza por recordar que hay una biyección entre los siguientes dos conjuntos. Si $Z$ es un espacio topológico, se consideran todas las funciones (continuas) de $Z$ al producto $X\times Y$; este conjunto está en biyección con el de las parejas de funciones $(g,h)$ tales que $g$ va de $Z$ a $X$ y $h$ va de $Z$ a $Y$:
+\[
+  \{\,f\colon Z\to X\times Y\,\}\ \longleftrightarrow\ \{\,(g,h) : g\colon Z\to X,\ h\colon Z\to Y\,\}.
+\]
+Esta biyección se puede dar de manera muy explícita. La flecha de ida consiste en descomponer $f$ en sus componentes: $f(z)=(g(z),h(z))$, con $g(z)\in X$ y $h(z)\in Y$ (así es como se trabaja con un producto). La flecha de regreso consiste en tomar el producto de las funciones $g$ y $h$, es decir, formar la función $z\mapsto(g(z),h(z))$, cuyas componentes son $g$ y $h$.
+
+En particular, tomando $Z=I$, se tiene una biyección entre el conjunto de lazos en $X\times Y$ basados en $(x_0,y_0)$ y el de las parejas $(g,h)$ donde $g$ es un lazo en $X$ basado en $x_0$ y $h$ es un lazo en $Y$ basado en $y_0$:
+\[
+  \{\,f\colon I\to X\times Y : f(0)=f(1)=(x_0,y_0)\,\}\ \longleftrightarrow\
+  \left\{\,(g,h) :
+  \begin{array}{ll}
+    g\colon I\to X, & g(0)=g(1)=x_0\\
+    h\colon I\to Y, & h(0)=h(1)=y_0
+  \end{array}\right\}.
+\]
+
+Además, usando de nuevo la observación inicial, se puede verificar fácilmente que esta biyección respeta la relación de equivalencia que viene de la homotopía de lazos relativa a los extremos, $\operatorname{rel}\{0,1\}$. Lo que se obtiene en automático es una biyección entre los grupos fundamentales
+\[
+  \pi_1\bigl(X\times Y,(x_0,y_0)\bigr)\longrightarrow\pi_1(X,x_0)\times\pi_1(Y,y_0),\qquad [f]\longmapsto([g],[h]).
+\]
+
+Para finalizar la demostración hay que observar que esta biyección es, en efecto, un isomorfismo; como ya es biyección, falta ver que es un homomorfismo.
+
+\medskip\noindent\textbf{Ejercicio.} Nuestra biyección es un homomorfismo. (Sugerencia del video: si se concatenan dos lazos en $X\times Y$, la descomposición en componentes de la concatenación es la concatenación de las componentes de los lazos originales.)
+
+\medskip\noindent Con esto termina la demostración.
+\end{proof}
+
+\subsection*{Ejemplo: el grupo fundamental del $n$-toro}
+
+El \emph{$n$-toro} se define como el producto
+\[
+  T^n=\underbrace{S^1\times S^1\times\cdots\times S^1}_{n\text{ veces}}.
+\]
+Por ejemplo, el $2$-toro $T^2=S^1\times S^1$ es el toro usual, la superficie de una dona. El $n$-toro tiene como grupo fundamental el producto de los grupos fundamentales de $S^1$ consigo mismo $n$ veces:
+\[
+  \pi_1(T^n)=\pi_1(S^1)\times\cdots\times\pi_1(S^1)=\mathbb{Z}\times\cdots\times\mathbb{Z}=\mathbb{Z}^n.
+\]
+Esto se demuestra con el Teorema~\ref{teo:producto} y una inducción muy sencilla, junto con $\pi_1(S^1)\cong\mathbb{Z}$ (Teorema~1.19). Así, el grupo fundamental del $n$-toro es el grupo abeliano libre en $n$ generadores. Aparte del círculo, este es el segundo ejemplo de un espacio al que se le calcula su grupo fundamental de manera muy explícita.
+
+% ---- homomorfismos-inducidos ----
+\clearpage
+\renewcommand{\videoid}{jBuvlWhNWkg}
+\unidad{1}{25}
+\phantomsection\addcontentsline{toc}{section}{1.11\quad Homomorfismos inducidos}
+\section*{1.11\quad Homomorfismos inducidos}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=jBuvlWhNWkg}{\guillemotleft{}Homomorfismos inducidos\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Una función continua que preserva puntos base induce un homomorfismo entre los grupos fundamentales, y esta asignación respeta composiciones e identidades.
+\normalsize
+
+\subsection*{Notación y enunciado}
+
+Sea $f\colon X\to Y$ una función continua entre espacios topológicos, y sean $x_0\in X$ y $y_0\in Y$ puntos base con $f(x_0)=y_0$. Para ahorrar notación, en ese caso se escribe
+\[
+  f\colon (X,x_0)\to(Y,y_0),
+\]
+es decir, $f$ va de la pareja $X$ con su punto marcado $x_0$ a la pareja $Y$ con su punto marcado $y_0$.
+
+\begin{teo}\label{teo:inducido}
+Si $f\colon (X,x_0)\to(Y,y_0)$, entonces $f$ induce un homomorfismo
+\[
+  f_*\colon \pi_1(X,x_0)\to\pi_1(Y,y_0).
+\]
+Además:
+\begin{enumerate}
+  \item si $g\colon (Y,y_0)\to(Z,z_0)$ es continua, entonces $(g\circ f)_*=g_*\circ f_*$;
+  \item $(\mathrm{id}_X)_*=\mathrm{id}_{\pi_1(X,x_0)}$.
+\end{enumerate}
+\end{teo}
+
+\subsection*{La demostración}
+
+\subsection*{La función inducida}
+
+Primero se ve cómo se define la función inducida, que es fácil. Un elemento $[\gamma]\in\pi_1(X,x_0)$ es la clase de un lazo $\gamma\colon I\to X$ basado en $x_0$. Se puede componer con $f$: la composición $f\circ\gamma\colon I\to Y$ es un lazo basado en $y_0$ (pues $f(x_0)=y_0$). En el dibujo, el lazo $\gamma$ en $X$ se \emph{empuja} con $f$ y se obtiene el lazo $f\circ\gamma$ en $Y$: primero se aplica $\gamma$ y luego $f$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.021cm,y=-0.021cm,line cap=round]
+  \draw[thick] (130,110) ellipse (105 and 90);
+  \draw[thick] (490,110) ellipse (105 and 90);
+  \draw[very thick] (130,165) .. controls (50,165) and (55,55) .. (130,70) .. controls (205,55) and (210,165) .. (130,165);
+  \draw[very thick,azul] (490,165) .. controls (410,155) and (425,50) .. (500,62) .. controls (570,80) and (565,175) .. (490,165);
+  \draw[->,thick] (250,110) -- (370,110);
+  \fill[extremo] (130,165) circle (4); \fill[extremo] (490,165) circle (4);
+  \node at (130,188) {\small $x_0$};
+  \node[extremo] at (490,188) {\small $y_0$};
+  \node at (130,112) {\small $\gamma$};
+  \node[azul] at (490,112) {\small $f\circ\gamma$};
+  \node at (310,92) {\small $f$};
+  \node at (30,30) {$X$}; \node at (590,30) {$Y$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: el lazo $\gamma$ en $X$ y el lazo empujado $f\circ\gamma$ en $Y$.
+
+Se define entonces
+\[
+  f_*\colon\pi_1(X,x_0)\to\pi_1(Y,y_0),\qquad f_*[\gamma]=[f\circ\gamma].
+\]
+Hay que verificar dos cosas: que $f_*$ está bien definida (pues $\pi_1$ es un conjunto de clases de equivalencia) y que es un homomorfismo de grupos.
+
+\subsection*{$f_*$ está bien definida}
+
+Sean $\gamma$ y $\gamma'$ lazos en $X$ basados en $x_0$ que son homotópicos relativos a los extremos; hay que ver que $f\circ\gamma$ y $f\circ\gamma'$ también lo son. Si $H\colon I\times I\to X$ es una homotopía relativa a los extremos entre $\gamma$ y $\gamma'$, lo más natural es considerar la composición
+\[
+  f\circ H\colon I\times I\to Y,
+\]
+y es un ejercicio muy sencillo verificar que es una homotopía relativa a los extremos entre los lazos empujados $f\circ\gamma$ y $f\circ\gamma'$. Esto demuestra que $f_*$ está bien definida: dos representantes de la misma clase en $\pi_1(X,x_0)$ dan la misma clase en $\pi_1(Y,y_0)$.
+
+\subsection*{$f_*$ es un homomorfismo}
+
+Hay que ver que $f_*[\gamma\cdot\beta]=f_*[\gamma]\cdot f_*[\beta]$, donde $\gamma\cdot\beta$ es el lazo que resulta de concatenar: primero se recorre $\gamma$ y luego $\beta$. Basta ver que empujar el concatenado es concatenar los empujados:
+\[
+  f\circ(\gamma\cdot\beta)=(f\circ\gamma)\cdot(f\circ\beta).
+\]
+En el dibujo es bastante claro: al empujar $\gamma$ con $f$ se obtiene $f\circ\gamma$, al empujar $\beta$ se obtiene $f\circ\beta$, y al empujar el concatenado se obtiene el concatenado de las imágenes de los lazos empujados. Lo único que restaría es escribir bien las parametrizaciones de la concatenación y de la imagen del concatenado, lo cual es un ejercicio muy sencillo.
+
+\subsection*{La parte 2: la identidad}
+
+Esta parte es muy sencilla. Un lazo $\gamma$ en $X$ empujado con la identidad es el mismo lazo, de modo que $(\mathrm{id}_X)_*[\gamma]=[\gamma]$ y no hay nada que demostrar.
+
+\subsection*{La parte 1: composiciones}
+
+Sean $f\colon(X,x_0)\to(Y,y_0)$ y $g\colon(Y,y_0)\to(Z,z_0)$, y la composición $g\circ f\colon (X,x_0)\to(Z,z_0)$. Sea $\gamma$ un lazo en $X$ basado en $x_0$. Para calcular $g_*\bigl(f_*[\gamma]\bigr)$ se empuja primero $\gamma$ con $f$ y luego el resultado con $g$, lo cual da el lazo $g\circ(f\circ\gamma)$. Como la composición de funciones es asociativa, esto es lo mismo que empujar $\gamma$ directamente con la composición:
+\[
+  g\circ(f\circ\gamma)=(g\circ f)\circ\gamma.
+\]
+Por lo tanto $(g\circ f)_*[\gamma]=g_*\bigl(f_*[\gamma]\bigr)$, es decir, $(g\circ f)_*=g_*\circ f_*$. Con esto termina la demostración del teorema. \qed
+
+\subsection*{Lenguaje de categorías}
+
+El teorema dice que las funciones inducidas se comportan a las mil maravillas: abren composiciones y la identidad va a la identidad. En el lenguaje de categorías, esto dice que el grupo fundamental es un \emph{funtor} de la categoría de espacios topológicos con puntos base a la categoría de grupos. Por ahora no se habla más de categorías; es solo una observación para quien sepa qué significa. Es un funtor de una categoría topológica a una categoría algebraica, y esto ya comienza a mostrar el espíritu de la topología algebraica: traducir problemas del mundo topológico al algebraico, es decir, al grupo fundamental. Lo que se hizo en los videos anteriores muestra que esto tiene aplicaciones directas a la topología y ayuda a entender más fenómenos topológicos.
+
+% ---- el-grupo-fundamental-de-la-n-esfera ----
+\clearpage
+\renewcommand{\videoid}{y8YsZ3qrOZ4}
+\unidad{1}{26}
+\phantomsection\addcontentsline{toc}{section}{1.12\quad El grupo fundamental de la $n$-esfera}
+\section*{1.12\quad El grupo fundamental de la $n$-esfera}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=y8YsZ3qrOZ4}{\guillemotleft{}El grupo fundamental de la $n$-esfera\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se demuestra que el grupo fundamental de la $n$-esfera es trivial si $n\geq 2$, con ayuda de un lema técnico sobre lazos en una unión de abiertos arco-conexos.
+\normalsize
+
+\subsection*{Enunciado}
+
+Se estudian los grupos fundamentales de las esferas $S^n$ de dimensión $n\geq 1$. Ya se sabe que $\pi_1(S^1)\cong\mathbb{Z}$ (Teorema~1.19). Además, cualquier esfera de dimensión al menos $1$ es conexa (por caminos), de modo que su grupo fundamental no depende del punto base y no se hablará de los puntos base. El objetivo de este video es demostrar lo siguiente.
+
+\begin{prop}\label{prop:esfera}
+$\pi_1(S^n)=0$ si $n\geq 2$; es decir, el grupo fundamental de la $n$-esfera es el grupo trivial (el grupo con un solo elemento).
+\end{prop}
+
+Para demostrarlo, primero se demuestra un lema técnico que también será útil más adelante.
+
+\begin{lema}\label{lema:descomposicion}
+Sea $X=\bigcup_{\alpha\in I}A_\alpha$ tal que
+\begin{itemize}
+  \item cada $A_\alpha$ es arco-conexo y cada $A_\alpha$ es abierto;
+  \item $x_0\in A_\alpha$ para todo $\alpha\in I$;
+  \item $A_\alpha\cap A_\beta$ es arco-conexo para todos $\alpha,\beta\in I$.
+\end{itemize}
+Entonces todo lazo en $X$ (basado en $x_0$) es homotópico a un producto de lazos tales que cada uno de esos lazos está contenido en alguno de los $A_\alpha$.
+\end{lema}
+
+Que $A_\alpha$ sea arco-conexo significa que dos puntos cualesquiera de $A_\alpha$ se pueden conectar por un camino en $A_\alpha$; es decir, dados dos puntos de $A_\alpha$ existe un camino en $A_\alpha$ que comienza en el primero y termina en el segundo. Aquí $x_0$ es un punto base cualquiera, que desde ahora se mantiene fijo.
+
+\subsection*{Demostración del lema}
+
+Esquemáticamente, el espacio $X$ es la unión de tres abiertos $A_\alpha$, $A_\beta$, $A_\gamma$ (con todo y su relleno), con $x_0$ en la intersección de los tres. La intersección de cualesquiera dos es arco-conexa: dos puntos cualesquiera de una intersección se pueden unir con un camino que no se sale de ella. Se quiere ver que un lazo $\gamma$ que no se queda dentro de uno solo de los $A_\alpha$ se puede descomponer como producto de lazos, cada uno contenido en uno de los $A_\alpha$ (por ejemplo, un primer lazo en $A_\alpha$, un segundo en $A_\beta$ y un tercero en $A_\gamma$). La demostración es bastante geométrica; solo se usa que el intervalo $I=[0,1]$ es compacto.
+
+\begin{center}
+\begin{tikzpicture}[x=0.024cm,y=-0.024cm,line cap=round]
+  \draw[thick,gray] (250,120) circle (90);
+  \draw[thick,gray] (350,120) circle (90);
+  \draw[thick,gray] (300,200) circle (90);
+  \draw[very thick] (300,150) .. controls (265,150) and (235,170) .. (215,190) .. controls (230,260) and (370,260) .. (385,190) .. controls (420,150) and (410,90) .. (300,70) .. controls (250,70) and (260,120) .. (300,150);
+  \draw[thick,azul,dashed] (300,150) .. controls (275,185) and (240,205) .. (215,190);
+  \draw[thick,azul,dashed] (300,150) .. controls (330,190) and (360,205) .. (385,190);
+  \draw[thick,azul,dashed] (300,150) -- (300,70);
+  \fill[extremo] (300,150) circle (4); \node[extremo] at (318,160) {\small $x_0$};
+  \fill[azul] (215,190) circle (3.2); \node[azul] at (199,204) {\small $p_1$};
+  \fill[azul] (385,190) circle (3.2); \node[azul] at (401,204) {\small $p_2$};
+  \fill[azul] (300,70) circle (3.2); \node[azul] at (300,60) {\small $p_3$};
+  \node at (165,38) {$A_\alpha$}; \node at (435,38) {$A_\beta$}; \node at (300,310) {$A_\gamma$};
+  \node at (255,100) {\small $\gamma$}; \node at (160,20) {$X$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: tres abiertos que se intersectan, un lazo $\gamma$ basado en $x_0$, y caminos (azul, punteados) de $x_0$ a puntos $p_1,p_2,p_3$ por los que $\gamma$ pasa de un abierto a otro.
+
+\begin{proof}
+Sea $\gamma\colon I\to X$ un lazo basado en $x_0$.
+
+\medskip\noindent\textit{Una partición adaptada.}
+Para cada $t\in I$, el punto $\gamma(t)$ está en algún $A_\alpha$, que es abierto; por continuidad existe una vecindad de $t$ en $I$ cuya imagen bajo $\gamma$ queda completamente contenida en ese $A_\alpha$, y esa vecindad se puede achicar un poco para que su cerradura también quede contenida en $A_\alpha$. Haciendo esto con todos los puntos del intervalo se obtiene una cubierta abierta de $I$. Como $I$ es compacto, existe una subcubierta finita $V_1,V_2,\dots,V_m$, que se puede pensar como una partición del intervalo: las cerraduras $\overline{V}_1,\dots,\overline{V}_m$ son subintervalos cerrados que cubren $I$ y cada uno cae dentro de uno de los $A_\alpha$ bajo $\gamma$.
+
+\medskip\noindent\textit{Descomposición de $\gamma$ en caminos.}
+Sea $\gamma_i$ la restricción de $\gamma$ a $\overline{V}_i$; no es un lazo, sino solo un camino. Claramente $\gamma$ es la concatenación $\gamma_1\cdots\gamma_m$ de estos caminos.
+
+\medskip\noindent\textit{De caminos a lazos.}
+El problema es que los $\gamma_i$ no son lazos, que es lo que se quería. Pero volverlos lazos no es complicado. El punto donde termina $\gamma_i$ vive tanto en el abierto que contiene a la imagen de $\overline{V}_i$ como en el que contiene a la de $\overline{V}_{i+1}$, es decir, en una intersección de abiertos. Como las intersecciones de los abiertos son arco-conexas (y contienen a $x_0$), ese punto se puede conectar con $x_0$ por un camino dentro de la intersección (los caminos azules punteados de la figura). Se hace esto con cada uno de los elementos de la partición, y la concatenación de los lazos así obtenidos, cada uno contenido en uno de los $A_\alpha$, es homotópica al lazo original $\gamma$: lo único en lo que difieren es en pedazos que van de $x_0$ a un punto y luego regresan por el mismo camino, y como ya se hizo en videos anteriores, esos pedazos se pueden contraer a un punto.
+
+El video da solo la idea geométrica; lo único que falta es terminar de escribir los detalles.
+\end{proof}
+
+\subsection*{Demostración de la proposición}
+
+La idea también es muy geométrica. Se descompone la esfera como la unión de dos abiertos: se toman el hemisferio norte y el hemisferio sur y se \emph{engordan} un poco para que queden abiertos, de modo que su intersección es una franja que rodea al ecuador.
+
+\begin{center}
+\begin{tikzpicture}[x=0.024cm,y=-0.024cm,line cap=round]
+  \definecolor{rosa}{RGB}{190,70,110}
+  \fill[rosa,opacity=0.35] (94.2,120.0) -- (94.6,122.2) -- (95.8,124.3) -- (97.8,126.5) -- (100.6,128.6) -- (104.1,130.6) -- (108.3,132.5) -- (113.3,134.3) -- (118.9,136.1) -- (125.2,137.7) -- (132.0,139.2) -- (139.3,140.5) -- (147.1,141.7) -- (155.3,142.7) -- (163.8,143.5) -- (172.6,144.1) -- (181.6,144.6) -- (190.8,144.9) -- (200.0,145.0) -- (209.2,144.9) -- (218.4,144.6) -- (227.4,144.1) -- (236.2,143.5) -- (244.7,142.7) -- (252.9,141.7) -- (260.7,140.5) -- (268.0,139.2) -- (274.8,137.7) -- (281.1,136.1) -- (286.7,134.3) -- (291.7,132.5) -- (295.9,130.6) -- (299.4,128.6) -- (302.2,126.5) -- (304.2,124.3) -- (305.4,122.2) -- (305.8,120.0) -- (305.8,180.0) -- (305.4,182.2) -- (304.2,184.3) -- (302.2,186.5) -- (299.4,188.6) -- (295.9,190.6) -- (291.7,192.5) -- (286.7,194.3) -- (281.1,196.1) -- (274.8,197.7) -- (268.0,199.2) -- (260.7,200.5) -- (252.9,201.7) -- (244.7,202.7) -- (236.2,203.5) -- (227.4,204.1) -- (218.4,204.6) -- (209.2,204.9) -- (200.0,205.0) -- (190.8,204.9) -- (181.6,204.6) -- (172.6,204.1) -- (163.8,203.5) -- (155.3,202.7) -- (147.1,201.7) -- (139.3,200.5) -- (132.0,199.2) -- (125.2,197.7) -- (118.9,196.1) -- (113.3,194.3) -- (108.3,192.5) -- (104.1,190.6) -- (100.6,188.6) -- (97.8,186.5) -- (95.8,184.3) -- (94.6,182.2) -- (94.2,180.0) -- cycle;
+  \draw[thick] (200,150) circle (110);
+  \draw[thick] (90.0,150.0) -- (90.4,152.4) -- (91.7,154.9) -- (93.7,157.2) -- (96.6,159.6) -- (100.3,161.8) -- (104.7,164.0) -- (109.9,166.1) -- (115.7,168.0) -- (122.2,169.8) -- (129.3,171.4) -- (136.9,172.9) -- (145.0,174.2) -- (153.5,175.4) -- (162.4,176.3) -- (171.5,177.0) -- (180.9,177.6) -- (190.4,177.9) -- (200.0,178.0) -- (209.6,177.9) -- (219.1,177.6) -- (228.5,177.0) -- (237.6,176.3) -- (246.5,175.4) -- (255.0,174.2) -- (263.1,172.9) -- (270.7,171.4) -- (277.8,169.8) -- (284.3,168.0) -- (290.1,166.1) -- (295.3,164.0) -- (299.7,161.8) -- (303.4,159.6) -- (306.3,157.2) -- (308.3,154.9) -- (309.6,152.4) -- (310.0,150.0);
+  \draw[thick,dashed] (90.0,150.0) -- (90.4,147.6) -- (91.7,145.1) -- (93.7,142.8) -- (96.6,140.4) -- (100.3,138.2) -- (104.7,136.0) -- (109.9,133.9) -- (115.7,132.0) -- (122.2,130.2) -- (129.3,128.6) -- (136.9,127.1) -- (145.0,125.8) -- (153.5,124.6) -- (162.4,123.7) -- (171.5,123.0) -- (180.9,122.4) -- (190.4,122.1) -- (200.0,122.0) -- (209.6,122.1) -- (219.1,122.4) -- (228.5,123.0) -- (237.6,123.7) -- (246.5,124.6) -- (255.0,125.8) -- (263.1,127.1) -- (270.7,128.6) -- (277.8,130.2) -- (284.3,132.0) -- (290.1,133.9) -- (295.3,136.0) -- (299.7,138.2) -- (303.4,140.4) -- (306.3,142.8) -- (308.3,145.1) -- (309.6,147.6) -- (310.0,150.0);
+  \node at (200,20) {$A_1$}; \node at (200,275) {$A_2$}; \node[rosa] at (390,150) {$A_1\cap A_2$}; \node at (60,60) {$S^n$};
+  \draw[rosa,->] (345,150) -- (310,150);
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: los casquetes $A_1$ (superior) y $A_2$ (inferior); su intersección $A_1\cap A_2$ es la franja en rosa.
+
+\begin{proof}[Demostración de la Proposición~\ref{prop:esfera}]
+Sean $A_1$ y $A_2$ los casquetes superior e inferior engordados. Cada uno es homeomorfo a $\mathbb{R}^n$ (en la figura, con $n=2$, homeomorfo a $\mathbb{R}^2$): esto no es difícil de ver porque son discos abiertos. La intersección $A_1\cap A_2$ es casi la esfera de dimensión $n-1$: el ecuador es una esfera $S^{n-1}$, pero como se engorda, la intersección es homeomorfa a $S^{n-1}\times\mathbb{R}$ (el intervalo abierto es homeomorfo a $\mathbb{R}$).
+
+Como $n\geq 2$, se tiene $n-1\geq 1$, de modo que $S^{n-1}$ es arco-conexa y por lo tanto $A_1\cap A_2$ es arco-conexa. Así, la esfera es unión de dos abiertos arco-conexos cuya intersección es arco-conexa, y se puede tomar un punto $x_0$ en la intersección; se está entonces en la situación del Lema~\ref{lema:descomposicion}.
+
+Sea $\gamma$ un lazo cualquiera en $S^n$ basado en $x_0$. Por el Lema~\ref{lema:descomposicion}, $\gamma$ es homotópico a un producto de lazos, cada uno de los cuales está en el casquete superior o en el casquete inferior. Pero cada casquete es homeomorfo a $\mathbb{R}^n$, y todo lazo en $\mathbb{R}^n$ se puede contraer, es decir, es homotópico al lazo constante (un ejercicio muy sencillo). Entonces cada uno de los lazos del producto se puede contraer al lazo constante, y pegando todas esas contracciones se obtiene que $\gamma$ es homotópico al lazo constante.
+
+Como $\gamma$ era un lazo cualquiera, todo lazo en $S^n$ es homotópico al lazo constante; por lo tanto $\pi_1(S^n)$ es trivial. El truco fue recurrir al lema anterior: tomar un lazo cualquiera y descomponerlo como producto de lazos que ya son triviales.
+\end{proof}
+
+% ---- r2-no-es-homeomorfo-a-rn ----
+\clearpage
+\renewcommand{\videoid}{pI16TtLD0tM}
+\unidad{1}{28}
+\phantomsection\addcontentsline{toc}{section}{1.13\quad $\mathbb{R}^2$ no es homeomorfo a $\mathbb{R}^n$ para $n\neq 2$}
+\section*{1.13\quad $\mathbb{R}^2$ no es homeomorfo a $\mathbb{R}^n$ para $n\neq 2$}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=pI16TtLD0tM}{\guillemotleft{}$\mathbb{R}^2$ no es homeomorfo a $\mathbb{R}^n$ para $n\neq 2$\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se demuestra que $\mathbb{R}^2$ no es homeomorfo a $\mathbb{R}^n$ si $n\neq 2$: el caso $n=1$ con componentes conexas y el caso $n\geq 3$ con el grupo fundamental.
+\normalsize
+
+\subsection*{Enunciado}
+
+\begin{teo}\label{teo:r2rn}
+$\mathbb{R}^2$ no es homeomorfo a $\mathbb{R}^n$ si $n\neq 2$.
+\end{teo}
+
+Este es un resultado de topología: dice que dos espacios concretos, $\mathbb{R}^2$ y $\mathbb{R}^n$, no son homeomorfos. Si se quisiera demostrar directamente de la definición, habría que ver que para cualquier función entre $\mathbb{R}^2$ y $\mathbb{R}^n$ la función no es un homeomorfismo, es decir, no tiene inversa continua; y de manera directa es bastante complicado, sobre todo pensando que sí existen, por ejemplo, funciones sobreyectivas continuas de $\mathbb{R}$ en $\mathbb{R}^2$ y funciones inyectivas continuas de $\mathbb{R}^2$ en $\mathbb{R}^3$. Lo que no va a existir es una función biyectiva continua con inversa continua. Para demostrarlo se usan las herramientas ya desarrolladas: el grupo fundamental del círculo y de las esferas.
+
+La demostración se divide en casos: $n=1$ y $n\geq 3$.
+
+\subsection*{Caso 1: $n=1$}
+
+\begin{proof}[Demostración del caso $n=1$]
+Se procede por contradicción. Si hubiera un homeomorfismo $f\colon\mathbb{R}^2\to\mathbb{R}$, se podría quitar un punto; por ejemplo, la restricción
+\[
+  f|_{\mathbb{R}^2\setminus\{0\}}\colon\mathbb{R}^2\setminus\{0\}\longrightarrow\mathbb{R}\setminus\{f(0)\}
+\]
+también es un homeomorfismo (esto se puede verificar fácilmente). Sin embargo, del lado izquierdo $\mathbb{R}^2\setminus\{0\}$ es conexo (una sola componente conexa), mientras que del lado derecho, al quitarle un punto a $\mathbb{R}$, quedan dos pedazos separados, es decir, dos componentes conexas. El número de componentes conexas es un invariante bajo homeomorfismos, y así se llega a una contradicción. Por lo tanto tal homeomorfismo no puede existir, y $\mathbb{R}^2$ no es homeomorfo a $\mathbb{R}$.
+\end{proof}
+
+\subsection*{Caso 2: $n\geq 3$}
+
+El truco anterior no se puede utilizar cuando $n\geq 3$: si se quita un punto de $\mathbb{R}^2$ y su imagen en $\mathbb{R}^3$ (o en $\mathbb{R}^n$), queda un espacio con una sola componente conexa de ambos lados, y no se llega a una contradicción de la misma manera. Hay que hacer algo diferente: usar el cálculo del grupo fundamental de las esferas de los videos anteriores. El truco es casi el mismo (se quita un punto del lado izquierdo y su imagen del lado derecho), pero ahora se usa el grupo fundamental para llegar a una contradicción, en lugar del número de componentes conexas.
+
+Para continuar se necesita la siguiente observación.
+
+\medskip\noindent\textbf{Observación.} Si $x\in\mathbb{R}^n$, entonces $\mathbb{R}^n\setminus\{x\}$ (a $\mathbb{R}^n$ se le quita un punto, como una ponchadura) es homeomorfo a $S^{n-1}\times\mathbb{R}$.
+
+Este es un ejercicio bonito e interesante que se deja al lector: la manera de demostrarlo es exhibir el homeomorfismo, construyéndolo de manera explícita.
+
+\begin{proof}[Demostración del caso $n\geq 3$]
+Supongamos que $f\colon\mathbb{R}^2\to\mathbb{R}^n$ es un homeomorfismo, con $n\geq 3$. Igual que en el caso 1, quitando un punto del lado izquierdo y su imagen del lado derecho,
+\[
+  \bar f=f|_{\mathbb{R}^2\setminus\{0\}}\colon\mathbb{R}^2\setminus\{0\}\longrightarrow\mathbb{R}^n\setminus\{f(0)\}
+\]
+sigue siendo un homeomorfismo. Utilizando la observación (que se supone demostrada), $\bar f$ induce un homeomorfismo
+\[
+  g\colon S^1\times\mathbb{R}\longrightarrow S^{n-1}\times\mathbb{R},
+\]
+que a su vez induce un isomorfismo en grupos fundamentales (Teorema~1.25, aplicado a $g$ y a su inversa):
+\[
+  g_*\colon\pi_1(S^1\times\mathbb{R})\xrightarrow{\ \cong\ }\pi_1(S^{n-1}\times\mathbb{R}).
+\]
+Por otro lado, se sabe que el grupo fundamental abre productos (Teorema~1.24). Del lado izquierdo,
+\[
+  \pi_1(S^1\times\mathbb{R})\cong\pi_1(S^1)\times\pi_1(\mathbb{R})\cong\pi_1(S^1)\cong\mathbb{Z},
+\]
+pues $\pi_1(\mathbb{R})=0$ y $\pi_1(S^1)\cong\mathbb{Z}$. Del lado derecho,
+\[
+  \pi_1(S^{n-1}\times\mathbb{R})\cong\pi_1(S^{n-1})\times\pi_1(\mathbb{R})\cong\pi_1(S^{n-1})=0,
+\]
+porque $n\geq 3$ implica $n-1\geq 2$, y por lo que se demostró en el video anterior (Proposición~1.26) $\pi_1(S^{n-1})=0$. Entonces $\mathbb{Z}$ sería isomorfo al grupo trivial, lo cual claramente es absurdo. Esto es una contradicción, y así termina la demostración: no puede existir un homeomorfismo entre $\mathbb{R}^2$ y $\mathbb{R}^n$ para $n\geq 3$.
+\end{proof}
+
+Con los dos casos queda demostrado el Teorema~\ref{teo:r2rn}.
+
+\noindent\textbf{Comentario.} En el video se omiten los puntos base. Todos los espacios que aparecen aquí son arco-conexos ($S^1\times\mathbb{R}$, $S^{n-1}\times\mathbb{R}$ con $n-1\geq 1$, y los espacios $\mathbb{R}^n$), de modo que sus grupos fundamentales no dependen del punto base salvo isomorfismo (cambio de punto base, Teorema~1.12); por eso se puede hablar de \guillemotleft{}el\guillemotright{} grupo fundamental sin escribir el punto.
+
+\begin{erratas}
+  \errata{60}{1:00}{Se dice que incluso hay funciones biyectivas continuas entre estos espacios; pero no existe una biyección continua de $\mathbb{R}$ en $\mathbb{R}^2$ ni de $\mathbb{R}^2$ en $\mathbb{R}^3$: $\mathbb{R}^2$ sería una unión creciente de discos compactos cuyas imágenes en $\mathbb{R}^3$ tienen interior vacío, lo cual contradice el teorema de Baire (el caso $\mathbb{R}\to\mathbb{R}^2$ es análogo, con arcos).}
+\end{erratas}
+
+% ---- homotopias-entre-funciones ----
+\clearpage
+\renewcommand{\videoid}{Ts7i-Am3nf8}
+\unidad{1}{29}
+\phantomsection\addcontentsline{toc}{section}{1.14\quad Homotopías entre funciones (Video 1)}
+\section*{1.14\quad Homotopías entre funciones (Video 1)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=Ts7i-Am3nf8}{\guillemotleft{}Homotopías entre funciones\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se define la homotopía entre funciones continuas y la homotopía que preserva el punto base, y se demuestra que funciones homotópicas (preservando el punto base) inducen el mismo homomorfismo en grupos fundamentales.
+\normalsize
+
+\subsection*{Homotopías entre funciones}
+
+En este video se define la homotopía entre funciones, y también un tipo particular de homotopía que será útil al estudiar las funciones inducidas entre grupos fundamentales. Todas las funciones son continuas.
+
+\begin{defn}[Homotopía entre funciones]\label{def:homotopia-funciones}
+Sean $g,f\colon X\to Y$ dos funciones (continuas) con el mismo dominio y el mismo codominio. Se dice que $g$ es \emph{homotópica} a $f$, y se escribe $g\simeq f$, si existe una función continua $H\colon X\times I\to Y$, $(x,t)\mapsto H(x,t)$, tal que
+\[
+  H(x,0)=g(x),\qquad H(x,1)=f(x)\qquad\text{para todo }x\in X.
+\]
+\end{defn}
+
+Aquí $I=[0,1]$ es el intervalo unitario y el segundo parámetro se piensa como el tiempo: en tiempo $0$ la función $H$ recupera $g$ y en tiempo $1$ recupera $f$, de modo que $g$ se \emph{deforma} en $f$ a través del tiempo. Esto generaliza la homotopía entre caminos: cuando $X=I$, se tiene justamente una homotopía entre caminos.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (80,60) -- (80,200); \draw[gray] (240,60) -- (240,200);
+  \draw[thick,black] (80,60) -- (240,60);
+  \draw[gray] (80,95) -- (240,95);
+  \draw[gray] (80,130) -- (240,130);
+  \draw[gray] (80,165) -- (240,165);
+  \draw[thick,azul] (80,200) -- (240,200);
+  \draw[gray] (470,138) ellipse (105 and 92);
+  \draw[thick] (385,90) .. controls (420,70) and (470,115) .. (545,90);
+  \draw[gray] (385,115) .. controls (425,100) and (475,140) .. (545,118);
+  \draw[gray] (385,138) .. controls (425,125) and (475,165) .. (545,142);
+  \draw[gray] (385,160) .. controls (425,150) and (475,188) .. (545,166);
+  \draw[thick,azul] (385,185) .. controls (425,175) and (475,210) .. (545,188);
+  \draw[->,gray] (262,130) -- (340,130); \node at (301,112) {\small $H$};
+  \node[anchor=east] at (72,62) {\small $X\times\{0\}$}; \node[anchor=east,azul] at (72,200) {\small $X\times\{1\}$};
+  \node at (160,35) {$X\times I$}; \node at (470,22) {$Y$};
+  \node at (565,75) {\small $g$}; \node[azul] at (565,198) {\small $f$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: cada una de las líneas horizontales de $X\times I$ es una copia de $X$; la de arriba, $X\times\{0\}$, se manda con $H$ a la imagen de $g$, la de abajo, $X\times\{1\}$, a la de $f$, y las intermedias (en gris) a las etapas de la deformación.
+
+\subsection*{Homotopías que preservan el punto base}
+
+Ahora se define una variante de la definición anterior, muy útil para trabajar con homomorfismos inducidos en grupos fundamentales. Además de $X$ y $Y$ se consideran subespacios $A\subseteq X$ y $B\subseteq Y$. Primero, un poco de notación: si $f\colon X\to Y$ es una función tal que $f(A)\subseteq B$, se escribe
+\[
+  f\colon (X,A)\to(Y,B).
+\]
+De ahora en adelante, si se escribe esto, quiere decir que es una función de $X$ en $Y$ que manda $A$ en $B$. En particular, si $A=\{x_0\}$ y $B=\{y_0\}$ constan de un punto (los puntos base que se venían tomando), la función se escribe sin las llaves, $f\colon (X,x_0)\to(Y,y_0)$, y lo único que quiere decir es que $f$ manda el punto base $x_0$ en el punto base $y_0$. Como se vio en videos anteriores, estas funciones inducen homomorfismos entre los grupos fundamentales basados en $x_0$ y en $y_0$ (Teorema~1.25).
+
+\begin{defn}[Homotopía entre funciones de pares]\label{def:homotopia-pares}
+Sean $g,f\colon (X,A)\to(Y,B)$. Una \emph{homotopía entre $g$ y $f$ como funciones de pares} es una función continua $H\colon X\times I\to Y$ tal que, para cada $t\in I$,
+\[
+  H(\,\cdot\,,t)\colon (X,A)\to(Y,B),
+\]
+y además $H(x,0)=g(x)$ y $H(x,1)=f(x)$ para todo $x\in X$.
+
+En particular, una homotopía entre $g,f\colon (X,x_0)\to(Y,y_0)$ es una función $H\colon X\times I\to Y$ como en la Definición~\ref{def:homotopia-funciones} tal que
+\[
+  H(x_0,t)=y_0\qquad\text{para todo }t\in I.
+\]
+Estas se llaman \emph{homotopías que preservan el punto base}.
+\end{defn}
+
+Es decir, es una deformación de $g$ en $f$ de manera que todas las etapas de la deformación siguen siendo funciones entre las parejas $(X,A)\to(Y,B)$; en el caso del punto base, $x_0$ se manda siempre en $y_0$ en todo momento. Cuando se dice que dos funciones $g,f\colon (X,x_0)\to(Y,y_0)$ son homotópicas, se entiende que lo son mediante una homotopía que preserva el punto base.
+
+\subsection*{El resultado: homotopía e inducidos}
+
+La gracia de estas homotopías es el siguiente resultado: funciones homotópicas que preservan el punto base inducen el mismo homomorfismo en grupos fundamentales.
+
+\begin{prop}\label{prop:homotopia-inducido}
+Si $g,f\colon (X,x_0)\to(Y,y_0)$ son homotópicas (mediante una homotopía que preserva el punto base), entonces
+\[
+  g_*=f_*\colon\pi_1(X,x_0)\to\pi_1(Y,y_0).
+\]
+\end{prop}
+
+\begin{proof}
+Tanto $g_*$ como $f_*$ son funciones con el mismo dominio y el mismo codominio, de modo que solo hay que verificar que tienen la misma imagen en cada elemento. Sea $[\gamma]\in\pi_1(X,x_0)$, con $\gamma$ un lazo en $X$ basado en $x_0$. Por definición, $g_*[\gamma]=[g\circ\gamma]$ y $f_*[\gamma]=[f\circ\gamma]$. Lo que se quiere demostrar es que los lazos $g\circ\gamma$ y $f\circ\gamma$, que viven en $Y$ y están basados en $y_0$, son homotópicos relativos a $\{0,1\}$.
+
+Sea $H\colon X\times I\to Y$ una homotopía que preserva el punto base entre $g$ y $f$, que existe por hipótesis. Se considera la función $\gamma\times\mathrm{id}_I\colon I\times I\to X\times I$ y se compone con $H$:
+\[
+  H\circ(\gamma\times\mathrm{id}_I)\colon I\times I\to Y,\qquad (s,t)\mapsto H(\gamma(s),t).
+\]
+Esta composición es justamente la homotopía relativa a los extremos entre $g\circ\gamma$ y $f\circ\gamma$ que se buscaba. Verificarlo es un ejercicio sencillo: en $t=0$ y $t=1$ se obtienen $g\circ\gamma$ y $f\circ\gamma$, y para ver que es relativa a $\{0,1\}$ se usa que la homotopía $H$ siempre manda el punto base en el punto base, es decir, $H(\gamma(0),t)=H(\gamma(1),t)=H(x_0,t)=y_0$ para todo $t$.
+\end{proof}
+
+Lo que debe pensarse de esta proposición es que funciones homotópicas mediante homotopías que preservan el punto base inducen el mismo homomorfismo en grupos fundamentales.
+
+\begin{erratas}
+  \errata{336}{5:36}{En la definición de homotopía entre funciones de pares se escribe $H(x,0)=f(x)$ y $H(x,1)=g(x)$, al revés que en la definición anterior ($H(x,0)=g(x)$ y $H(x,1)=f(x)$). En estas notas se usa el mismo orden en ambas definiciones.}
+\end{erratas}
+
+% ---- homotopias-y-homomorfismos-inducidos ----
+\clearpage
+\renewcommand{\videoid}{CPTGHDZAJFc}
+\unidad{1}{32}
+\phantomsection\addcontentsline{toc}{section}{1.14\quad Homotopías y homomorfismos inducidos (Video 2)}
+\section*{1.14\quad Homotopías y homomorfismos inducidos (Video 2)}
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=CPTGHDZAJFc}{\guillemotleft{}Homotopías y homomorfismos inducidos\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Continuación del video anterior: se estudia qué ocurre con los homomorfismos inducidos cuando la homotopía entre dos funciones no preserva el punto base, y se demuestra que el diagrama con el cambio de punto base conmuta.
+\normalsize
+
+\subsection*{Homotopías que no preservan el punto base}
+
+En el video anterior se demostró la Proposición~1.31: si $g,f\colon (X,x_0)\to(Y,y_0)$ son homotópicas mediante una homotopía que \emph{preserva el punto base}, entonces inducen el mismo homomorfismo $g_*=f_*\colon\pi_1(X,x_0)\to\pi_1(Y,y_0)$. Hay que tener cuidado con la hipótesis: ``homotópicas'' quiere decir aquí homotópicas por una homotopía que preserva el punto base. La pregunta natural es qué sucede si la homotopía \emph{no} preserva el punto base.
+
+Para pensarlo, sean $g,f\colon X\to Y$ homotópicas mediante $H\colon X\times I\to Y$, con $H(x,0)=g(x)$ y $H(x,1)=f(x)$ (como en la Definición~1.29). Como es costumbre, cada rebanada horizontal de $X\times I$ es una copia de $X$. Se toma un punto base cualquiera $x_0\in X$. Conforme avanza la homotopía, la imagen del punto base se va moviendo: en tiempo $t$ está en $H(x_0,t)$. La ``estela'' que deja la imagen del punto base es un camino en $Y$, a saber
+\[
+  h\colon I\to Y,\qquad h(t)=H(x_0,t),
+\]
+es decir, la restricción de $H$ a $\{x_0\}\times I\cong I$. Este camino va de $g(x_0)$ a $f(x_0)$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round]
+  \draw[gray] (80,60) -- (80,200); \draw[gray] (240,60) -- (240,200);
+  \draw[thick,black] (80,60) -- (240,60);
+  \draw[gray] (80,95) -- (240,95);
+  \draw[gray] (80,130) -- (240,130);
+  \draw[gray] (80,165) -- (240,165);
+  \draw[thick,azul] (80,200) -- (240,200);
+  \draw[very thick,extremo] (140,60) -- (140,200);
+  \fill[extremo] (140,60) circle (4); \fill[extremo] (140,200) circle (4);
+  \node[anchor=south] at (140,57) {\small $x_0$};
+  \node[anchor=north] at (140,203) {\small $x_0$};
+  \draw[gray] (470,138) ellipse (105 and 92);
+  \draw[thick] (385,90) .. controls (420,70) and (470,115) .. (545,90);
+  \draw[thick,azul] (385,185) .. controls (425,175) and (475,210) .. (545,188);
+  \draw[very thick,extremo,->] (435,88) .. controls (400,120) and (480,150) .. (438,188);
+  \fill[extremo] (435,88) circle (4); \fill[extremo] (438,188) circle (4);
+  \draw[->,gray] (262,130) -- (340,130); \node at (301,112) {\small $H$};
+  \node[anchor=east] at (72,62) {\small $X\times\{0\}$}; \node[anchor=east,azul] at (72,200) {\small $X\times\{1\}$};
+  \node at (160,35) {$X\times I$}; \node at (470,22) {$Y$};
+  \node at (565,75) {\small $g$}; \node[azul] at (565,198) {\small $f$};
+  \node[extremo,anchor=west] at (471,140) {\small $h$};
+  \node[anchor=south east] at (432,86) {\small $g(x_0)$}; \node[anchor=north east] at (435,191) {\small $f(x_0)$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Figura: el segmento $\{x_0\}\times I$ (en verde) se manda con $H$ al camino $h$, la estela que deja la imagen del punto base cuando $g$ se deforma en $f$.
+
+Esto crea una dificultad si se quiere ver si la homotopía induce una función entre grupos fundamentales. Un elemento de $\pi_1(X,x_0)$ es un lazo basado en $x_0$; al empujarlo con la homotopía, el lazo se va moviendo y, en general, ya no está basado en $x_0$ ni en el mismo punto de $Y$ para todo tiempo. Así que la homotopía no parece preservar los lazos dentro del grupo fundamental, y no hay una manera natural de hablar de funciones inducidas. Sin embargo, sí se obtiene el siguiente resultado, en el que aparece el camino $h$.
+
+\begin{lema}\label{lema:homotopia-cambio-base}
+Sean $g,f\colon X\to Y$ homotópicas mediante $H\colon X\times I\to Y$ y sea $x_0\in X$ un punto base. Sea $h$ el camino $h(t)=H(x_0,t)$, que va de $g(x_0)$ a $f(x_0)$. Entonces el siguiente diagrama conmuta:
+\begin{center}
+\begin{tikzpicture}[x=0.03cm,y=-0.03cm]
+  \node (a) at (0,100) {$\pi_1(X,x_0)$};
+  \node (b) at (330,20) {$\pi_1(Y,f(x_0))$};
+  \node (c) at (330,180) {$\pi_1(Y,g(x_0))$};
+  \draw[->] (a) -- node[above left,font=\small] {$f_*$} (b);
+  \draw[->] (a) -- node[below left,font=\small] {$g_*$} (c);
+  \draw[->] (b) -- node[right,font=\small] {$\beta_h\ \cong$} (c);
+\end{tikzpicture}
+\end{center}
+es decir, $\beta_h\circ f_*=g_*$, donde $\beta_h$ es el isomorfismo de cambio de punto base asociado al camino $h$.
+\end{lema}
+
+Recordar que un diagrama es conmutativo significa que, si se toma un elemento del grupo de la izquierda y se manda al de la derecha de dos maneras, siguiendo cada una de las rutas, se obtiene el mismo elemento. Aquí, $f_*$ es el homomorfismo inducido $\pi_1(X,x_0)\to\pi_1(Y,f(x_0))$, $g_*$ es el inducido $\pi_1(X,x_0)\to\pi_1(Y,g(x_0))$, y $\beta_h\colon\pi_1(Y,f(x_0))\to\pi_1(Y,g(x_0))$ es el isomorfismo de cambio de punto base del video anterior (Definición~1.13): como $h$ va de $g(x_0)$ a $f(x_0)$, se tiene $\beta_h[\delta]=[h\cdot\delta\cdot\bar h]$.
+
+\begin{proof}
+Se quiere demostrar que $\beta_h\circ f_*=g_*$. Para cada $t\in I$ sea $h_t=h|_{[0,t]}$, reparametrizado para que sea un camino definido en $I$; es el camino que sigue a $h$ hasta el tiempo $t$, de $g(x_0)$ a $H(x_0,t)$. Sea $[\gamma]\in\pi_1(X,x_0)$, de modo que $\gamma$ es un lazo en $X$ basado en $x_0$. Lo que hay que ver es que
+\[
+  g\circ\gamma\ \simeq\ h\cdot(f\circ\gamma)\cdot\bar h\qquad\text{rel }\{0,1\},
+\]
+pues el lado izquierdo representa a $g_*[\gamma]$ y el derecho a $\beta_h(f_*[\gamma])$.
+
+Para cada $t$, la función $H(\gamma(\cdot),t)$ es un lazo en $Y$ basado en $H(x_0,t)$, pues $\gamma(0)=\gamma(1)=x_0$. Por lo tanto, el producto
+\[
+  h_t\cdot H(\gamma(\cdot),t)\cdot\bar h_t
+\]
+es un lazo basado en $g(x_0)$ (comienza en $g(x_0)$, recorre $h_t$ hasta $H(x_0,t)$, da el lazo $H(\gamma(\cdot),t)$ y regresa por $\bar h_t$). Conforme $t$ varía de $0$ a $1$, esto da una homotopía de lazos basados en $g(x_0)$:
+\begin{itemize}
+  \item En $t=0$, $h_0$ es el camino constante en $g(x_0)$ y $H(\gamma(\cdot),0)=g\circ\gamma$, de modo que se obtiene (salvo homotopía relativa a los extremos) el lazo $g\circ\gamma$.
+  \item En $t=1$, $h_1=h$ y $H(\gamma(\cdot),1)=f\circ\gamma$, de modo que se obtiene el lazo $h\cdot(f\circ\gamma)\cdot\bar h$.
+\end{itemize}
+Entonces $g\circ\gamma\simeq h\cdot(f\circ\gamma)\cdot\bar h$ rel $\{0,1\}$: el lazo $f\circ\gamma$, al ir deformándose con las etapas $H(\gamma(\cdot),t)$, termina en $g\circ\gamma$ siempre que se compense el movimiento del punto base con el camino $h$. Por definición de $\beta_h$, esto dice que
+\[
+  g_*[\gamma]=[g\circ\gamma]=[h\cdot(f\circ\gamma)\cdot\bar h]=\beta_h(f_*[\gamma]),
+\]
+que es lo que se quería demostrar.
+\end{proof}
+
+\noindent\textbf{Comentario.} En el video se dibuja $f$ arriba y $g$ abajo (``se deforma $f$ en $g$''), de modo que el camino $h$ va de $f(x_0)$ a $g(x_0)$ y la conclusión de la demostración se escribe $f\circ\gamma\simeq h\cdot(g\circ\gamma)\cdot\bar h$, mientras que el diagrama y el enunciado son $\beta_h\circ f_*=g_*$. En estas notas se usa el orden de la Definición~1.29 ($H(x,0)=g(x)$ y $H(x,1)=f(x)$), con el que $h$ va de $g(x_0)$ a $f(x_0)$ y todo es consistente con el diagrama del lema y con la convención de $\beta_h$ de la Definición~1.13. La idea de la demostración es la del video.
+
+\begin{erratas}
+  \errata{640}{10:40}{En el video la homotopía se dibuja de $f$ a $g$ (así que $h$ va de $f(x_0)$ a $g(x_0)$) y la demostración concluye $f\circ\gamma\simeq h\cdot(g\circ\gamma)\cdot\bar h$, lo cual daría $f_*=\beta_h\circ g_*$; pero el diagrama y el enunciado del lema dicen $\beta_h\circ f_*=g_*$, con $\beta_h\colon\pi_1(Y,f(x_0))\to\pi_1(Y,g(x_0))$. Las dos versiones corresponden a órdenes opuestos de $f$ y $g$ en la homotopía. En estas notas se usa el orden de la Definición~1.29, con el que el enunciado y la demostración son consistentes.}
+\end{erratas}
+
+\end{document}

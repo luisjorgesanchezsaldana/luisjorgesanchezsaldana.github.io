@@ -10,7 +10,8 @@ Revisa, para cada nota en cursos/notas/*.tex:
   - que la sección de erratas esté en los dos o en ninguno;
   - que las notas enganchadas a la página estén en la unidad correcta y que su campo "nb" apunte a archivos existentes;
   - que, dentro de cada unidad, la numeración sea continua entre notas (sin huecos ni solapes);
-  - que la tabla de CONVENCIONES.md coincida con lo calculado.
+  - que la tabla de CONVENCIONES.md coincida con lo calculado;
+  - que el índice de búsqueda, la página de erratas y los PDF por unidad estén al día (tools/indice-curso.py).
 Con --compilar, además compila cada .tex con LuaLaTeX en una carpeta temporal.
 Sale con código 1 si hay errores.
 """
@@ -111,6 +112,12 @@ if "--compilar" in sys.argv:
             errores.append("%s.tex: no compila (revisar %s/%s.log)" % (slug, d, slug))
         else:
             shutil.rmtree(d, ignore_errors=True)
+
+# Archivos derivados (índice de búsqueda, página de erratas, PDF por unidad)
+r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "indice-curso.py"), "--revisar"], capture_output=True, text=True)
+for l in r.stdout.splitlines():
+    if l.startswith("desactualizado:"):
+        errores.append(l.replace("desactualizado:", "archivo derivado desactualizado:") + " (regenerar con python3 tools/indice-curso.py)")
 
 for a in avisos:
     print("aviso:", a)
