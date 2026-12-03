@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{Qx6w8KiUy24}
+\input{preambulo}
+\unidad{4}{64} % unidad 4; primer enunciado: 4.64
+
+\title{Operaciones entre complejos CW: cono y suspensión}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=Qx6w8KiUy24}{\guillemotleft{}Complejos CW - cono y suspensión\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se definen el cono y la suspensión de un espacio y se explica por qué, si el espacio es un complejo CW, ambos son complejos CW.
+\normalsize
+
+\section*{Cono y suspensión de un espacio}
+
+En este video se ve que tanto el cono como la suspensión de un complejo CW son complejos CW. Primero se definen para un espacio topológico cualquiera, no necesariamente un complejo CW.
+
+\begin{defn}[Suspensión y cono]\label{defn:suspension-cono}
+Sea $X$ un espacio.
+\begin{enumerate}
+\item[(a)] La \emph{suspensión} de $X$ es
+\[
+  SX=X\times I/\!\sim,\qquad (x,1)\sim(y,1)\ \text{ y }\ (x,0)\sim(y,0)\quad\text{para todos } x,y\in X.
+\]
+\item[(b)] El \emph{cono} de $X$ es
+\[
+  CX=X\times I/\!\sim,\qquad (x,1)\sim(y,1)\quad\text{para todos } x,y\in X.
+\]
+\end{enumerate}
+\end{defn}
+
+La suspensión se construye en dos etapas: primero se hace el producto $X\times I$, y luego se colapsa a un punto la tapa de arriba (la del nivel $1$) y a otro punto la tapa de abajo (la del nivel $0$). Lo que queda en medio sigue siendo $X$: en cualquier tiempo $t$ con $0<t<1$ se tiene una copia de $X$. Si $X$ es un círculo, la suspensión es, topológicamente, una esfera.
+
+El cono se construye de manera muy parecida, con la misma relación de equivalencia, salvo que solo se colapsa una de las tapas, la de arriba; todo lo demás queda igualito. En todos los niveles se tienen copias de $X$, salvo en el nivel $1$, que se colapsa. Si $X$ es un círculo, el cono se ve tal cual como un cono (la superficie del cono, sin la tapa).
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+% X x I
+\fill[azul,opacity=.18] (50,45) rectangle (160,135);
+\fill[azul,opacity=.18] (50,135) arc[start angle=180,end angle=0,x radius=55,y radius=12] -- (160,135) -- cycle;
+\draw[azul,thick] (50,45) -- (50,135);
+\draw[azul,thick] (160,45) -- (160,135);
+\draw[thick] (105,45) ellipse (55 and 12);
+\draw[thick] (50,135) arc[start angle=180,end angle=0,x radius=55,y radius=12];
+\draw[thick,dashed] (160,135) arc[start angle=0,end angle=-180,x radius=55,y radius=12];
+\node at (105,172) {$X\times I$};
+% CX
+\fill[azul,opacity=.18] (315,40) -- (260,135) arc[start angle=180,end angle=0,x radius=55,y radius=12] -- cycle;
+\draw[azul,thick] (315,40) -- (260,135);
+\draw[azul,thick] (315,40) -- (370,135);
+\draw[thick] (260,135) arc[start angle=180,end angle=0,x radius=55,y radius=12];
+\draw[thick,dashed] (370,135) arc[start angle=0,end angle=-180,x radius=55,y radius=12];
+\fill[extremo] (315,40) circle (3.5);
+\node at (315,172) {$CX$};
+% SX
+\fill[azul,opacity=.18] (525,30) -- (470,90) -- (525,150) -- (580,90) -- cycle;
+\draw[azul,thick] (525,30) -- (470,90) -- (525,150) -- (580,90) -- cycle;
+\draw[thick] (470,90) arc[start angle=180,end angle=0,x radius=55,y radius=12];
+\draw[thick,dashed] (580,90) arc[start angle=0,end angle=-180,x radius=55,y radius=12];
+\fill[extremo] (525,30) circle (3.5);
+\fill[extremo] (525,150) circle (3.5);
+\node at (525,172) {$SX$};
+\end{tikzpicture}
+
+\small Con $X$ un círculo: el producto $X\times I$, el cono $CX$ (se colapsa la tapa de arriba) y la suspensión $SX$ (se colapsan las dos tapas, cada una a un punto). En negro, copias de $X$; en verde, los puntos a los que se colapsan las tapas.
+\end{center}
+
+\section*{El cono y la suspensión de un complejo CW}
+
+Supongamos ahora que $X$ es un complejo CW, con una estructura celular fija. Ya se sabe que $X\times I$ es un complejo CW (Proposición~4.62), pero hay que ser un poco más precisos y decir cuál es la estructura celular del intervalo: es la natural, con dos $0$-células $e^0_1$ y $e^0_2$ (los extremos) y una $1$-célula $e^1_1$:
+\[
+  I=e^0_1\cup e^1_1\cup e^0_2 .
+\]
+Con esto, el producto tiene una estructura celular. Más todavía: si $e^n_\alpha$ es una célula de $X$, entonces $e^n_\alpha\times e^0_1$ es una célula del producto, y si se corre sobre todas las células de $X$,
+\[
+  \bigcup_{n,\alpha}e^n_\alpha\times e^0_1\cong X ,
+\]
+y esta copia de $X$ es justamente una de las tapas. El mismo juego se puede hacer con $e^0_2$. Es decir,
+\[
+  X\times\{0\}\quad\text{y}\quad X\times\{1\}\quad\text{son subcomplejos de } X\times I .
+\]
+La suspensión se obtiene colapsando estos dos subcomplejos (la unión de las dos tapas también es un subcomplejo). Usando que tanto el producto como el cociente por un subcomplejo son complejos CW (Proposiciones~4.62 y~4.63), se obtiene que la suspensión es un complejo CW. Lo mismo sucede con el cono: el producto es un complejo CW, y el cociente también lo es, porque se está colapsando un subcomplejo. Así, la suspensión y el cono de un complejo CW son complejos CW.
+
+En realidad esto se sigue de propiedades formales. Vale la pena hacer otro ejemplo por cuenta propia, para explorar cómo son las estructuras CW de la suspensión y del cono.
+
+\begin{erratas}
+  \errata{299}{4:59}{Se dice que la suspensión se obtiene colapsando la unión de las dos tapas, que es un subcomplejo de $X\times I$; pero $X\times I/(X\times\{0\}\cup X\times\{1\})$ junta las dos tapas en un \emph{solo} punto, y eso no es $SX$, donde cada tapa va a un punto distinto. Para concluir que $SX$ es un complejo CW se colapsa primero una tapa, lo que da $CX$, que es un complejo CW, y luego la otra, que es un subcomplejo de $CX$: $SX=CX/(X\times\{0\})$.}
+\end{erratas}
+
+\end{document}

@@ -1,0 +1,68 @@
+<!-- Fragmento de las notas de operaciones-entre-complejos-cw-3. Mismo contenido que el .tex.
+     Fórmulas con \( ... \) y \[ ... \] (KaTeX). Definiciones: <div class="def"><b>Definición 4.64 (nombre).</b> ...</div>.
+     Proposiciones, teoremas, lemas y corolarios: <div class="thm"><b>Proposición 4.64.</b> <i>enunciado</i></div> (igual con Teorema, Lema, Corolario).
+     Todos comparten un solo contador por unidad y deben coincidir (tipo y número) con el PDF. Figuras: SVG con las clases f0, f1, mid, end, endpt, arr, mk (ver caminos-y-homotopias.html).
+     Erratas (solo si hay errores confirmados), al final:
+     <div class="erratas"><h4>Observaciones y erratas del video</h4><ul><li><a href="https://www.youtube.com/watch?v=Qx6w8KiUy24&amp;t=203" target="_blank" rel="noopener">3:23</a> Se dice ..., pero debe decir ...</li></ul></div> -->
+<h4>Cono y suspensión de un espacio</h4>
+<p>En este video se ve que tanto el cono como la suspensión de un complejo CW son complejos CW. Primero se definen para un espacio topológico cualquiera, no necesariamente un complejo CW.</p>
+<div class="def"><b>Definición 4.64 (suspensión y cono).</b> Sea \(X\) un espacio.
+<ol style="list-style:none;padding-left:1.2em">
+<li>(a) La <i>suspensión</i> de \(X\) es
+\[
+  SX=X\times I/\!\sim,\qquad (x,1)\sim(y,1)\ \text{ y }\ (x,0)\sim(y,0)\quad\text{para todos } x,y\in X.
+\]</li>
+<li>(b) El <i>cono</i> de \(X\) es
+\[
+  CX=X\times I/\!\sim,\qquad (x,1)\sim(y,1)\quad\text{para todos } x,y\in X.
+\]</li>
+</ol></div>
+<p>La suspensión se construye en dos etapas: primero se hace el producto \(X\times I\), y luego se colapsa a un punto la tapa de arriba (la del nivel \(1\)) y a otro punto la tapa de abajo (la del nivel \(0\)). Lo que queda en medio sigue siendo \(X\): en cualquier tiempo \(t\) con \(0&lt;t&lt;1\) se tiene una copia de \(X\). Si \(X\) es un círculo, la suspensión es, topológicamente, una esfera.</p>
+<p>El cono se construye de manera muy parecida, con la misma relación de equivalencia, salvo que solo se colapsa una de las tapas, la de arriba; todo lo demás queda igualito. En todos los niveles se tienen copias de \(X\), salvo en el nivel \(1\), que se colapsa. Si \(X\) es un círculo, el cono se ve tal cual como un cono (la superficie del cono, sin la tapa).</p>
+<figure>
+<svg viewBox="0 0 630 185" role="img" aria-label="cilindro, cono y suspensión de un círculo">
+<path d="M50 45 L50 135 A55 12 0 0 0 160 135 L160 45 Z" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<line class="f1" x1="50" y1="45" x2="50" y2="135" style="stroke-width:1.5"/>
+<line class="f1" x1="160" y1="45" x2="160" y2="135" style="stroke-width:1.5"/>
+<ellipse class="f0" cx="105" cy="45" rx="55" ry="12" style="fill:none"/>
+<path class="f0" d="M50 135 A55 12 0 0 0 160 135" style="fill:none"/>
+<path class="f0" d="M160 135 A55 12 0 0 0 50 135" style="fill:none;stroke-dasharray:6 5"/>
+<text x="105" y="177" text-anchor="middle">X × I</text>
+<path d="M315 40 L260 135 A55 12 0 0 0 370 135 Z" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<line class="f1" x1="315" y1="40" x2="260" y2="135" style="stroke-width:1.5"/>
+<line class="f1" x1="315" y1="40" x2="370" y2="135" style="stroke-width:1.5"/>
+<path class="f0" d="M260 135 A55 12 0 0 0 370 135" style="fill:none"/>
+<path class="f0" d="M370 135 A55 12 0 0 0 260 135" style="fill:none;stroke-dasharray:6 5"/>
+<circle class="endpt" cx="315" cy="40" r="3.8"/>
+<text x="315" y="177" text-anchor="middle">CX</text>
+<path d="M525 30 L470 90 L525 150 L580 90 Z" style="fill:var(--accent);opacity:.18;stroke:none"/>
+<path class="f1" d="M525 30 L470 90 L525 150 L580 90 Z" style="fill:none;stroke-width:1.5"/>
+<path class="f0" d="M470 90 A55 12 0 0 0 580 90" style="fill:none"/>
+<path class="f0" d="M580 90 A55 12 0 0 0 470 90" style="fill:none;stroke-dasharray:6 5"/>
+<circle class="endpt" cx="525" cy="30" r="3.8"/>
+<circle class="endpt" cx="525" cy="150" r="3.8"/>
+<text x="525" y="177" text-anchor="middle">SX</text>
+</svg>
+<figcaption>Con \(X\) un círculo: el producto \(X\times I\), el cono \(CX\) (se colapsa la tapa de arriba) y la suspensión \(SX\) (se colapsan las dos tapas, cada una a un punto). En negro, copias de \(X\); en verde, los puntos a los que se colapsan las tapas.</figcaption>
+</figure>
+<h4>El cono y la suspensión de un complejo CW</h4>
+<p>Supongamos ahora que \(X\) es un complejo CW, con una estructura celular fija. Ya se sabe que \(X\times I\) es un complejo CW (Proposición 4.62), pero hay que ser un poco más precisos y decir cuál es la estructura celular del intervalo: es la natural, con dos \(0\)-células \(e^0_1\) y \(e^0_2\) (los extremos) y una \(1\)-célula \(e^1_1\):
+\[
+  I=e^0_1\cup e^1_1\cup e^0_2 .
+\]
+Con esto, el producto tiene una estructura celular. Más todavía: si \(e^n_\alpha\) es una célula de \(X\), entonces \(e^n_\alpha\times e^0_1\) es una célula del producto, y si se corre sobre todas las células de \(X\),
+\[
+  \bigcup_{n,\alpha}e^n_\alpha\times e^0_1\cong X ,
+\]
+y esta copia de \(X\) es justamente una de las tapas. El mismo juego se puede hacer con \(e^0_2\). Es decir,
+\[
+  X\times\{0\}\quad\text{y}\quad X\times\{1\}\quad\text{son subcomplejos de } X\times I .
+\]
+La suspensión se obtiene colapsando estos dos subcomplejos (la unión de las dos tapas también es un subcomplejo). Usando que tanto el producto como el cociente por un subcomplejo son complejos CW (Proposiciones 4.62 y 4.63), se obtiene que la suspensión es un complejo CW. Lo mismo sucede con el cono: el producto es un complejo CW, y el cociente también lo es, porque se está colapsando un subcomplejo. Así, la suspensión y el cono de un complejo CW son complejos CW.</p>
+<p>En realidad esto se sigue de propiedades formales. Vale la pena hacer otro ejemplo por cuenta propia, para explorar cómo son las estructuras CW de la suspensión y del cono.</p>
+
+<div class="erratas"><h4>Observaciones y erratas del video</h4><ul>
+  <li><a href="https://www.youtube.com/watch?v=Qx6w8KiUy24&amp;t=299" target="_blank" rel="noopener">4:59</a> Se dice que la suspensión se obtiene colapsando la unión de las dos tapas, que es un subcomplejo de \(X\times I\); pero \(X\times I/(X\times\{0\}\cup X\times\{1\})\) junta las dos tapas en un <i>solo</i> punto, y eso no es \(SX\), donde cada tapa va a un punto distinto. Para concluir que \(SX\) es un complejo CW se colapsa primero una tapa, lo que da \(CX\), que es un complejo CW, y luego la otra, que es un subcomplejo de \(CX\): \(SX=CX/(X\times\{0\})\).</li>
+</ul></div>
+
+<p class="nbsrc">Notas basadas en el video. Fuente en LaTeX: <a href="notas/operaciones-entre-complejos-cw-3.tex">operaciones-entre-complejos-cw-3.tex</a>.</p>
