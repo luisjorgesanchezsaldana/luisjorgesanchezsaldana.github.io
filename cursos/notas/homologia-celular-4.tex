@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\newcommand{\videoid}{NIXMrc7SuSk}
+\input{preambulo}
+\unidad{4}{71} % unidad 4; primer enunciado: 4.71
+
+\title{Homología celular: una fórmula para el homomorfismo frontera}
+\author{Luis Jorge Sánchez Saldaña\\[2pt]\small Facultad de Ciencias, UNAM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\small Notas del video
+\href{https://www.youtube.com/watch?v=NIXMrc7SuSk}{\guillemotleft{}Homología celular - una fórmula para el homomorfismo frontera\guillemotright{}}
+(curso de Introducción a la Topología Algebraica). Se da una fórmula explícita para el homomorfismo frontera del complejo de cadenas celular en términos de grados de funciones entre esferas.
+\normalsize
+
+\section*{El complejo de cadenas celular}
+
+En el complejo de cadenas celular, el homomorfismo frontera se definió en términos de los homomorfismos de las sucesiones exactas largas de homología relativa de los esqueletos (Definición 4.66), y eso no es muy explícito acerca de cómo funcionan estos homomorfismos frontera. En este video se describen con un poco más de detalle.
+
+Nuevamente se fija un complejo CW $X$ y un anillo $R$. Todo lo que se hace funciona para cualquier anillo, pero para ser concretos se puede pensar que $R=\mathbb Z$. El complejo de cadenas celular $C^{CW}_\bullet(X)$ se ve así:
+\[
+  \cdots\longrightarrow\bigoplus_{\substack{(n+1)\text{-}\\\text{células}}}R\xrightarrow{\ d_{n+1}\ }\bigoplus_{\substack{n\text{-}\\\text{células}}}R\xrightarrow{\ d_n\ }\bigoplus_{\substack{(n-1)\text{-}\\\text{células}}}R\longrightarrow\cdots
+\]
+es decir, en dimensión $n$ hay una copia de $R$ por cada $n$-célula. Si $e^n_\alpha$ es una $n$-célula de $X$, se identifica con un generador del $R$ correspondiente en $C^{CW}_n(X)$. Dicho de otra forma, $C^{CW}_n(X)$ se piensa como el conjunto de sumas formales
+\[
+  C^{CW}_n(X)=\Bigl\{\sum r_\alpha e^n_\alpha \ \Big|\ r_\alpha\in R,\ e^n_\alpha\ n\text{-célula}\Bigr\},
+\]
+donde las sumas son finitas. Así, el símbolo $e^n_\alpha$ es al mismo tiempo una $n$-célula y un generador de este $R$-módulo.
+
+\section*{Una fórmula para la frontera}
+
+Sean $e^n_\alpha$ y $e^{n-1}_\beta$ células de $X$, la primera de dimensión $n$ y la segunda de dimensión $n-1$. Se considera la composición
+\[
+  S^{n-1}_\alpha\xrightarrow{\ \varphi_\alpha\ }X^{n-1}\longrightarrow S^{n-1}_\beta=X^{n-1}/\bigl(X^{n-1}-e^{n-1}_\beta\bigr),
+\]
+donde $\varphi_\alpha$ es la función de pegado de la célula $e^n_\alpha$ y la segunda función es el paso al cociente que colapsa todo lo que está fuera de $e^{n-1}_\beta$: quién sabe cómo se vea $X^{n-1}$, pero en algún lugar está la célula $e^{n-1}_\beta$, y al colapsar absolutamente todo lo demás lo único que queda es una esfera formada con esa célula.
+
+\begin{center}
+\begin{tikzpicture}[x=0.022cm,y=-0.022cm,line cap=round,line join=round]
+\fill[azul,opacity=.18] (110,20) rectangle (200,80);
+\draw[thick] (20,20) rectangle (200,140);
+\draw[thick] (110,20) -- (110,140);
+\draw[thick] (20,80) -- (200,80);
+\draw[azul,thick] (110,20) rectangle (200,80);
+\node at (155,50) {$e^{n-1}_\beta$};
+\node at (110,172) {$X^{n-1}$};
+\draw[->,thick] (235,80) -- (330,80);
+\node[above] at (282,72) {\small colapsar};
+\fill[azul,opacity=.18] (430,80) circle (60);
+\draw[azul,thick] (430,80) circle (60);
+\draw[thick] (370,80) arc[start angle=180,end angle=0,x radius=60,y radius=14];
+\draw[thick,dashed] (370,80) arc[start angle=180,end angle=360,x radius=60,y radius=14];
+\fill[extremo] (430,20) circle (3.5);
+\node at (430,172) {$S^{n-1}_\beta=X^{n-1}/\bigl(X^{n-1}-e^{n-1}_\beta\bigr)$};
+\end{tikzpicture}
+
+\small Al colapsar todo lo que está fuera de la célula $e^{n-1}_\beta$ (en azul) queda una esfera; en verde, el punto al que se colapsa $X^{n-1}-e^{n-1}_\beta$.
+\end{center}
+
+Esta composición es una función entre esferas de dimensión $n-1$.
+
+\begin{defn}[El número $d_{\alpha\beta}$]\label{defn:d-alfa-beta}
+Para una $n$-célula $e^n_\alpha$ y una $(n-1)$-célula $e^{n-1}_\beta$ de $X$, $d_{\alpha\beta}$ es el grado de la composición $S^{n-1}_\alpha\xrightarrow{\varphi_\alpha}X^{n-1}\to S^{n-1}_\beta$.
+\end{defn}
+
+Es decir, $d_{\alpha\beta}$ se obtiene al tomar la frontera de la célula $e^n_\alpha$, mandarla con la función de pegado y luego colapsar todo lo que no está en la célula $e^{n-1}_\beta$.
+
+\begin{teo}\label{teo:formula-frontera}
+Para toda $n$-célula $e^n_\alpha$ de $X$,
+\[
+  d_n\bigl(e^n_\alpha\bigr)=\sum_{(n-1)\text{-células}}d_{\alpha\beta}\,e^{n-1}_\beta .
+\]
+\end{teo}
+
+La suma corre sobre todas las $(n-1)$-células, pero es finita: la esfera $S^{n-1}_\alpha$ es compacta, así que su imagen bajo $\varphi_\alpha$ es compacta y solo puede cubrir un número finito de células. Así que no hay ningún problema de que sea una serie.
+
+En palabras, la frontera celular mide qué tanto se enrolla la función de pegado de la célula $e^n_\alpha$ en las $(n-1)$-células de $X$. Esta interpretación se usará sobre todo al hacer ejemplos.
+
+\begin{proof}
+La demostración se hace con un megadiagrama, y prácticamente todo es cuestión de seguir elementos en él:
+\[
+  \begin{array}{ccccc}
+  H_n(D^n_\alpha,\partial D^n_\alpha) & \xrightarrow{\ \ \partial\ \ } & \tilde H_{n-1}(\partial D^n_\alpha) & \longrightarrow & \tilde H_{n-1}(S^{n-1}_\beta)\\[2pt]
+  \big\downarrow{\scriptstyle\Phi_{\alpha*}} & & \big\downarrow{\scriptstyle\varphi_{\alpha*}} & & \big\uparrow{\scriptstyle q_{\beta*}}\\[2pt]
+  H_n(X^n,X^{n-1}) & \xrightarrow{\ \ \partial_n\ \ } & H_{n-1}(X^{n-1}) & \xrightarrow{\ \ q_*\ \ } & \tilde H_{n-1}(X^{n-1}/X^{n-2})\\[2pt]
+  & {\scriptstyle d_n}\searrow & \big\downarrow{\scriptstyle j_{n-1}} & \nearrow{\scriptstyle\cong} & \\[2pt]
+  & & H_{n-1}(X^{n-1},X^{n-2}) & &
+\end{array}
+\]
+Se explica cada parte:
+\begin{itemize}
+  \item Abajo a la izquierda está el homomorfismo frontera $d_n$ del complejo de cadenas celular: los grupos de homología relativa $H_n(X^n,X^{n-1})$ y $H_{n-1}(X^{n-1},X^{n-2})$ son justamente los módulos $C^{CW}_n(X)$ y $C^{CW}_{n-1}(X)$. Por definición, $d_n=j_{n-1}\circ\partial_n$, donde $\partial_n$ es el homomorfismo frontera de la pareja $(X^n,X^{n-1})$ y $j_{n-1}$ es el inducido por la inclusión de $X^{n-1}$ en la pareja $(X^{n-1},X^{n-2})$; así que ese triángulo conmuta por la definición de $d_n$.
+  \item El generador $e^n_\alpha$ de $H_n(X^n,X^{n-1})$ viene dado por el homomorfismo $\Phi_{\alpha*}$ inducido por la función característica de $e^n_\alpha$: el grupo $H_n(D^n_\alpha,\partial D^n_\alpha)$ es una copia de los coeficientes, generada por un elemento $[D^n_\alpha]$, y $\Phi_{\alpha*}$ lo manda en $e^n_\alpha$, pensado como generador de un sumando.
+  \item De $H_n(D^n_\alpha,\partial D^n_\alpha)$ sale otro homomorfismo frontera, $\partial$, que cae en $\tilde H_{n-1}(\partial D^n_\alpha)$, y de ahí se baja con $\varphi_{\alpha*}$, el inducido por la función de pegado. El cuadrado de la izquierda conmuta por la naturalidad de la sucesión exacta larga de parejas.
+  \item La función $q\colon X^{n-1}\to X^{n-1}/X^{n-2}$ es el cociente entre el $(n-2)$-esqueleto; $X^{n-1}/X^{n-2}$ es una cuña de esferas, y $q_\beta\colon X^{n-1}/X^{n-2}\to S^{n-1}_\beta$ colapsa todas las esferas salvo $S^{n-1}_\beta$. La flecha de arriba a la derecha se define de manera que el rectángulo conmute: es el homomorfismo inducido por la composición $S^{n-1}_\alpha\to X^{n-1}\to S^{n-1}_\beta$, que es multiplicar por el grado $d_{\alpha\beta}$.
+  \item Por el teorema de la homología del cociente, la homología de la pareja $(X^{n-1},X^{n-2})$ es isomorfa a la homología reducida del cociente $X^{n-1}/X^{n-2}$; esa es la flecha $\cong$, y el triángulo de la derecha también conmuta.
+\end{itemize}
+
+Ahora, $d_n(e^n_\alpha)$ es un elemento de $H_{n-1}(X^{n-1},X^{n-2})$ que quién sabe quién es, pero sí se sabe que es una combinación de la forma $\sum r_\beta e^{n-1}_\beta$. Lo que se quiere demostrar es que $r_\beta=d_{\alpha\beta}$.
+
+Bajo el isomorfismo, $\sum r_\beta e^{n-1}_\beta$ va a dar a una suma de la misma forma en $\tilde H_{n-1}(X^{n-1}/X^{n-2})$, y al empujarla con $q_{\beta*}$, como se colapsa absolutamente todo salvo $S^{n-1}_\beta$, lo que queda es $r_\beta e^{n-1}_\beta$, donde $e^{n-1}_\beta$ denota también al generador de $\tilde H_{n-1}(S^{n-1}_\beta)$.
+
+Por la conmutatividad, se puede mandar el generador $[D^n_\alpha]$ por cualquier camino del diagrama hasta $\tilde H_{n-1}(S^{n-1}_\beta)$ y el resultado es el mismo. Por el camino de abajo (bajar con $\Phi_{\alpha*}$, aplicar $d_n$, el isomorfismo y $q_{\beta*}$) se obtiene $r_\beta e^{n-1}_\beta$. Por el camino de arriba (aplicar $\partial$ y luego la flecha de arriba a la derecha) se obtiene, por la definición de $d_{\alpha\beta}$, $d_{\alpha\beta}e^{n-1}_\beta$. Como todos tienen que ser iguales, $r_\beta=d_{\alpha\beta}$, que es la fórmula que se quería.
+
+Así que la demostración es nada más cuestión de andarse peleando con el diagrama, no perderse en cómo se definen todas las cosas y usar la conmutatividad.
+\end{proof}
+
+\end{document}
