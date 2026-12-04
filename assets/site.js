@@ -2,12 +2,10 @@ const $=id=>document.getElementById(id);
 const I={
  en:{fAll:"All",tPub:"Published",tAcc:"Accepted",tSub:"Preprint",fSub:"Preprints",tPrep:"In preparation",and:"and",with:"with",single:"Single author",
    empty:"No publications match “%q”. Try a coauthor's surname or a word from the title.",pv:"Published version",paper:"paper",papers:"papers",
-   lvPhd:"PhD",lvMsc:"Master's",lvBsc:"Bachelor's",ph:"Search: K-theory, Kevin Li, Teichmüller…",btn:"ES",btnL:"Cambiar a español",
-   cph:"Search the course: van Kampen, degree, Euler characteristic…",cphL:"Search the course (in Spanish)"},
+   lvPhd:"PhD",lvMsc:"Master's",lvBsc:"Bachelor's",ph:"Search: K-theory, Kevin Li, Teichmüller…",btn:"ES",btnL:"Cambiar a español"},
  es:{fAll:"Todas",tPub:"Publicado",tAcc:"Aceptado",tSub:"Preprint",fSub:"Preprints",tPrep:"En preparación",and:"y",with:"con",single:"Autor único",
    empty:"Ninguna publicación coincide con “%q”. Prueba con el apellido de un coautor o una palabra del título.",pv:"Versión publicada",paper:"artículo",papers:"artículos",
-   lvPhd:"Doctorado",lvMsc:"Maestría",lvBsc:"Licenciatura",ph:"Buscar: teoría K, Kevin Li, Teichmüller…",btn:"EN",btnL:"Switch to English",
-   cph:"Buscar en el curso: van Kampen, grado, característica de Euler…",cphL:"Buscar en el curso"}
+   lvPhd:"Doctorado",lvMsc:"Maestría",lvBsc:"Licenciatura",ph:"Buscar: teoría K, Kevin Li, Teichmüller…",btn:"EN",btnL:"Switch to English"}
 };
 // Spanish versions of static text: a string replaces the element's content, an array lists [english, spanish] substitutions
 const ES={
@@ -16,10 +14,8 @@ const ES={
  role:[["Full Professor (tenured)","Profesor Titular A de Tiempo Completo"]],
  bYt:"Clases en YouTube",bGgt:"Seminario de TGG",bCu:"Curso de topología algebraica",
  cuEy:"Curso en video",cuLang:"En español",
- cuDesc:"Un curso introductorio completo, en español: el grupo fundamental, el teorema de van Kampen, los espacios cubrientes y la homología. Cada video tiene sus notas escritas, y el curso incluye ejercicios de práctica de los exámenes generales del posgrado de la UNAM.",
- cuStats:[["topics","temas"],["units","unidades"],["exercises","ejercicios"]],
- cuSearch:"Buscar",cuGo:"Empezar el curso",cuEx:"Ejercicios de práctica",cuYt:"Canal de YouTube",
- cuT1:"14 temas · 18 videos",cuT2:"6 temas · 8 videos",cuT3:"10 temas · 15 videos",cuT4:"19 temas · 47 videos",
+ cuOne:"Grupo fundamental, van Kampen, espacios cubrientes y homología<span class=\"nums\"><b>88</b> videos con notas · <b>40</b> ejercicios de práctica</span>",
+ cuGo:"Empezar el curso",cuEx:"Ejercicios de práctica",
  resLede:"Estudio grupos discretos a través de los espacios en los que actúan: espacios clasificantes para familias de subgrupos, propiedades de finitud y la teoría K algebraica que predice la conjetura de Farrell–Jones.",
  hInt:"Intereses",
  ints:[["Algebraic and topological K-theory","Teoría K algebraica y topológica"],["Algebraic topology","Topología algebraica"],["Classifying spaces for groups","Espacios clasificantes de grupos"],["Finiteness properties of groups","Propiedades de finitud de grupos"],["Geometric group theory","Teoría geométrica de grupos"]],
@@ -43,7 +39,6 @@ function setLang(l){
     el.innerHTML=l==="en"||t==null?en:typeof t==="string"?t:t.reduce((h,[a,b])=>h.split(a).join(b),en)});
   const b=document.getElementById("lang");b.textContent=L("btn");b.setAttribute("aria-label",L("btnL"));
   const qEl=document.getElementById("q");if(qEl)qEl.placeholder=L("ph");
-  const cq=document.getElementById("cq");if(cq){cq.placeholder=L("cph");cq.setAttribute("aria-label",L("cphL"))}
   if($("pubs")){renderChips();renderPubs()}if($("coauth"))renderCo();if($("studs"))renderSt();
   try{localStorage.setItem("ljss-lang",l)}catch(e){}
 }
